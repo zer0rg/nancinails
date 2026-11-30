@@ -32,7 +32,10 @@ test('the Christmas hero frames the campaign artwork and books a Christmas manic
     const image = hero.locator('.imagen > img')
     assert.equal(await image.getAttribute('alt'), christmasAlt)
     assert.match(await image.getAttribute('src'), /\/hero-navidad\.[^/]+$/)
-    assert.match(await hero.locator('.imagen .hero-campana').innerText(), /Navidad/)
+    assert.equal(await hero.locator('.imagen .hero-campana').count(), 0, 'No caption sits on the photograph')
+    const line = hero.locator('.texto .campana')
+    assert.match(await line.innerText(), /Navidad/)
+    assert.equal(await line.evaluate(element => getComputedStyle(element).color), 'rgb(163, 36, 47)')
     // All five nails stay in the mobile crop of the campaign artwork.
     assert.equal(await image.evaluate(img => getComputedStyle(img).objectPosition), '50% 35%')
 
@@ -75,6 +78,11 @@ test('the Christmas hero frames the campaign artwork and books a Christmas manic
     }
     assert.equal(await page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth), 0)
+    // One booking style: the evergreen gallery inverts it to ivory instead of a second gold button.
+    assert.deepEqual(await page.locator('#trabajos .boton').first().evaluate(element => {
+      const style = getComputedStyle(element)
+      return [style.backgroundColor, style.color]
+    }), ['rgb(250, 246, 239)', 'rgb(31, 61, 47)'])
     assert.equal(await hero.locator('.titular em').evaluate(element => getComputedStyle(element).color),
       'rgb(31, 61, 47)', 'The headline accent is evergreen')
     await page.close()
@@ -102,6 +110,11 @@ test('Christmas snow stays inside the photograph, ignores clicks and stops with 
         && area.right <= media.right && area.bottom <= media.bottom
     })
     assert.ok(inside, 'Snow must stay within the photograph')
+    assert.deepEqual(await flakes.first().evaluate(element => {
+      const style = getComputedStyle(element)
+      return [style.animationIterationCount, style.animationFillMode]
+    }), ['1', 'both'], 'Snow falls once and settles')
+    assert.equal(await snow.evaluate(element => getComputedStyle(element).backgroundImage), 'none', 'No veil over the work')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.equal(await flakes.evaluateAll(elements =>
       elements.filter(element => getComputedStyle(element).animationName !== 'none').length), 0)
@@ -109,46 +122,58 @@ test('Christmas snow stays inside the photograph, ignores clicks and stops with 
   })
 })
 
-for (const width of [390, 1440]) {
-  test(`Christmas tree, snowman and garlands sit in open space at ${width}px`, async () => {
+for (const [width, height] of [[390, 844], [1024, 768], [1440, 900], [1366, 768]]) {
+  test(`Christmas scene and garlands sit in open space at ${width}x${height}`, async () => {
     await withBrowser(async ({ browser, url }) => {
-      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
+      const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' })
       await page.goto(url)
       await page.evaluate(() => document.fonts.ready)
-      const tree = await page.locator('#tarifas .titulo-seccion').evaluate(heading => {
-        const style = getComputedStyle(heading, '::after')
-        return { image: style.backgroundImage, width: parseFloat(style.width), height: parseFloat(style.height),
-          lines: Math.round(heading.getBoundingClientRect().height / parseFloat(getComputedStyle(heading).lineHeight)) }
+      // One composed scene (snowman, tree and presents): under the button on mobile,
+      // beside it on desktop with its feet on the button's baseline.
+      const scene = await page.evaluate(() => {
+        const desktop = matchMedia('(min-width: 60rem)').matches
+        const host = document.querySelector(desktop ? '.hero .acciones' : '.hero .texto')
+        const style = getComputedStyle(host, '::after')
+        const hidden = getComputedStyle(document.querySelector(desktop ? '.hero .texto' : '.hero .acciones'), '::after')
+        const box = host.getBoundingClientRect()
+        const button = document.querySelector('.hero .boton').getBoundingClientRect()
+        const photo = document.querySelector('.hero .imagen').getBoundingClientRect()
+        const width = parseFloat(style.width)
+        const height = parseFloat(style.height)
+        const left = desktop ? button.right + parseFloat(getComputedStyle(host).columnGap) : box.right - width
+        const oneRow = !desktop || box.height <= height + 1
+        const bottom = box.bottom
+        return { desktop, image: style.backgroundImage, events: style.pointerEvents, width, height,
+          left, right: left + width, top: bottom - height, bottom, buttonTop: button.top, buttonBottom: button.bottom,
+          photoTop: photo.top, photoLeft: photo.left, pageWidth: document.documentElement.clientWidth,
+          oneRow, other: hidden.content !== 'none' && hidden.display !== 'none',
+          bank: document.querySelector('.hero .pie') && getComputedStyle(document.querySelector('.hero .pie'), '::before').content }
       })
-      assert.match(tree.image, /arbol\.svg/, 'The tree ornaments the Services heading')
-      assert.ok(tree.height >= 32 && tree.width > 0, JSON.stringify(tree))
-      assert.equal(tree.lines, 1, 'The tree must not push the heading onto a second line')
-
-      // The snowman stands on the baseline of the headline's short first line.
-      const snowman = await page.locator('.hero .titular > span').evaluate(line => {
-        const style = getComputedStyle(line, '::after')
-        const range = document.createRange()
-        range.selectNodeContents(line)
-        const words = [...range.getClientRects()].filter(rect => rect.width > 0)
-        const end = Math.max(...words.map(rect => rect.right))
-        const second = document.createRange()
-        second.selectNodeContents(line.nextElementSibling)
-        const below = [...second.getClientRects()].filter(rect => rect.width > 0)
-        return { image: style.backgroundImage, events: style.pointerEvents, width: parseFloat(style.width),
-          height: parseFloat(style.height), end, top: Math.min(...words.map(rect => rect.top)),
-          secondTop: Math.min(...below.map(rect => rect.top)), pageWidth: document.documentElement.clientWidth,
-          button: getComputedStyle(document.querySelector('.hero .boton'), '::after').backgroundImage,
-          footer: getComputedStyle(document.querySelector('footer.pie'), '::before').backgroundImage }
-      })
-      assert.ok(snowman.end + snowman.width <= snowman.pageWidth, JSON.stringify(snowman))
-      assert.ok(snowman.height >= 32, 'The snowman reads at a glance')
-      assert.equal(snowman.button, 'none', 'The booking button keeps only the hat')
-      assert.match(snowman.image, /muneco\.svg/, 'The snowman stands in the hero')
-      assert.equal(snowman.events, 'none')
-      assert.equal(snowman.footer, 'none', 'There is one snowman, in the hero')
+      assert.match(scene.image, /escena\.svg/, JSON.stringify(scene))
+      assert.equal(scene.other, false, 'Only one scene shows at a time')
+      assert.equal(scene.bank, 'none', 'No loose snow bank')
+      assert.equal(scene.events, 'none')
+      assert.ok(scene.height >= 64, 'The scene reads at a glance')
+      assert.ok(scene.left >= -1 && scene.right <= scene.pageWidth + 1, JSON.stringify(scene))
+      if (scene.desktop) {
+        assert.ok(scene.oneRow, `Scene wrapped away from the button: ${JSON.stringify(scene)}`)
+        assert.ok(scene.buttonBottom - scene.buttonTop <= 56, `The booking label wrapped: ${JSON.stringify(scene)}`)
+        assert.ok(Math.abs(scene.bottom - scene.buttonBottom) <= 1, `Scene must stand on the button's baseline: ${JSON.stringify(scene)}`)
+        assert.ok(scene.right <= scene.photoLeft, JSON.stringify(scene))
+      } else {
+        assert.ok(scene.top >= scene.buttonBottom, `Scene overlaps the button: ${JSON.stringify(scene)}`)
+        assert.ok(scene.bottom <= scene.photoTop, `Scene overlaps the photo: ${JSON.stringify(scene)}`)
+      }
+      const leftovers = await page.evaluate(() => [
+        getComputedStyle(document.querySelector('.hero .titular > span'), '::after').backgroundImage,
+        getComputedStyle(document.querySelector('#tarifas .titulo-seccion'), '::after').backgroundImage,
+        getComputedStyle(document.querySelector('.hero .boton'), '::after').backgroundImage,
+        getComputedStyle(document.querySelector('footer.pie'), '::before').backgroundImage,
+      ])
+      assert.deepEqual(leftovers, ['none', 'none', 'none', 'none'], 'The scene replaces the loose figures')
 
       // Garlands hang in the top padding of the open sections, never over content.
-      const garlands = await page.locator('#trabajos, #tarifas, #donde').evaluateAll(sections =>
+      const garlands = await page.locator('#trabajos, #donde').evaluateAll(sections =>
         sections.map(section => {
           const style = getComputedStyle(section, '::before')
           const top = section.getBoundingClientRect().top
@@ -156,7 +181,9 @@ for (const width of [390, 1440]) {
           return { id: section.id, image: style.backgroundImage, events: style.pointerEvents,
             bottom: top + parseFloat(style.height), contentTop: content.getBoundingClientRect().top }
         }))
-      assert.equal(garlands.length, 3)
+      assert.equal(garlands.length, 2)
+      assert.equal(await page.locator('#tarifas').evaluate(section =>
+        getComputedStyle(section, '::before').backgroundImage), 'none', 'Neighbouring sections never stack two garlands')
       for (const garland of garlands) {
         assert.match(garland.image, /guirnalda\.svg/, garland.id)
         assert.equal(garland.events, 'none')

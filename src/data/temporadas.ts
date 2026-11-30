@@ -36,7 +36,7 @@ export const temporadas = {
         alt: 'Manicura navideña almendrada con purpurina roja y dorada, un copo de nieve y un lazo rojo pintados a mano, sobre ramas nevadas y luces cálidas',
       },
       lineas: ['Brilla', 'estas', 'fiestas.'],
-      descripcion: 'Navidad: rojos, dorados y destellos pintados a mano.',
+      descripcion: 'Esta Navidad, rojos y dorados con destellos pintados a mano.',
       reserva: 'Reservar por WhatsApp',
       servicio: 'una manicura para Navidad',
       pie: 'Manicura y pedicura en Rivas Vaciamadrid',

@@ -20,6 +20,8 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
     </h1>
 
     <p class="claim">En Nanci Nails, {negocio.direccion.local}.</p>
+    {/* Campaign copy reads with the text, never as a caption over the work. */}
+    {campana && <p class="campana">{campana.portada.descripcion}</p>}
 
     <div class="acciones">
       <BotonReserva texto="Reservar por WhatsApp" servicio={campana?.portada.servicio} />
@@ -38,7 +40,6 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
     />
     {tema === 'halloween' && <DecoracionHalloween />}
     {tema === 'navidad' && <DecoracionNavidad />}
-    {campana && <p class="hero-campana">{campana.portada.descripcion}</p>}
   </div>
 
   <p class="pie">
@@ -119,16 +120,12 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
     object-position: 58% 42%;
   }
 
-  .hero-campana {
-    position: absolute;
-    left: var(--margen);
-    bottom: var(--espacio-sm);
-    max-width: min(25ch, 65%);
-    padding: 0.5rem 0.75rem;
-    /* Each campaign tints its label in styles/temporadas.css. */
-    background: var(--campana-fondo, #18121dcc);
-    color: var(--campana-texto, #f6ecdf);
-    font-size: var(--texto-sm);
+  .campana {
+    max-width: 34ch;
+    margin-top: var(--espacio-2xs);
+    color: var(--campana-color, var(--tinta));
+    font-size: var(--texto-base);
+    font-weight: 500;
   }
 
   .pie {

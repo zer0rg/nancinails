@@ -96,7 +96,8 @@ for (const width of [360, 390, 768, 1440]) {
         }
         assert.equal(await page.locator('#salon .titulo-seccion').evaluate((heading) =>
           getComputedStyle(heading, '::before').content), 'none')
-        if (campaign.copy) assert.match(await media.innerText(), campaign.copy)
+        if (campaign.copy) assert.match(await hero.locator('.texto .campana').innerText(), campaign.copy)
+        assert.equal(await media.locator('.hero-campana').count(), 0, 'No caption sits on the photograph')
       })
 
       await t.test('Removes the unwanted pumpkin without relocating it', async () => {

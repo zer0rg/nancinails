@@ -19,23 +19,26 @@ Navidad («invierno claro») es la campaña activa. A diferencia de Halloween,
 conserva el tema claro por la misma razón que el diseño base: lectura en móvil a
 pleno sol. Papel marfil `#faf6ef`, tinta con traza de abeto `#1b2420`, verde abeto
 `#1f3d2f` en el titular en cursiva y en el fondo de la galería, rojo esmalte
-`#a3242f` en la reserva (6.8:1 con su texto) y dorado champán `#d9bf86` solo como
-detalle: filete bajo la cabecera, bordes de la galería, su título y la reserva
-dentro de ella, donde el rojo se hundiría sobre el verde (1.6:1). La imagen de
-portada es una manicura navideña de campaña (purpurina roja y dorada, copo de
-nieve y lazo) sobre ramas nevadas y luces cálidas. Una nevada de copos pequeños cae
-dentro de la foto, sin JavaScript, y se queda quieta con movimiento reducido.
-Un gorro de Papá Noel, con la misma paleta, corona la esquina del botón de
-reserva. Los dos logotipos (cabecera y pie) llevan tras «Nails» una pequeña pila
-de regalos: rojo con lazo dorado, verde abeto y marfil con lazo rojo. Un árbol
-con guirnalda dorada acompaña al título «Servicios» como un adorno tipográfico, y
-un muñeco de nieve detallado (gorro, bufanda y manoplas rojos) está de pie sobre la
-línea base de «Manicura y», la primera línea corta del titular: dos adornos
-tipográficos, sin cambiar la altura de las líneas. Sobre el botón de reserva
-quedaba recargado; el botón conserva solo el gorro. Guirnaldas de pino con luces cálidas, acebo y bolas
-rojas y doradas cuelgan, repetidas sin costura, del relleno superior de las
-secciones abiertas; nunca de las que empiezan con una fotografía. Las figuras nunca van sobre la fotografía de las uñas: la versión plana
-dentro de la foto restaba calidad al trabajo real.
+`#a3242f` en la reserva y en la línea de campaña (6.8:1) y dorado champán
+`#d9bf86` solo como detalle: filete bajo la cabecera, bordes y título de la
+galería. Dentro de la galería la reserva se invierte a marfil con texto abeto,
+como hace el diseño base en su banda oscura: un solo estilo de botón.
+
+La imagen de portada es una manicura navideña de campaña (purpurina roja y
+dorada, copo de nieve y lazo) sobre ramas nevadas y luces cálidas, sin ningún
+texto encima. El mensaje de campaña es una línea roja bajo la dirección, en la
+columna de texto. Una nevada de copos pequeños cae una sola vez sobre la foto y se
+posa; con movimiento reducido aparece ya posada.
+
+Los adornos dibujados son pocos y van agrupados. Un gorro de Papá Noel corona la
+esquina del botón de reserva. Una escena (muñeco de nieve, árbol y regalos sobre
+un montículo de nieve) acompaña a la reserva: a su lado en escritorio, con los
+pies en la línea base del botón, y debajo, alineada a la derecha, en móvil. Así la
+llamada a la acción y la escena se leen como un grupo; suelta en la columna o
+sobre una franja de nieve quedaba «en medio de la nada». Los dos logotipos llevan
+tras «Nails» una pequeña pila de regalos. Guirnaldas de pino con luces, acebo y
+bolas cuelgan solo de la galería y de «Dónde estamos», para que nunca se apilen
+dos en secciones vecinas. Nada se dibuja sobre la fotografía de las uñas.
 
 ## Visual Theme
 

@@ -24,15 +24,15 @@ uñas en móvil); Halloween utiliza
 y la acción «Reservar por WhatsApp».
 
 Navidad conserva la página clara: marfil, verde abeto en el titular y la galería,
-rojo esmalte en la reserva y dorado champán solo decorativo (filete de cabecera,
-bordes y reserva dentro de la galería). Una nevada sutil cae dentro de la foto,
-no intercepta clics y se queda quieta con movimiento reducido. Un gorro de Papá
-Noel corona el botón de reserva de la portada, y una pila de regalos sigue a
-«Nails» en el logotipo de la cabecera y en el del pie. Un muñeco de nieve con gorro, bufanda y manoplas está
-de pie sobre la línea base de «Manicura y», en el titular. Un árbol con guirnalda acompaña al título
-«Servicios». Guirnaldas de pino con luces y bolas cuelgan del borde superior de
-Trabajos, Servicios, Dónde estamos y Preguntas; El salón y El equipo empiezan con
-fotografías y quedan libres. Ninguno va sobre la fotografía de las uñas.
+rojo esmalte en la reserva y en la línea de campaña, y dorado champán solo
+decorativo (filete de cabecera, bordes y título de la galería, donde la reserva se
+invierte a marfil). El mensaje de campaña va en la columna de texto, nunca sobre la
+foto. Una nevada cae una sola vez dentro de la foto y se posa; no intercepta clics y
+con movimiento reducido aparece ya posada. Un gorro de Papá Noel corona el botón de
+reserva, y la escena de muñeco, árbol y regalos lo acompaña: a su lado en
+escritorio y debajo en móvil. Una pila de regalos sigue a «Nails» en los dos
+logotipos. Las guirnaldas cuelgan solo de Trabajos y Dónde estamos. Ningún adorno
+va sobre la fotografía de las uñas.
 
 Halloween recupera los murciélagos en vuelo y la araña sobre el botón de reserva,
 sin calabaza. La decoración no intercepta clics y queda por debajo de los
@@ -50,8 +50,8 @@ Para preparar San Valentín u otra campaña:
 3. Actívala con `SITE_THEME=nombre`. Monta la decoración condicionalmente y
    comprueba reserva, cookies y movimiento reducido. La bandada de Halloween
    vive en el Layout; la decoración de la foto (`DecoracionHalloween`,
-   `DecoracionNavidad`) y la etiqueta de campaña permanecen en `Hero.astro`.
-   La etiqueta usa `--campana-fondo` y `--campana-texto`.
+   `DecoracionNavidad`) y la línea de campaña permanecen en `Hero.astro`.
+   La línea se pinta con `--campana-color`; nunca va sobre la foto.
 
 `temaPorDefecto` en `src/data/temporadas.ts` permite cambiar el valor sin usar
 variables de entorno. Un nombre desconocido detiene la compilación con un error

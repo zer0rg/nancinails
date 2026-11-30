@@ -90,17 +90,17 @@ html[data-tema='navidad'] {
   --reserva-fondo: #a3242f;
   --reserva-texto: #faf6ef;
   --reserva-hover: #851c26;
-  --campana-fondo: #1f3d2fd9;
-  --campana-texto: #faf6ef;
+  --campana-color: #a3242f;
 }
 
-/* The gallery turns evergreen; red would sink into it, so booking goes gold. */
+/* The gallery turns evergreen; red would sink into it, so booking inverts to
+   ivory, the same button the default theme inverts on its dark band. */
 [data-tema='navidad'] [data-invertido] {
   --tinta: #1f3d2f;
   --tinta-media: #31584a;
-  --reserva-fondo: #d9bf86;
+  --reserva-fondo: #faf6ef;
   --reserva-texto: #1f3d2f;
-  --reserva-hover: #e6d2a3;
+  --reserva-hover: #efe5d2;
 }
 
 [data-tema='navidad'] .cabecera {
@@ -146,6 +146,46 @@ html[data-tema='navidad'] {
   pointer-events: none;
 }
 
+/* One composed scene (snowman, tree and presents). On mobile it stands under the
+   booking button, right-aligned, before the photo. */
+[data-tema='navidad'] .hero .texto::after {
+  content: '';
+  display: block;
+  width: 9.5rem;
+  height: 5.9rem;
+  margin: var(--espacio-md) 0 0 auto;
+  background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
+  pointer-events: none;
+}
+
+/* On desktop the scene stands beside the booking button, its feet on the
+   button's baseline, so the call to action and the scene read as one group. */
+@media (min-width: 60rem) {
+  [data-tema='navidad'] .hero .texto::after {
+    display: none;
+  }
+
+  [data-tema='navidad'] .hero .acciones {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+  }
+
+  /* The button keeps its one line; only the scene gives way. */
+  [data-tema='navidad'] .hero .acciones .boton {
+    flex-shrink: 0;
+  }
+
+  /* Shrinks with the column instead of wrapping onto a line of its own. */
+  [data-tema='navidad'] .hero .acciones::after {
+    content: '';
+    flex: 0 1 10rem;
+    min-width: 6.5rem;
+    height: 6.2rem;
+    background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
+    pointer-events: none;
+  }
+}
+
 /* The campaign artwork holds its nails higher than the regular photograph. */
 [data-tema='navidad'] .hero .imagen > img {
   object-position: 50% 35%;
@@ -163,45 +203,20 @@ html[data-tema='navidad'] {
   color: var(--champan);
 }
 
-/* The tree ornaments the Services heading like a typographic flourish. */
-[data-tema='navidad'] #tarifas .titulo-seccion::after {
-  content: '';
-  display: inline-block;
-  width: 0.75em;
-  height: 1em;
-  margin-left: 0.2em;
-  vertical-align: -0.12em;
-  background: url('/decoracion/navidad/arbol.svg') no-repeat center bottom / contain;
-  pointer-events: none;
-}
-
 /* The footer rule turns champagne to close the page. */
 [data-tema='navidad'] footer.pie {
   border-top-color: var(--champan);
 }
 
-/* The snowman stands on the baseline of the headline's short first line, a
-   typographic ornament like the tree beside «Servicios». The negative margin
-   keeps the figure from growing the line box. */
-[data-tema='navidad'] .hero .titular > span::after {
-  content: '';
-  display: inline-block;
-  width: 1.01em;
-  height: 1.35em;
-  margin-top: -0.7em;
-  margin-left: 0.08em;
-  vertical-align: baseline;
-  background: url('/decoracion/navidad/muneco.svg') no-repeat center bottom / contain;
-  pointer-events: none;
-}
-
 /* Pine garlands with lights and baubles hang from the top of the open sections.
-   Sections that open with photographs (.salon, .vida-salon) stay clear. */
-[data-tema='navidad'] :is(#trabajos, #tarifas, #donde, .preguntas) {
+   Only the evergreen gallery and the visit section carry one, so two garlands
+   never stack across neighbouring sections; sections that open with
+   photographs stay clear. */
+[data-tema='navidad'] :is(#trabajos, #donde) {
   position: relative;
 }
 
-[data-tema='navidad'] :is(#trabajos, #tarifas, #donde, .preguntas)::before {
+[data-tema='navidad'] :is(#trabajos, #donde)::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
@@ -211,7 +226,7 @@ html[data-tema='navidad'] {
 }
 
 @media (min-width: 60rem) {
-  [data-tema='navidad'] :is(#trabajos, #tarifas, #donde, .preguntas)::before {
+  [data-tema='navidad'] :is(#trabajos, #donde)::before {
     height: 5.75rem;
   }
 }

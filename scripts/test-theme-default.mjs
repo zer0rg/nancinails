@@ -17,6 +17,8 @@ test('the default theme removes every seasonal decoration across public routes',
       assert.equal(await page.locator('iframe[data-src-consentido]').getAttribute('src'), null)
       assert.equal(await page.locator('footer.pie').evaluate(footer =>
         getComputedStyle(footer, '::before').backgroundImage), 'none')
+      assert.equal(await page.locator('.logo .nombre').evaluateAll(names => names.filter(name =>
+        getComputedStyle(name, '::after').backgroundImage !== 'none').length), 0)
       assert.equal(await page.locator('main > .seccion').evaluateAll(sections => sections.filter(section =>
         getComputedStyle(section, '::before').backgroundImage !== 'none').length), 0)
       if (route === '/') {

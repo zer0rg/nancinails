@@ -24,7 +24,7 @@ test('the regular build runs the Christmas campaign across public routes', async
   })
 })
 
-test('the Christmas hero frames real work and books a Christmas manicure', async () => {
+test('the Christmas hero frames the campaign artwork and books a Christmas manicure', async () => {
   await withBrowser(async ({ browser, url }) => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
     await page.goto(url)
@@ -59,25 +59,22 @@ test('the Christmas hero frames real work and books a Christmas manicure', async
     assert.ok(hat.left >= 0 && hat.top < hat.buttonTop, JSON.stringify(hat))
     assert.equal(hat.events, 'none')
 
-    // The campaign signature: the same hat on the header logo, and no other figures.
-    const logoHat = await page.locator('.cabecera .logo .nombre > span:first-child').evaluate(element => {
-      const style = getComputedStyle(element, '::before')
-      const rect = element.getBoundingClientRect()
-      return {
-        image: style.backgroundImage,
-        events: style.pointerEvents,
-        top: rect.top + parseFloat(style.top),
-        left: rect.left + parseFloat(style.left),
-      }
-    })
-    assert.match(logoHat.image, /gorro\.svg/)
-    assert.equal(logoHat.events, 'none')
-    assert.ok(logoHat.top >= 0 && logoHat.left >= 0, JSON.stringify(logoHat))
-    assert.equal(await page.locator('.figuras-navidad').count(), 0, 'The hero photograph carries no figures')
-    assert.equal(await page.locator('.pie-pagina .logo .nombre > span:first-child, footer .logo .nombre > span:first-child')
-      .evaluateAll(elements => elements.filter(element =>
-        getComputedStyle(element, '::before').backgroundImage !== 'none').length), 0,
-    'Only the header logo wears the hat')
+    // Both logos carry a small stack of presents after «Nails»; the hat stays on the button only.
+    const logos = await page.locator('.cabecera .logo .nombre, footer .logo .nombre').evaluateAll(names =>
+      names.map(name => ({
+        gifts: getComputedStyle(name, '::after').backgroundImage,
+        events: getComputedStyle(name, '::after').pointerEvents,
+        hat: getComputedStyle(name.firstElementChild, '::before').backgroundImage,
+        right: name.getBoundingClientRect().right,
+      })))
+    assert.equal(logos.length, 2)
+    for (const logo of logos) {
+      assert.match(logo.gifts, /regalos\.svg/, JSON.stringify(logo))
+      assert.equal(logo.events, 'none')
+      assert.equal(logo.hat, 'none', 'The logo no longer wears the hat')
+    }
+    assert.equal(await page.evaluate(() =>
+      document.documentElement.scrollWidth - document.documentElement.clientWidth), 0)
     assert.equal(await hero.locator('.titular em').evaluate(element => getComputedStyle(element).color),
       'rgb(31, 61, 47)', 'The headline accent is evergreen')
     await page.close()

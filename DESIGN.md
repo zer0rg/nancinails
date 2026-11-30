@@ -25,8 +25,9 @@ dentro de ella, donde el rojo se hundiría sobre el verde (1.6:1). La imagen de
 portada es una manicura navideña de campaña (purpurina roja y dorada, copo de
 nieve y lazo) sobre ramas nevadas y luces cálidas. Una nevada de copos pequeños cae
 dentro de la foto, sin JavaScript, y se queda quieta con movimiento reducido.
-La firma de campaña es un gorro de Papá Noel, con la misma paleta, sobre la
-esquina del botón de reserva y sobre la «N» del logotipo de la cabecera. Un árbol
+Un gorro de Papá Noel, con la misma paleta, corona la esquina del botón de
+reserva. Los dos logotipos (cabecera y pie) llevan tras «Nails» una pequeña pila
+de regalos: rojo con lazo dorado, verde abeto y marfil con lazo rojo. Un árbol
 con guirnalda dorada acompaña al título «Servicios» como un adorno tipográfico, y
 un muñeco de nieve detallado (gorro, bufanda y manoplas rojos) está de pie sobre la
 línea base de «Manicura y», la primera línea corta del titular: dos adornos

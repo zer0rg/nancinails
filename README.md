@@ -27,8 +27,8 @@ Navidad conserva la página clara: marfil, verde abeto en el titular y la galer�
 rojo esmalte en la reserva y dorado champán solo decorativo (filete de cabecera,
 bordes y reserva dentro de la galería). Una nevada sutil cae dentro de la foto,
 no intercepta clics y se queda quieta con movimiento reducido. Un gorro de Papá
-Noel corona el botón de reserva de la portada y la «N» del logotipo de la
-cabecera (no el del pie). Un muñeco de nieve con gorro, bufanda y manoplas está
+Noel corona el botón de reserva de la portada, y una pila de regalos sigue a
+«Nails» en el logotipo de la cabecera y en el del pie. Un muñeco de nieve con gorro, bufanda y manoplas está
 de pie sobre la línea base de «Manicura y», en el titular. Un árbol con guirnalda acompaña al título
 «Servicios». Guirnaldas de pino con luces y bolas cuelgan del borde superior de
 Trabajos, Servicios, Dónde estamos y Preguntas; El salón y El equipo empiezan con

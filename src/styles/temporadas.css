@@ -111,20 +111,17 @@ html[data-tema='navidad'] {
   color: var(--laca);
 }
 
-/* The booking button's hat doubles as the campaign signature on the header logo. */
-[data-tema='navidad'] .cabecera .logo .nombre > span:first-child {
-  position: relative;
-}
-
-[data-tema='navidad'] .cabecera .logo .nombre > span:first-child::before {
+/* A small stack of presents follows «Nails» on every logo (header and footer).
+   The negative margin keeps the signature's spacing untouched. */
+[data-tema='navidad'] .logo .nombre::after {
   content: '';
-  position: absolute;
-  left: -0.36em;
-  top: -0.38em;
-  width: 0.9em;
-  height: 0.79em;
-  background: url('/decoracion/navidad/gorro.svg') no-repeat center / contain;
-  rotate: -22deg;
+  display: inline-block;
+  width: 1.27em;
+  height: 0.95em;
+  margin-top: -0.6em;
+  margin-left: 0.18em;
+  vertical-align: baseline;
+  background: url('/decoracion/navidad/regalos.svg') no-repeat center bottom / contain;
   pointer-events: none;
 }
 

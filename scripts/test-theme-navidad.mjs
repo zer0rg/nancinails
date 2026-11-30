@@ -3,7 +3,7 @@ import test from 'node:test'
 import { withBrowser } from './browser-test-support.mjs'
 
 // Run against the regular build: the Christmas campaign is the active default.
-const christmasAlt = 'Manicura roja intensa y brillante en uñas almendradas, sobre una toalla blanca'
+const christmasAlt = 'Manicura navideña almendrada con purpurina roja y dorada, un copo de nieve y un lazo rojo pintados a mano, sobre ramas nevadas y luces cálidas'
 
 test('the regular build runs the Christmas campaign across public routes', async () => {
   await withBrowser(async ({ browser, url }) => {
@@ -31,8 +31,10 @@ test('the Christmas hero frames real work and books a Christmas manicure', async
     const hero = page.locator('.hero')
     const image = hero.locator('.imagen > img')
     assert.equal(await image.getAttribute('alt'), christmasAlt)
-    assert.match(await image.getAttribute('src'), /\/rojo-clasico-corta\.[^/]+$/)
+    assert.match(await image.getAttribute('src'), /\/hero-navidad\.[^/]+$/)
     assert.match(await hero.locator('.imagen .hero-campana').innerText(), /Navidad/)
+    // All five nails stay in the mobile crop of the campaign artwork.
+    assert.equal(await image.evaluate(img => getComputedStyle(img).objectPosition), '50% 35%')
 
     const button = hero.locator('.boton')
     const booking = new URL(await button.getAttribute('href'))

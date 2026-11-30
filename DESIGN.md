@@ -21,8 +21,9 @@ pleno sol. Papel marfil `#faf6ef`, tinta con traza de abeto `#1b2420`, verde abe
 `#1f3d2f` en el titular en cursiva y en el fondo de la galería, rojo esmalte
 `#a3242f` en la reserva (6.8:1 con su texto) y dorado champán `#d9bf86` solo como
 detalle: filete bajo la cabecera, bordes de la galería, su título y la reserva
-dentro de ella, donde el rojo se hundiría sobre el verde (1.6:1). La foto de
-portada es trabajo real en rojo, sin atrezo. Una nevada de copos pequeños cae
+dentro de ella, donde el rojo se hundiría sobre el verde (1.6:1). La imagen de
+portada es una manicura navideña de campaña (purpurina roja y dorada, copo de
+nieve y lazo) sobre ramas nevadas y luces cálidas. Una nevada de copos pequeños cae
 dentro de la foto, sin JavaScript, y se queda quieta con movimiento reducido.
 La firma de campaña es un gorro de Papá Noel, con la misma paleta, sobre la
 esquina del botón de reserva y sobre la «N» del logotipo de la cabecera. Un árbol

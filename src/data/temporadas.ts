@@ -1,6 +1,6 @@
 import type { ImageMetadata } from 'astro'
 import heroHalloween from '../assets/hero-halloween.png'
-import rojoClasico from '../assets/galeria/rojo-clasico-corta.jpg'
+import heroNavidad from '../assets/hero-navidad.png'
 
 type Campana = {
   portada: {
@@ -31,10 +31,9 @@ export const temporadas = {
   },
   navidad: {
     portada: {
-      // Real studio work: the classic red reads as Christmas without staged props.
       imagen: {
-        src: rojoClasico,
-        alt: 'Manicura roja intensa y brillante en uñas almendradas, sobre una toalla blanca',
+        src: heroNavidad,
+        alt: 'Manicura navideña almendrada con purpurina roja y dorada, un copo de nieve y un lazo rojo pintados a mano, sobre ramas nevadas y luces cálidas',
       },
       lineas: ['Brilla', 'estas', 'fiestas.'],
       descripcion: 'Navidad: rojos, dorados y destellos pintados a mano.',

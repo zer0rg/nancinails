@@ -15,8 +15,8 @@ const campaigns = {
     copy: /Halloween/,
   },
   navidad: {
-    alt: 'Manicura roja intensa y brillante en uñas almendradas, sobre una toalla blanca',
-    src: /\/rojo-clasico-corta\.[^/]+$/,
+    alt: 'Manicura navideña almendrada con purpurina roja y dorada, un copo de nieve y un lazo rojo pintados a mano, sobre ramas nevadas y luces cálidas',
+    src: /\/hero-navidad\.[^/]+$/,
     booking: 'Hola Nanci, me gustaría pedir cita para una manicura para Navidad.',
     copy: /Navidad/,
   },

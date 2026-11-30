@@ -17,7 +17,8 @@ cambia `temaPorDefecto`. Para reactivar Halloween, usa `SITE_THEME=halloween`;
 En local reinicia Astro y, en producción, recompila y despliega: la web es estática.
 
 El interruptor cambia la paleta, el mensaje y la imagen de campaña. Navidad usa
-la foto real `src/assets/galeria/rojo-clasico-corta.jpg`; Halloween utiliza
+`src/assets/hero-navidad.png` (encuadrada al 50 % 35 % para conservar las cinco
+uñas en móvil); Halloween utiliza
 `src/assets/hero-halloween.png`; `default` conserva la fotografía real
 `src/assets/hero.jpg`. Todos mantienen el titular de manicura y pedicura en Rivas
 y la acción «Reservar por WhatsApp».

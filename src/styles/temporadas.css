@@ -149,6 +149,11 @@ html[data-tema='navidad'] {
   pointer-events: none;
 }
 
+/* The campaign artwork holds its nails higher than the regular photograph. */
+[data-tema='navidad'] .hero .imagen > img {
+  object-position: 50% 35%;
+}
+
 [data-tema='navidad'] .hero .titular em {
   color: var(--abeto);
 }

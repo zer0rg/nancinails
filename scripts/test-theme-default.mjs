@@ -17,10 +17,13 @@ test('the default theme removes every seasonal decoration across public routes',
       assert.equal(await page.locator('iframe[data-src-consentido]').getAttribute('src'), null)
       assert.equal(await page.locator('footer.pie').evaluate(footer =>
         getComputedStyle(footer, '::before').backgroundImage), 'none')
+      assert.equal(await page.locator('main > .seccion').evaluateAll(sections => sections.filter(section =>
+        getComputedStyle(section, '::before').backgroundImage !== 'none').length), 0)
       if (route === '/') {
         const hero = page.locator('.hero')
         assert.match(await hero.locator('.imagen > img').getAttribute('src'), /\/hero\.[^/]+$/)
         assert.equal(await hero.locator('.boton').evaluate(button => getComputedStyle(button, '::before').backgroundImage), 'none')
+        assert.equal(await hero.locator('.boton').evaluate(button => getComputedStyle(button, '::after').backgroundImage), 'none')
         const booking = new URL(await hero.locator('.boton').getAttribute('href'))
         assert.equal(booking.searchParams.get('text'), 'Hola Nanci, me gustaría pedir cita.')
       }

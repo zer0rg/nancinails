@@ -27,8 +27,12 @@ dentro de la foto, sin JavaScript, y se queda quieta con movimiento reducido.
 La firma de campaña es un gorro de Papá Noel, con la misma paleta, sobre la
 esquina del botón de reserva y sobre la «N» del logotipo de la cabecera. Un árbol
 con guirnalda dorada acompaña al título «Servicios» como un adorno tipográfico, y
-un muñeco de nieve con gorro y bufanda rojos pisa el filete dorado del pie de
-página. Las figuras nunca van sobre la fotografía de las uñas: la versión plana
+un muñeco de nieve detallado (gorro, bufanda y manoplas rojos) está de pie sobre la
+línea base de «Manicura y», la primera línea corta del titular: dos adornos
+tipográficos, sin cambiar la altura de las líneas. Sobre el botón de reserva
+quedaba recargado; el botón conserva solo el gorro. Guirnaldas de pino con luces cálidas, acebo y bolas
+rojas y doradas cuelgan, repetidas sin costura, del relleno superior de las
+secciones abiertas; nunca de las que empiezan con una fotografía. Las figuras nunca van sobre la fotografía de las uñas: la versión plana
 dentro de la foto restaba calidad al trabajo real.
 
 ## Visual Theme

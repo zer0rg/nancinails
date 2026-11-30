@@ -173,26 +173,43 @@ html[data-tema='navidad'] {
   pointer-events: none;
 }
 
-/* The snowman stands on the footer's top rule, clear of the map above. */
+/* The footer rule turns champagne to close the page. */
 [data-tema='navidad'] footer.pie {
-  position: relative;
   border-top-color: var(--champan);
 }
 
-[data-tema='navidad'] footer.pie::before {
+/* The snowman stands on the baseline of the headline's short first line, a
+   typographic ornament like the tree beside «Servicios». The negative margin
+   keeps the figure from growing the line box. */
+[data-tema='navidad'] .hero .titular > span::after {
   content: '';
-  position: absolute;
-  right: var(--margen);
-  bottom: calc(100% - 0.15rem);
-  width: 3.75rem;
-  height: 5rem;
+  display: inline-block;
+  width: 1.01em;
+  height: 1.35em;
+  margin-top: -0.7em;
+  margin-left: 0.08em;
+  vertical-align: baseline;
   background: url('/decoracion/navidad/muneco.svg') no-repeat center bottom / contain;
   pointer-events: none;
 }
 
+/* Pine garlands with lights and baubles hang from the top of the open sections.
+   Sections that open with photographs (.salon, .vida-salon) stay clear. */
+[data-tema='navidad'] :is(#trabajos, #tarifas, #donde, .preguntas) {
+  position: relative;
+}
+
+[data-tema='navidad'] :is(#trabajos, #tarifas, #donde, .preguntas)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3.25rem;
+  background: url('/decoracion/navidad/guirnalda.svg') repeat-x left top / auto 100%;
+  pointer-events: none;
+}
+
 @media (min-width: 60rem) {
-  [data-tema='navidad'] footer.pie::before {
-    width: 4.5rem;
-    height: 6rem;
+  [data-tema='navidad'] :is(#trabajos, #tarifas, #donde, .preguntas)::before {
+    height: 5.75rem;
   }
 }

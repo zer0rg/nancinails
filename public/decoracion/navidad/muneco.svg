@@ -1,37 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 80">
   <defs>
-    <radialGradient id="nieve" cx="0.38" cy="0.32" r="0.75">
+    <radialGradient id="nieve" cx="0.36" cy="0.3" r="0.78">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.7" stop-color="#f5f2ea"/>
-      <stop offset="1" stop-color="#d6ddd8"/>
+      <stop offset="0.62" stop-color="#f6f3ec"/>
+      <stop offset="1" stop-color="#cfd8d3"/>
     </radialGradient>
     <linearGradient id="lana" x1="0" x2="1">
-      <stop offset="0" stop-color="#b8303b"/>
-      <stop offset="1" stop-color="#851c26"/>
+      <stop offset="0" stop-color="#c13844"/>
+      <stop offset="1" stop-color="#7c1922"/>
+    </linearGradient>
+    <linearGradient id="zanahoria" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f29a55"/>
+      <stop offset="1" stop-color="#d0651f"/>
     </linearGradient>
   </defs>
-  <g fill="none" stroke="#6b4a32" stroke-width="1.6" stroke-linecap="round">
-    <path d="M19 38 7 30m4.5 3-1-5.5M11 33.5 5.5 35"/>
-    <path d="m41 38 12-9m-4.5 3.5 1.5-5.5M49 32.5l5 2.5"/>
+  <ellipse cx="30" cy="77" rx="26" ry="2.8" fill="#e3ddd0"/>
+  <g fill="none" stroke="#6b4a32" stroke-width="1.5" stroke-linecap="round">
+    <path d="M19.5 39 8 31.5m4 2.6-.8-4.6M12 34.1l-4.6 1.3"/>
+    <path d="m40.5 39 11.5-8m-4 2.8 1.3-4.5M48 33.8l4.6 1.8"/>
   </g>
-  <ellipse cx="30" cy="77" rx="25" ry="2.6" fill="#e8e3d8"/>
+  <path fill="url(#lana)" d="M6.2 33.6c-1.8-1-2-3.4-.4-4.6 1.4-1 3.3-.6 4 .9l-.6 2.7Z"/>
+  <path fill="url(#lana)" d="M53.8 33.6c1.8-1 2-3.4.4-4.6-1.4-1-3.3-.6-4 .9l.6 2.7Z"/>
   <circle cx="30" cy="61" r="16" fill="url(#nieve)"/>
+  <path fill="#cfd8d3" opacity="0.55" d="M15.5 66q14.5 9 29 0-6 10-14.5 10T15.5 66Z"/>
   <circle cx="30" cy="38.5" r="12" fill="url(#nieve)"/>
+  <path fill="#cfd8d3" opacity="0.5" d="M19 42.5q11 6.5 22 0-4 7-11 7t-11-7Z"/>
   <circle cx="30" cy="20" r="9" fill="url(#nieve)"/>
-  <circle cx="26.8" cy="18.6" r="1.2" fill="#1b2420"/>
-  <circle cx="33.2" cy="18.6" r="1.2" fill="#1b2420"/>
-  <path fill="#e07a3a" d="M30 20.5 37.5 22 30 23.3Z"/>
+  <ellipse cx="25" cy="22" rx="1.6" ry="1" fill="#e8a3a3" opacity="0.6"/>
+  <ellipse cx="35" cy="22" rx="1.6" ry="1" fill="#e8a3a3" opacity="0.6"/>
+  <circle cx="26.8" cy="18.4" r="1.25" fill="#1b2420"/>
+  <circle cx="33.2" cy="18.4" r="1.25" fill="#1b2420"/>
+  <circle cx="27.2" cy="18" r="0.35" fill="#fff"/>
+  <circle cx="33.6" cy="18" r="0.35" fill="#fff"/>
+  <path fill="url(#zanahoria)" d="M30 20.3 38.5 22.2 30 23.4Z"/>
+  <path fill="none" stroke="#b5561a" stroke-width="0.35" d="M32.5 21.2v1.6M35 21.7v.9"/>
   <g fill="#1b2420">
-    <circle cx="26.8" cy="25" r="0.6"/><circle cx="28.8" cy="25.8" r="0.6"/>
-    <circle cx="31.2" cy="25.8" r="0.6"/><circle cx="33.2" cy="25" r="0.6"/>
-    <circle cx="30" cy="38" r="1.1"/><circle cx="30" cy="43.5" r="1.1"/>
-    <circle cx="30" cy="57" r="1.2"/>
+    <circle cx="26.6" cy="25" r="0.6"/><circle cx="28.6" cy="25.9" r="0.6"/>
+    <circle cx="31.4" cy="25.9" r="0.6"/><circle cx="33.4" cy="25" r="0.6"/>
+    <circle cx="30" cy="38" r="1.1"/><circle cx="30" cy="43.2" r="1.1"/>
+    <circle cx="30" cy="56" r="1.2"/><circle cx="30" cy="62" r="1.2"/>
   </g>
-  <path fill="url(#lana)" d="M20.5 27.5q9.5 4 19 0l.8 3.4q-10.3 4.3-20.6 0Z"/>
-  <path fill="url(#lana)" d="m33.5 30.5 2.5 11.5-3.6.8-1.6-11.6Z"/>
-  <path stroke="#d9bf86" stroke-width="0.8" d="M32.8 36.2l3 -.6M33.4 39.3l3-.6"/>
+  <path fill="url(#lana)" d="M20.4 27.4q9.6 4.2 19.2 0l.9 3.5q-10.5 4.4-21 0Z"/>
+  <path fill="none" stroke="#d9bf86" stroke-width="0.7" d="M24 29.6v2.6M28 30.4v2.6M32 30.4v2.6M36 29.6v2.6"/>
+  <path fill="url(#lana)" d="m33.2 30.6 2.6 11.6-3.8.7-1.5-11.7Z"/>
+  <path stroke="#d9bf86" stroke-width="0.8" d="m32.4 35.4 3.4-.7M33 38.6l3.4-.7"/>
+  <path stroke="#7c1922" stroke-width="0.6" stroke-linecap="round" d="M32.4 43v1.6M33.6 42.8v1.7M34.8 42.6v1.6"/>
   <path fill="url(#lana)" d="M21.2 15.5C21 8.5 25 4.5 30 4.5s9 4 8.8 11Z"/>
-  <path fill="none" stroke="#851c26" stroke-width="0.6" opacity="0.6" d="M25 14.5q0-6 3-9M30 14.5V5M35 14.5q0-6-3-9"/>
+  <path fill="none" stroke="#7c1922" stroke-width="0.6" opacity="0.7" d="M25 14.5q0-6 3-9M30 14.5V5M35 14.5q0-6-3-9"/>
   <rect x="20" y="13.4" width="20" height="3.6" rx="1.8" fill="#fffdf8" stroke="#e2dccf" stroke-width="0.4"/>
   <circle cx="30" cy="4.2" r="2.6" fill="#fffdf8" stroke="#e2dccf" stroke-width="0.4"/>
+  <path fill="#1f3d2f" d="M35.5 13.6c1.6-1.9 3.9-2 5-.6-1.2.1-1.8.8-2 1.6Z"/>
+  <circle cx="35.4" cy="14.2" r="1" fill="#a3242f"/>
+  <g fill="#fff" opacity="0.9">
+    <circle cx="8" cy="74" r="0.7"/><circle cx="52" cy="73.5" r="0.6"/><circle cx="45" cy="76" r="0.5"/>
+  </g>
 </svg>

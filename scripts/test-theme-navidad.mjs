@@ -111,7 +111,7 @@ test('Christmas snow stays inside the photograph, ignores clicks and stops with 
 })
 
 for (const width of [390, 1440]) {
-  test(`Christmas tree and snowman sit in open space at ${width}px`, async () => {
+  test(`Christmas tree, snowman and garlands sit in open space at ${width}px`, async () => {
     await withBrowser(async ({ browser, url }) => {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
       await page.goto(url)
@@ -125,21 +125,47 @@ for (const width of [390, 1440]) {
       assert.ok(tree.height >= 32 && tree.width > 0, JSON.stringify(tree))
       assert.equal(tree.lines, 1, 'The tree must not push the heading onto a second line')
 
-      const snowman = await page.locator('footer.pie').evaluate(footer => {
-        const style = getComputedStyle(footer, '::before')
-        const box = footer.getBoundingClientRect()
-        const map = document.querySelector('#donde iframe').getBoundingClientRect()
-        const top = box.top - parseFloat(style.height)
-        const left = box.right - parseFloat(style.right) - parseFloat(style.width)
-        return { image: style.backgroundImage, events: style.pointerEvents, top, left,
-          right: left + parseFloat(style.width), mapBottom: map.bottom, pageWidth: document.documentElement.clientWidth,
-          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }
+      // The snowman stands on the baseline of the headline's short first line.
+      const snowman = await page.locator('.hero .titular > span').evaluate(line => {
+        const style = getComputedStyle(line, '::after')
+        const range = document.createRange()
+        range.selectNodeContents(line)
+        const words = [...range.getClientRects()].filter(rect => rect.width > 0)
+        const end = Math.max(...words.map(rect => rect.right))
+        const second = document.createRange()
+        second.selectNodeContents(line.nextElementSibling)
+        const below = [...second.getClientRects()].filter(rect => rect.width > 0)
+        return { image: style.backgroundImage, events: style.pointerEvents, width: parseFloat(style.width),
+          height: parseFloat(style.height), end, top: Math.min(...words.map(rect => rect.top)),
+          secondTop: Math.min(...below.map(rect => rect.top)), pageWidth: document.documentElement.clientWidth,
+          button: getComputedStyle(document.querySelector('.hero .boton'), '::after').backgroundImage,
+          footer: getComputedStyle(document.querySelector('footer.pie'), '::before').backgroundImage }
       })
-      assert.match(snowman.image, /muneco\.svg/, 'The snowman stands on the footer rule')
+      assert.ok(snowman.end + snowman.width <= snowman.pageWidth, JSON.stringify(snowman))
+      assert.ok(snowman.height >= 32, 'The snowman reads at a glance')
+      assert.equal(snowman.button, 'none', 'The booking button keeps only the hat')
+      assert.match(snowman.image, /muneco\.svg/, 'The snowman stands in the hero')
       assert.equal(snowman.events, 'none')
-      assert.ok(snowman.top >= snowman.mapBottom, `Snowman overlaps the map: ${JSON.stringify(snowman)}`)
-      assert.ok(snowman.left >= 0 && snowman.right <= snowman.pageWidth, JSON.stringify(snowman))
-      assert.equal(snowman.overflow, 0)
+      assert.equal(snowman.footer, 'none', 'There is one snowman, in the hero')
+
+      // Garlands hang in the top padding of the open sections, never over content.
+      const garlands = await page.locator('#trabajos, #tarifas, #donde').evaluateAll(sections =>
+        sections.map(section => {
+          const style = getComputedStyle(section, '::before')
+          const top = section.getBoundingClientRect().top
+          const content = [...section.children].find(child => getComputedStyle(child).position !== 'absolute')
+          return { id: section.id, image: style.backgroundImage, events: style.pointerEvents,
+            bottom: top + parseFloat(style.height), contentTop: content.getBoundingClientRect().top }
+        }))
+      assert.equal(garlands.length, 3)
+      for (const garland of garlands) {
+        assert.match(garland.image, /guirnalda\.svg/, garland.id)
+        assert.equal(garland.events, 'none')
+        assert.ok(garland.bottom <= garland.contentTop, `Garland covers content: ${JSON.stringify(garland)}`)
+      }
+      assert.equal(await page.locator('.salon, .vida-salon').evaluateAll(sections => sections.filter(section =>
+        getComputedStyle(section, '::before').backgroundImage !== 'none').length), 0,
+      'Sections that open with photographs stay clear')
       await page.close()
     })
   })

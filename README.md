@@ -27,9 +27,11 @@ rojo esmalte en la reserva y dorado champán solo decorativo (filete de cabecera
 bordes y reserva dentro de la galería). Una nevada sutil cae dentro de la foto,
 no intercepta clics y se queda quieta con movimiento reducido. Un gorro de Papá
 Noel corona el botón de reserva de la portada y la «N» del logotipo de la
-cabecera (no el del pie). Un árbol con guirnalda acompaña al título «Servicios»
-y un muñeco de nieve pisa el filete dorado del pie de página, bajo el mapa.
-Ninguno va sobre la fotografía de las uñas.
+cabecera (no el del pie). Un muñeco de nieve con gorro, bufanda y manoplas está
+de pie sobre la línea base de «Manicura y», en el titular. Un árbol con guirnalda acompaña al título
+«Servicios». Guirnaldas de pino con luces y bolas cuelgan del borde superior de
+Trabajos, Servicios, Dónde estamos y Preguntas; El salón y El equipo empiezan con
+fotografías y quedan libres. Ninguno va sobre la fotografía de las uñas.
 
 Halloween recupera los murciélagos en vuelo y la araña sobre el botón de reserva,
 sin calabaza. La decoración no intercepta clics y queda por debajo de los

@@ -15,6 +15,19 @@ reducido oculta la bandada. El titular y la reserva son estables entre campañas
 La galería mantiene su contraste oscuro/claro; las reservas comparten un acento
 naranja en todas las páginas.
 
+Navidad («invierno claro») es la campaña activa. A diferencia de Halloween,
+conserva el tema claro por la misma razón que el diseño base: lectura en móvil a
+pleno sol. Papel marfil `#faf6ef`, tinta con traza de abeto `#1b2420`, verde abeto
+`#1f3d2f` en el titular en cursiva y en el fondo de la galería, rojo esmalte
+`#a3242f` en la reserva (6.8:1 con su texto) y dorado champán `#d9bf86` solo como
+detalle: filete bajo la cabecera, bordes de la galería, su título y la reserva
+dentro de ella, donde el rojo se hundiría sobre el verde (1.6:1). La foto de
+portada es trabajo real en rojo, sin atrezo. Una nevada de copos pequeños cae
+dentro de la foto, sin JavaScript, y se queda quieta con movimiento reducido.
+Los adornos figurativos son pequeños y planos, con la misma paleta: un gorro de
+Papá Noel sobre la esquina del botón de reserva y un árbol con un muñeco de nieve
+en la esquina inferior derecha de la foto, nunca sobre las uñas.
+
 ## Visual Theme
 
 **Editorial de moda en blanco y negro.** La referencia es una portada de Vogue o Harper's Bazaar: negro sobre blanco, serif de altísimo contraste a tamaño enorme, composición asimétrica y fotografía a sangre.

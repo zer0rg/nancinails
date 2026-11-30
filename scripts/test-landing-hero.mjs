@@ -4,7 +4,24 @@ import { withBrowser } from './browser-test-support.mjs'
 
 const photoAlt = 'Uñas almendradas en negro con efecto carey y una flor difuminada, sobre adelfas rosas'
 const halloweenAlt = 'Manicura de inspiración Halloween en negro y naranja, con un murciélago y una telaraña fina sobre fondo otoñal'
-const decorations = '.bandada, .calabaza-flotante, .halloween-escena, .hero-campana, .hero-calabaza, .hero-arana'
+const decorations = '.bandada, .calabaza-flotante, .halloween-escena, .nevada, .figuras-navidad, .hero-campana, .hero-calabaza, .hero-arana'
+// What the hero promises in each theme; the build under test decides which applies.
+const campaigns = {
+  default: { alt: photoAlt, src: /\/hero\.[^/]+$/, booking: 'Hola Nanci, me gustaría pedir cita.' },
+  halloween: {
+    alt: halloweenAlt,
+    src: /\/hero-halloween\.[^/]+$/,
+    booking: 'Hola Nanci, me gustaría pedir cita para una manicura para Halloween.',
+    copy: /Halloween/,
+  },
+  navidad: {
+    alt: 'Manicura roja intensa y brillante en uñas almendradas, sobre una toalla blanca',
+    src: /\/rojo-clasico-corta\.[^/]+$/,
+    booking: 'Hola Nanci, me gustaría pedir cita para una manicura para Navidad.',
+    copy: /Navidad/,
+  },
+}
+const campaignOf = async (page) => campaigns[await page.locator('html').getAttribute('data-tema')]
 
 for (const width of [360, 390, 768, 1440]) {
   test(`Hero and first-visit controls at ${width}px`, async (t) => {
@@ -28,10 +45,7 @@ for (const width of [360, 390, 768, 1440]) {
         assert.equal(await hero.getByRole('link', { name: /^Reservar por WhatsApp$/i }).count(), 1)
         const booking = new URL(await links.getAttribute('href'))
         assert.equal(booking.origin + booking.pathname, 'https://wa.me/34648760840')
-        const seasonal = await page.locator('html').getAttribute('data-tema') === 'halloween'
-        assert.equal(booking.searchParams.get('text'), seasonal
-          ? 'Hola Nanci, me gustaría pedir cita para una manicura para Halloween.'
-          : 'Hola Nanci, me gustaría pedir cita.')
+        assert.equal(booking.searchParams.get('text'), (await campaignOf(page)).booking)
       })
 
       await t.test('Keeps the title to two lines without horizontal overflow', async () => {
@@ -63,9 +77,9 @@ for (const width of [360, 390, 768, 1440]) {
 
       await t.test('Uses the campaign photograph while preserving the default photograph', async () => {
         const image = hero.locator('.imagen > img')
-        const seasonal = await page.locator('html').getAttribute('data-tema') === 'halloween'
-        assert.equal(await image.getAttribute('alt'), seasonal ? halloweenAlt : photoAlt)
-        assert.match(await image.getAttribute('src'), seasonal ? /\/hero-halloween\.[^/]+$/ : /\/hero\.[^/]+$/)
+        const campaign = await campaignOf(page)
+        assert.equal(await image.getAttribute('alt'), campaign.alt)
+        assert.match(await image.getAttribute('src'), campaign.src)
         assert.ok(await image.evaluate((img) => img.complete && img.naturalWidth > 0))
         const media = hero.locator('.imagen')
         assert.equal(await media.evaluate((element) => getComputedStyle(element).overflow), 'hidden')
@@ -73,7 +87,7 @@ for (const width of [360, 390, 768, 1440]) {
           elements.filter((element) => !element.closest('.hero .imagen') && !element.matches('.bandada')).length)
         assert.equal(outside, 0, 'Only the requested bat flock may sit outside hero media')
         const mediaBox = await media.boundingBox()
-        for (const decoration of await media.locator('.hero-campana, .hero-calabaza, .hero-arana').all()) {
+        for (const decoration of await media.locator('.nevada, .figuras-navidad, .hero-campana, .hero-calabaza, .hero-arana').all()) {
           const box = await decoration.boundingBox()
           assert.ok(box.x >= mediaBox.x && box.y >= mediaBox.y
             && box.x + box.width <= mediaBox.x + mediaBox.width
@@ -82,14 +96,14 @@ for (const width of [360, 390, 768, 1440]) {
         }
         assert.equal(await page.locator('#salon .titulo-seccion').evaluate((heading) =>
           getComputedStyle(heading, '::before').content), 'none')
-        if (seasonal) assert.match(await media.innerText(), /Halloween/)
+        if (campaign.copy) assert.match(await media.innerText(), campaign.copy)
       })
 
       await t.test('Removes the unwanted pumpkin without relocating it', async () => {
         assert.equal(await page.locator('.hero-calabaza, .calabaza-flotante').count(), 0)
       })
 
-      await t.test('Restores the spider above the booking button only for Halloween', async () => {
+      await t.test('Tops the booking button with the spider or Santa hat only in their campaigns', async () => {
         const seasonal = await page.locator('html').getAttribute('data-tema') === 'halloween'
         const spider = await hero.locator('.boton').evaluate((button) => {
           const rect = button.getBoundingClientRect()
@@ -100,6 +114,8 @@ for (const width of [360, 390, 768, 1440]) {
           assert.match(spider.image, /arana\.svg/)
           assert.ok(spider.top < (await hero.locator('.boton').boundingBox()).y)
           assert.ok(spider.right <= width)
+        } else if (await page.locator('html').getAttribute('data-tema') === 'navidad') {
+          assert.match(spider.image, /gorro\.svg/)
         } else assert.equal(spider.image, 'none')
       })
 

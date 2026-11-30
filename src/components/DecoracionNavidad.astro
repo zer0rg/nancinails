@@ -1,0 +1,142 @@
+---
+// Snow over the campaign photograph: SVG and CSS only, no JavaScript.
+// x: column, y: resting height when motion is reduced, d: fall time, r: phase.
+const copos = [
+  { x: '6%', y: '18cqh', tamano: '0.55rem', d: '13s', r: '-2s', deriva: '1.2rem' },
+  { x: '14%', y: '62cqh', tamano: '0.9rem', d: '17s', r: '-11s', deriva: '-0.8rem', estrella: true },
+  { x: '23%', y: '35cqh', tamano: '0.4rem', d: '11s', r: '-6s', deriva: '0.6rem' },
+  { x: '33%', y: '80cqh', tamano: '0.65rem', d: '15s', r: '-9s', deriva: '-1.4rem' },
+  { x: '42%', y: '12cqh', tamano: '0.75rem', d: '19s', r: '-4s', deriva: '1rem', estrella: true },
+  { x: '51%', y: '48cqh', tamano: '0.45rem', d: '12s', r: '-8s', deriva: '-0.5rem' },
+  { x: '60%', y: '26cqh', tamano: '0.6rem', d: '14s', r: '-12s', deriva: '0.9rem' },
+  { x: '69%', y: '70cqh', tamano: '0.95rem', d: '21s', r: '-15s', deriva: '-1rem', estrella: true },
+  { x: '78%', y: '40cqh', tamano: '0.5rem', d: '13s', r: '-3s', deriva: '1.3rem' },
+  { x: '86%', y: '8cqh', tamano: '0.7rem', d: '16s', r: '-10s', deriva: '-0.7rem' },
+  { x: '93%', y: '56cqh', tamano: '0.4rem', d: '10s', r: '-5s', deriva: '0.4rem' },
+  { x: '47%', y: '90cqh', tamano: '0.55rem', d: '18s', r: '-14s', deriva: '0.8rem' },
+]
+---
+
+<div class="nevada" aria-hidden="true">
+  {copos.map((copo) => (
+    <span
+      class="copo"
+      style={`--x: ${copo.x}; --y: ${copo.y}; --tamano: ${copo.tamano}; --duracion: ${copo.d}; --retraso: ${copo.r}; --deriva: ${copo.deriva}`}
+    >
+      {copo.estrella ? (
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M12 1v22M2.5 6.5l19 11M2.5 17.5l19-11M9 3l3 3 3-3M9 21l3-3 3 3" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="12" cy="12" r="10" />
+        </svg>
+      )}
+    </span>
+  ))}
+</div>
+
+{/* Tree and snowman stand in the lower corner, clear of the nails and the label. */}
+<div class="figuras-navidad" aria-hidden="true">
+  <svg class="arbol" viewBox="0 0 48 64" focusable="false">
+    <rect x="21" y="52" width="6" height="9" fill="#6b4a32" />
+    <path fill="#1f3d2f" d="M24 22 6 54h36Z" />
+    <path fill="#27493a" d="M24 14 9 40h30Z" />
+    <path fill="#31584a" d="M24 7 12 28h24Z" />
+    <path fill="#d9bf86" d="m24 0 2 5h5l-4 3 1.5 5L24 10l-4.5 3L21 8l-4-3h5Z" />
+    <circle cx="18" cy="34" r="2" fill="#a3242f" />
+    <circle cx="29" cy="25" r="1.8" fill="#d9bf86" />
+    <circle cx="31" cy="44" r="2.2" fill="#a3242f" />
+    <circle cx="16" cy="48" r="1.8" fill="#d9bf86" />
+    <circle cx="25" cy="38" r="1.6" fill="#fffdf8" />
+  </svg>
+  <svg class="muneco" viewBox="0 0 48 64" focusable="false">
+    <circle cx="24" cy="47" r="15" fill="#fffdf8" stroke="#c9d1cc" />
+    <circle cx="24" cy="24" r="10" fill="#fffdf8" stroke="#c9d1cc" />
+    <rect x="15" y="12" width="18" height="2.5" rx="1" fill="#1b2420" />
+    <rect x="18" y="2" width="12" height="11" rx="1" fill="#1b2420" />
+    <rect x="18" y="9" width="12" height="2" fill="#a3242f" />
+    <circle cx="20.5" cy="22" r="1.3" fill="#1b2420" />
+    <circle cx="27.5" cy="22" r="1.3" fill="#1b2420" />
+    <path fill="#e07a3a" d="m24 25 7 2-7 1.2Z" />
+    <path fill="#a3242f" d="M14 32c6 3 14 3 20 0l1 3c-7 3-15 3-22 0Z" />
+    <path fill="#a3242f" d="m29 34 4 9-3 1-4-9Z" />
+    <circle cx="24" cy="42" r="1.3" fill="#1b2420" />
+    <circle cx="24" cy="49" r="1.3" fill="#1b2420" />
+  </svg>
+</div>
+
+<style>
+  .nevada {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    /* Lets every flake fall exactly the photograph's height. */
+    container-type: size;
+    /* A faint evergreen veil keeps white flakes visible on light areas. */
+    background: linear-gradient(180deg, #1f3d2f40, transparent 38%, transparent 72%, #1f3d2f59);
+  }
+
+  .copo {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--tamano);
+    color: #fffdf8;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 2px #1f3d2f80);
+    animation: caer var(--duracion) var(--retraso) linear infinite;
+  }
+
+  .copo svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  @keyframes caer {
+    from { transform: translate(0, -1.5rem) rotate(0deg); }
+    50% { transform: translate(var(--deriva), 50cqh) rotate(90deg); }
+    to { transform: translate(0, calc(100cqh + 1.5rem)) rotate(180deg); }
+  }
+
+  .figuras-navidad {
+    position: absolute;
+    right: var(--espacio-sm);
+    bottom: var(--espacio-sm);
+    display: flex;
+    align-items: flex-end;
+    gap: 0.15rem;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px #1b242066);
+  }
+
+  .figuras-navidad svg {
+    display: block;
+    height: 4.5rem;
+    width: auto;
+  }
+
+  .figuras-navidad .arbol {
+    height: 5.25rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    .copo:nth-child(n + 9) { display: none; }
+    .figuras-navidad svg { height: 3rem; }
+    .figuras-navidad .arbol { height: 3.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* Still snow: flakes rest where they are instead of disappearing. */
+    .copo {
+      animation: none;
+      transform: translateY(var(--y));
+    }
+  }
+</style>

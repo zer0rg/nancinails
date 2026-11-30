@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro'
 import heroHalloween from '../assets/hero-halloween.png'
+import rojoClasico from '../assets/galeria/rojo-clasico-corta.jpg'
 
 type Campana = {
   portada: {
@@ -28,12 +29,26 @@ export const temporadas = {
       pie: 'Manicura y pedicura en Rivas Vaciamadrid',
     },
   },
+  navidad: {
+    portada: {
+      // Real studio work: the classic red reads as Christmas without staged props.
+      imagen: {
+        src: rojoClasico,
+        alt: 'Manicura roja intensa y brillante en uñas almendradas, sobre una toalla blanca',
+      },
+      lineas: ['Brilla', 'estas', 'fiestas.'],
+      descripcion: 'Navidad: rojos, dorados y destellos pintados a mano.',
+      reserva: 'Reservar por WhatsApp',
+      servicio: 'una manicura para Navidad',
+      pie: 'Manicura y pedicura en Rivas Vaciamadrid',
+    },
+  },
 } satisfies Record<string, Campana>
 
 export type Tema = 'default' | keyof typeof temporadas
 
 // Interruptor único. SITE_THEME tiene prioridad, también en el despliegue.
-const temaPorDefecto: Tema = 'default'
+const temaPorDefecto: Tema = 'navidad'
 const configurado: string = import.meta.env.SITE_THEME ?? temaPorDefecto
 
 if (configurado !== 'default' && !Object.hasOwn(temporadas, configurado)) {

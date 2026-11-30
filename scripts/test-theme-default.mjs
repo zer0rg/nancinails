@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { withBrowser } from './browser-test-support.mjs'
 
-test('the regular build disables the Halloween campaign across public routes', async () => {
+// Run against a SITE_THEME=default build: the regular build carries the active campaign.
+test('the default theme removes every seasonal decoration across public routes', async () => {
   await withBrowser(async ({ browser, url }) => {
     const page = await browser.newPage({ reducedMotion: 'reduce' })
     await page.goto(url)
@@ -12,7 +13,7 @@ test('the regular build disables the Halloween campaign across public routes', a
       const response = await page.goto(url + route)
       assert.equal(response.status(), 200)
       assert.equal(await page.locator('html').getAttribute('data-tema'), 'default')
-      assert.equal(await page.locator('.bandada, .halloween-escena, .hero-campana, .hero-calabaza, .hero-arana, .calabaza-flotante').count(), 0)
+      assert.equal(await page.locator('.bandada, .halloween-escena, .nevada, .hero-campana, .hero-calabaza, .hero-arana, .calabaza-flotante').count(), 0)
       assert.equal(await page.locator('iframe[data-src-consentido]').getAttribute('src'), null)
       if (route === '/') {
         const hero = page.locator('.hero')

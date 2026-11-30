@@ -5,6 +5,7 @@ import { portada } from '../data/galeria'
 import { negocio } from '../data/negocio'
 import { campana, tema } from '../data/temporadas'
 import DecoracionHalloween from './DecoracionHalloween.astro'
+import DecoracionNavidad from './DecoracionNavidad.astro'
 
 // A campaign can supply its original artwork without changing the booking journey.
 const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.alt }
@@ -35,12 +36,9 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
       fetchpriority="high"
       layout="full-width"
     />
-    {tema === 'halloween' && (
-      <>
-        <DecoracionHalloween />
-        <p class="hero-campana">{campana?.portada.descripcion}</p>
-      </>
-    )}
+    {tema === 'halloween' && <DecoracionHalloween />}
+    {tema === 'navidad' && <DecoracionNavidad />}
+    {campana && <p class="hero-campana">{campana.portada.descripcion}</p>}
   </div>
 
   <p class="pie">
@@ -127,8 +125,9 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
     bottom: var(--espacio-sm);
     max-width: min(25ch, 65%);
     padding: 0.5rem 0.75rem;
-    background: #18121dcc;
-    color: #f6ecdf;
+    /* Each campaign tints its label in styles/temporadas.css. */
+    background: var(--campana-fondo, #18121dcc);
+    color: var(--campana-texto, #f6ecdf);
     font-size: var(--texto-sm);
   }
 

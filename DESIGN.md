@@ -123,6 +123,7 @@ Espaciado fluido con `clamp()`, variando el ritmo: separaciones amplias entre se
 ## Components
 
 - **Botón de reserva**: fondo `--tinta`, texto `--papel`, sin radio de esquina (el rectángulo puro es más editorial), icono de WhatsApp monocromo. Estado de foco con contorno desplazado, nunca `outline: none`.
+- **Grupo de servicios**: fila de carta con filete superior fino, sin caja ni fondo. Cerrado ya enseña lo que contiene: «4 servicios · Manicura express · …» en `--grafito`, oculto a lectores de pantalla porque la lista repite esos nombres al abrir.
 - **Fila de servicio**: nombre en Jost 500, descripción en `--grafito`, línea de puntos flexible, duración y precio en Bodoni. Sin caja, sin fondo, sin borde lateral de color.
 - **Pieza de galería**: fotografía a 4:5 con texto alternativo descriptivo real. Sin superposición de texto, sin marco. La marca de agua original de Nanci se conserva: es suya y protege su trabajo.
 - **Logo**: componente aislado en `src/components/Logo.astro`. Ahora mismo es una marca tipográfica en Bodoni. La dueña aporta el logotipo definitivo, y se sustituye en ese único archivo.

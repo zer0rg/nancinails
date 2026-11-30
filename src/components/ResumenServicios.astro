@@ -15,7 +15,18 @@ import { paginaDeGrupo } from '../data/paginasServicio'
       const pagina = paginaDeGrupo(grupo.id)
       return (
         <details>
-          <summary><h3>{grupo.titulo}</h3><span class="indicador" aria-hidden="true"></span></summary>
+          <summary>
+            <span class="cabeza">
+              <h3>{grupo.titulo}</h3>
+              {/* A closed group still reads like a menu line. Hidden from assistive
+                  tech: the same names follow in the list when the group opens. */}
+              <span class="avance" aria-hidden="true">
+                <span class="cuenta">{grupo.servicios.length} {grupo.servicios.length === 1 ? 'servicio' : 'servicios'}</span>
+                {grupo.servicios.map((servicio) => <span class="nombre"> · {servicio.nombre}</span>)}
+              </span>
+            </span>
+            <span class="indicador" aria-hidden="true"></span>
+          </summary>
           <div class="contenido-grupo">
             <p class="descripcion-grupo">{grupo.entradilla}</p>
             <ul>
@@ -58,9 +69,10 @@ import { paginaDeGrupo } from '../data/paginasServicio'
     gap: var(--espacio-sm);
   }
 
+  /* Menu rows, not boxes: a hairline above each group, as DESIGN.md asks. */
   details {
-    background: var(--papel-hueso);
-    padding: var(--espacio-md);
+    padding-block: var(--espacio-md);
+    border-top: 1px solid var(--linea);
   }
 
   summary {
@@ -80,6 +92,33 @@ import { paginaDeGrupo } from '../data/paginasServicio'
   summary h3 {
     font-family: var(--display);
     font-size: var(--texto-xl);
+  }
+
+  .cabeza {
+    display: grid;
+    gap: var(--espacio-3xs);
+    min-width: 0;
+  }
+
+  .avance {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    color: var(--grafito);
+    font-size: var(--texto-sm);
+    line-height: 1.5;
+  }
+
+  .cuenta {
+    color: var(--tinta);
+    font-weight: 500;
+  }
+
+  summary:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
   }
 
   .indicador {
@@ -196,6 +235,8 @@ import { paginaDeGrupo } from '../data/paginasServicio'
     .categorias {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
+      /* Air between the two menu columns so their hairlines never meet. */
+      column-gap: var(--espacio-2xl);
     }
   }
 </style>

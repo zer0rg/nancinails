@@ -127,6 +127,10 @@ Espaciado fluido con `clamp()`, variando el ritmo: separaciones amplias entre se
 - **Pieza de galería**: fotografía a 4:5 con texto alternativo descriptivo real. Sin superposición de texto, sin marco. La marca de agua original de Nanci se conserva: es suya y protege su trabajo.
 - **Logo**: componente aislado en `src/components/Logo.astro`. Ahora mismo es una marca tipográfica en Bodoni. La dueña aporta el logotipo definitivo, y se sustituye en ese único archivo.
 
+La barra fija de reserva en móvil no repite el botón principal: espera oculta
+mientras el botón del hero (o de la portada de cada servicio) está en pantalla y
+sube cuando ese botón ha quedado atrás. Sin JavaScript se muestra siempre.
+
 ## Motion
 
 Discreta y orquestada, nunca decorativa.

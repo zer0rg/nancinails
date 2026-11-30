@@ -255,3 +255,32 @@ test('Original flying bats respect reduced motion and leave consent controls ope
     await page.close()
   })
 })
+
+// On desktop the headline carries the half-screen it sits in, as DESIGN.md's
+// "serif at a huge size" asks, while still fitting two lines in its column.
+for (const [width, minimum] of [[1024, 56], [1440, 78], [1920, 100]]) {
+  test(`Desktop headline reads at editorial size at ${width}px`, async () => {
+    await withBrowser(async ({ browser, url }) => {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
+      await page.goto(url)
+      await page.evaluate(() => document.fonts.ready)
+      const metrics = await page.locator('.hero h1').evaluate(heading => {
+        const column = heading.closest('.texto').getBoundingClientRect()
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
+        const rects = []
+        while (walker.nextNode()) {
+          if (!walker.currentNode.textContent.trim()) continue
+          const range = document.createRange()
+          range.selectNodeContents(walker.currentNode)
+          rects.push(...[...range.getClientRects()].filter(rect => rect.width > 0))
+        }
+        return { size: parseFloat(getComputedStyle(heading).fontSize),
+          lines: new Set(rects.map(rect => Math.round(rect.top))).size,
+          right: Math.max(...rects.map(rect => rect.right)), column: column.right }
+      })
+      assert.ok(metrics.size >= minimum, JSON.stringify(metrics))
+      assert.ok(metrics.lines <= 2 && metrics.right <= metrics.column + 1, JSON.stringify(metrics))
+      await page.close()
+    })
+  })
+}

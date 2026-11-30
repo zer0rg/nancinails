@@ -103,6 +103,7 @@ Escala fluida, ratio mínimo 1.25 entre pasos:
 
 Reglas:
 
+- El titular del hero en escritorio crece con la ventana (`clamp(3rem, 5.6vw, 6.5rem)`, unos 80 px a 1440) hasta llenar su media pantalla en dos líneas.
 - Cuerpo de texto limitado a 65ch.
 - Bodoni solo a partir de `--texto-xl`. A tamaño pequeño su contraste de trazo se rompe y pierde legibilidad.
 - Las etiquetas en versalitas con `letter-spacing: 0.18em` se reservan para el catálogo de servicios. No se repiten como encabezado de cada sección: eso es andamiaje de plantilla.

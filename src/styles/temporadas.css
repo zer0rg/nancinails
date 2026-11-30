@@ -160,3 +160,39 @@ html[data-tema='navidad'] {
 [data-tema='navidad'] #trabajos .titulo-seccion {
   color: var(--champan);
 }
+
+/* The tree ornaments the Services heading like a typographic flourish. */
+[data-tema='navidad'] #tarifas .titulo-seccion::after {
+  content: '';
+  display: inline-block;
+  width: 0.75em;
+  height: 1em;
+  margin-left: 0.2em;
+  vertical-align: -0.12em;
+  background: url('/decoracion/navidad/arbol.svg') no-repeat center bottom / contain;
+  pointer-events: none;
+}
+
+/* The snowman stands on the footer's top rule, clear of the map above. */
+[data-tema='navidad'] footer.pie {
+  position: relative;
+  border-top-color: var(--champan);
+}
+
+[data-tema='navidad'] footer.pie::before {
+  content: '';
+  position: absolute;
+  right: var(--margen);
+  bottom: calc(100% - 0.15rem);
+  width: 3.75rem;
+  height: 5rem;
+  background: url('/decoracion/navidad/muneco.svg') no-repeat center bottom / contain;
+  pointer-events: none;
+}
+
+@media (min-width: 60rem) {
+  [data-tema='navidad'] footer.pie::before {
+    width: 4.5rem;
+    height: 6rem;
+  }
+}

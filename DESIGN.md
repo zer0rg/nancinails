@@ -24,10 +24,12 @@ detalle: filete bajo la cabecera, bordes de la galería, su título y la reserva
 dentro de ella, donde el rojo se hundiría sobre el verde (1.6:1). La foto de
 portada es trabajo real en rojo, sin atrezo. Una nevada de copos pequeños cae
 dentro de la foto, sin JavaScript, y se queda quieta con movimiento reducido.
-El único adorno figurativo es un gorro de Papá Noel plano, con la misma paleta,
-repetido como firma de campaña: sobre la esquina del botón de reserva y sobre la
-«N» del logotipo de la cabecera. Se descartaron un árbol y un muñeco de nieve
-dentro de la foto: restaban calidad a la fotografía real.
+La firma de campaña es un gorro de Papá Noel, con la misma paleta, sobre la
+esquina del botón de reserva y sobre la «N» del logotipo de la cabecera. Un árbol
+con guirnalda dorada acompaña al título «Servicios» como un adorno tipográfico, y
+un muñeco de nieve con gorro y bufanda rojos pisa el filete dorado del pie de
+página. Las figuras nunca van sobre la fotografía de las uñas: la versión plana
+dentro de la foto restaba calidad al trabajo real.
 
 ## Visual Theme
 

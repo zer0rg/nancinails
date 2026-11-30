@@ -71,7 +71,7 @@ test('the Christmas hero frames real work and books a Christmas manicure', async
     assert.match(logoHat.image, /gorro\.svg/)
     assert.equal(logoHat.events, 'none')
     assert.ok(logoHat.top >= 0 && logoHat.left >= 0, JSON.stringify(logoHat))
-    assert.equal(await page.locator('.figuras-navidad, .arbol, .muneco').count(), 0)
+    assert.equal(await page.locator('.figuras-navidad').count(), 0, 'The hero photograph carries no figures')
     assert.equal(await page.locator('.pie-pagina .logo .nombre > span:first-child, footer .logo .nombre > span:first-child')
       .evaluateAll(elements => elements.filter(element =>
         getComputedStyle(element, '::before').backgroundImage !== 'none').length), 0,
@@ -109,3 +109,38 @@ test('Christmas snow stays inside the photograph, ignores clicks and stops with 
     await page.close()
   })
 })
+
+for (const width of [390, 1440]) {
+  test(`Christmas tree and snowman sit in open space at ${width}px`, async () => {
+    await withBrowser(async ({ browser, url }) => {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
+      await page.goto(url)
+      await page.evaluate(() => document.fonts.ready)
+      const tree = await page.locator('#tarifas .titulo-seccion').evaluate(heading => {
+        const style = getComputedStyle(heading, '::after')
+        return { image: style.backgroundImage, width: parseFloat(style.width), height: parseFloat(style.height),
+          lines: Math.round(heading.getBoundingClientRect().height / parseFloat(getComputedStyle(heading).lineHeight)) }
+      })
+      assert.match(tree.image, /arbol\.svg/, 'The tree ornaments the Services heading')
+      assert.ok(tree.height >= 32 && tree.width > 0, JSON.stringify(tree))
+      assert.equal(tree.lines, 1, 'The tree must not push the heading onto a second line')
+
+      const snowman = await page.locator('footer.pie').evaluate(footer => {
+        const style = getComputedStyle(footer, '::before')
+        const box = footer.getBoundingClientRect()
+        const map = document.querySelector('#donde iframe').getBoundingClientRect()
+        const top = box.top - parseFloat(style.height)
+        const left = box.right - parseFloat(style.right) - parseFloat(style.width)
+        return { image: style.backgroundImage, events: style.pointerEvents, top, left,
+          right: left + parseFloat(style.width), mapBottom: map.bottom, pageWidth: document.documentElement.clientWidth,
+          overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth }
+      })
+      assert.match(snowman.image, /muneco\.svg/, 'The snowman stands on the footer rule')
+      assert.equal(snowman.events, 'none')
+      assert.ok(snowman.top >= snowman.mapBottom, `Snowman overlaps the map: ${JSON.stringify(snowman)}`)
+      assert.ok(snowman.left >= 0 && snowman.right <= snowman.pageWidth, JSON.stringify(snowman))
+      assert.equal(snowman.overflow, 0)
+      await page.close()
+    })
+  })
+}

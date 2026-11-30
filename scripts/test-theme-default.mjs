@@ -15,6 +15,8 @@ test('the default theme removes every seasonal decoration across public routes',
       assert.equal(await page.locator('html').getAttribute('data-tema'), 'default')
       assert.equal(await page.locator('.bandada, .halloween-escena, .nevada, .hero-campana, .hero-calabaza, .hero-arana, .calabaza-flotante').count(), 0)
       assert.equal(await page.locator('iframe[data-src-consentido]').getAttribute('src'), null)
+      assert.equal(await page.locator('footer.pie').evaluate(footer =>
+        getComputedStyle(footer, '::before').backgroundImage), 'none')
       if (route === '/') {
         const hero = page.locator('.hero')
         assert.match(await hero.locator('.imagen > img').getAttribute('src'), /\/hero\.[^/]+$/)

@@ -72,6 +72,12 @@ Los dos únicos colores con croma real, y ambos se usan con cuentagotas.
 
 El mapa incrustado va en escala de grises. Es la única imagen de la página que se desatura, y procede: el color aquí está reservado a las fotos del trabajo, y los verdes y amarillos de Google romperían la paleta entera.
 
+Mientras no hay consentimiento, el hueco del mapa no es un panel gris: muestra la
+fotografía real de los puestos del salón, en la misma escala de grises, con la
+dirección en marfil sobre un degradado oscuro y las dos acciones («Cargar el mapa»
+y «Abrir en Google Maps») como botones de contorno de 44 px. Quien llega a esta
+sección ve el sitio al que va a ir.
+
 El verde corporativo de WhatsApp queda prohibido en la interfaz. El botón de reserva es negro sobre blanco; el icono de WhatsApp aparece monocromo dentro del botón.
 
 ## Typography

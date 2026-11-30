@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets'
 import BotonReserva from './BotonReserva.astro'
+import fotoSalon from '../assets/salon.jpg'
 import { negocio, enlaceMapa, mapaIncrustado, direccionLegible } from '../data/negocio'
 
 /**
@@ -115,23 +117,34 @@ const horarioParaScript = negocio.horario.map((dia) => ({
       pulsa— y deja volver sobre la decisión.
     */}
     <div class="marcador" data-sin-consentimiento>
-      <p class="donde-marcador">{negocio.direccion.local}</p>
-      <p class="detalle-marcador">
-        {negocio.direccion.numeroLocal} · {negocio.direccion.ciudad}
-      </p>
-      <p class="motivo">
-        El mapa no se carga hasta que aceptas las cookies de Google.
-      </p>
-      <div class="opciones">
-        <button type="button" class="accion-marcador" data-abrir-cookies>Cargar el mapa</button>
-        <a
-          class="accion-marcador"
-          href={enlaceMapa}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Abrir en Google Maps
-        </a>
+      {/* The salon itself fills the slot: where you are going, not a grey box. */}
+      <Image
+        class="marcador-foto"
+        src={fotoSalon}
+        alt="Puestos de manicura del salón Nanci Nails, con sus sillones negros y lámparas de trabajo"
+        widths={[640, 1080]}
+        sizes="100vw"
+        loading="lazy"
+      />
+      <div class="marcador-texto">
+        <p class="donde-marcador">{negocio.direccion.local}</p>
+        <p class="detalle-marcador">
+          {negocio.direccion.numeroLocal} · {negocio.direccion.ciudad}
+        </p>
+        <p class="motivo">
+          El mapa no se carga hasta que aceptas las cookies de Google.
+        </p>
+        <div class="opciones">
+          <button type="button" class="accion-marcador" data-abrir-cookies>Cargar el mapa</button>
+          <a
+            class="accion-marcador"
+            href={enlaceMapa}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir en Google Maps
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -358,30 +371,58 @@ const horarioParaScript = negocio.horario.map((dia) => ({
       recupera la interlínea normal del cuerpo.
     */
     line-height: 1.6;
+    position: relative;
+    isolation: isolate;
     display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: var(--espacio-2xs);
-    height: clamp(16rem, 42vh, 28rem);
+    align-content: end;
+    height: clamp(18rem, 46vh, 30rem);
     padding: var(--espacio-lg) var(--margen);
-    text-align: center;
-    background: var(--papel-hueso);
+    overflow: hidden;
+    background: var(--tinta);
+    color: #faf6ef;
+  }
+
+  .marcador-foto {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+
+  /* Darkens only where the text sits, so the room stays readable as a picture. */
+  .marcador::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, oklch(0.16 0.01 160 / 0.9) 0, oklch(0.16 0.01 160 / 0.72) 60%, oklch(0.16 0.01 160 / 0.35) 100%);
+  }
+
+  .marcador-texto {
+    display: grid;
+    justify-items: start;
+    gap: var(--espacio-3xs);
+    max-width: 36rem;
   }
 
   .donde-marcador {
     font-family: var(--display);
-    font-size: var(--texto-lg);
+    font-size: var(--texto-xl);
+    line-height: 1.1;
   }
 
   .detalle-marcador {
-    color: var(--tinta-media);
+    color: #e9e2d6;
     font-size: var(--texto-sm);
   }
 
   .motivo {
-    max-width: 34ch;
+    max-width: 40ch;
     margin-top: var(--espacio-2xs);
-    color: var(--grafito);
+    color: #d6cec1;
     font-size: var(--texto-xs);
     text-wrap: pretty;
   }
@@ -389,28 +430,46 @@ const horarioParaScript = negocio.horario.map((dia) => ({
   .opciones {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--espacio-md);
+    gap: var(--espacio-xs);
     margin-top: var(--espacio-sm);
   }
 
   .accion-marcador {
-    padding: 0;
-    background: none;
-    border: 0;
-    border-bottom: 1px solid var(--borde);
-    color: var(--tinta);
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 var(--espacio-md);
+    background: transparent;
+    border: 1px solid #faf6ef;
+    color: #faf6ef;
     font-family: var(--texto);
     font-size: var(--texto-xs);
+    font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
-    transition: border-color 0.4s var(--salida);
+    transition: background-color 0.4s var(--salida), color 0.4s var(--salida);
   }
 
-  .accion-marcador:hover {
-    border-color: var(--tinta);
+  .accion-marcador:hover,
+  .accion-marcador:focus-visible {
+    background: #faf6ef;
+    color: var(--tinta);
+  }
+
+  .marcador :focus-visible {
+    outline-color: #faf6ef;
+  }
+
+  @media (min-width: 48rem) {
+    .marcador {
+      align-content: center;
+    }
+
+    .marcador::after {
+      background: linear-gradient(90deg, oklch(0.16 0.01 160 / 0.84) 0, oklch(0.16 0.01 160 / 0.55) 40%, transparent 72%);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

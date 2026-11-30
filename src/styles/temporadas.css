@@ -111,6 +111,23 @@ html[data-tema='navidad'] {
   color: var(--laca);
 }
 
+/* The booking button's hat doubles as the campaign signature on the header logo. */
+[data-tema='navidad'] .cabecera .logo .nombre > span:first-child {
+  position: relative;
+}
+
+[data-tema='navidad'] .cabecera .logo .nombre > span:first-child::before {
+  content: '';
+  position: absolute;
+  left: -0.36em;
+  top: -0.38em;
+  width: 0.9em;
+  height: 0.79em;
+  background: url('/decoracion/navidad/gorro.svg') no-repeat center / contain;
+  rotate: -22deg;
+  pointer-events: none;
+}
+
 [data-tema='navidad'] .hero {
   background: radial-gradient(ellipse at 15% 45%, #efe5d2 0, transparent 60%);
 }

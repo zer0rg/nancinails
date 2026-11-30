@@ -24,9 +24,10 @@ detalle: filete bajo la cabecera, bordes de la galería, su título y la reserva
 dentro de ella, donde el rojo se hundiría sobre el verde (1.6:1). La foto de
 portada es trabajo real en rojo, sin atrezo. Una nevada de copos pequeños cae
 dentro de la foto, sin JavaScript, y se queda quieta con movimiento reducido.
-Los adornos figurativos son pequeños y planos, con la misma paleta: un gorro de
-Papá Noel sobre la esquina del botón de reserva y un árbol con un muñeco de nieve
-en la esquina inferior derecha de la foto, nunca sobre las uñas.
+El único adorno figurativo es un gorro de Papá Noel plano, con la misma paleta,
+repetido como firma de campaña: sobre la esquina del botón de reserva y sobre la
+«N» del logotipo de la cabecera. Se descartaron un árbol y un muñeco de nieve
+dentro de la foto: restaban calidad a la fotografía real.
 
 ## Visual Theme
 

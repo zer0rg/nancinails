@@ -4,7 +4,7 @@ import { withBrowser } from './browser-test-support.mjs'
 
 const photoAlt = 'Uñas almendradas en negro con efecto carey y una flor difuminada, sobre adelfas rosas'
 const halloweenAlt = 'Manicura de inspiración Halloween en negro y naranja, con un murciélago y una telaraña fina sobre fondo otoñal'
-const decorations = '.bandada, .calabaza-flotante, .halloween-escena, .nevada, .figuras-navidad, .hero-campana, .hero-calabaza, .hero-arana'
+const decorations = '.bandada, .calabaza-flotante, .halloween-escena, .nevada, .hero-campana, .hero-calabaza, .hero-arana'
 // What the hero promises in each theme; the build under test decides which applies.
 const campaigns = {
   default: { alt: photoAlt, src: /\/hero\.[^/]+$/, booking: 'Hola Nanci, me gustaría pedir cita.' },
@@ -87,7 +87,7 @@ for (const width of [360, 390, 768, 1440]) {
           elements.filter((element) => !element.closest('.hero .imagen') && !element.matches('.bandada')).length)
         assert.equal(outside, 0, 'Only the requested bat flock may sit outside hero media')
         const mediaBox = await media.boundingBox()
-        for (const decoration of await media.locator('.nevada, .figuras-navidad, .hero-campana, .hero-calabaza, .hero-arana').all()) {
+        for (const decoration of await media.locator('.nevada, .hero-campana, .hero-calabaza, .hero-arana').all()) {
           const box = await decoration.boundingBox()
           assert.ok(box.x >= mediaBox.x && box.y >= mediaBox.y
             && box.x + box.width <= mediaBox.x + mediaBox.width

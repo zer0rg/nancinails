@@ -26,9 +26,8 @@ Navidad conserva la página clara: marfil, verde abeto en el titular y la galer�
 rojo esmalte en la reserva y dorado champán solo decorativo (filete de cabecera,
 bordes y reserva dentro de la galería). Una nevada sutil cae dentro de la foto,
 no intercepta clics y se queda quieta con movimiento reducido. Un gorro de Papá
-Noel corona el botón de reserva de la portada, y un árbol y un muñeco de nieve
-pequeños ocupan la esquina inferior derecha de la foto, lejos de las uñas y de la
-etiqueta de campaña.
+Noel corona el botón de reserva de la portada y la «N» del logotipo de la
+cabecera (no el del pie): es el único adorno figurativo de la campaña.
 
 Halloween recupera los murciélagos en vuelo y la araña sobre el botón de reserva,
 sin calabaza. La decoración no intercepta clics y queda por debajo de los

@@ -56,6 +56,26 @@ test('the Christmas hero frames real work and books a Christmas manicure', async
     assert.match(hat.image, /gorro\.svg/, 'Santa hat sits on the booking button')
     assert.ok(hat.left >= 0 && hat.top < hat.buttonTop, JSON.stringify(hat))
     assert.equal(hat.events, 'none')
+
+    // The campaign signature: the same hat on the header logo, and no other figures.
+    const logoHat = await page.locator('.cabecera .logo .nombre > span:first-child').evaluate(element => {
+      const style = getComputedStyle(element, '::before')
+      const rect = element.getBoundingClientRect()
+      return {
+        image: style.backgroundImage,
+        events: style.pointerEvents,
+        top: rect.top + parseFloat(style.top),
+        left: rect.left + parseFloat(style.left),
+      }
+    })
+    assert.match(logoHat.image, /gorro\.svg/)
+    assert.equal(logoHat.events, 'none')
+    assert.ok(logoHat.top >= 0 && logoHat.left >= 0, JSON.stringify(logoHat))
+    assert.equal(await page.locator('.figuras-navidad, .arbol, .muneco').count(), 0)
+    assert.equal(await page.locator('.pie-pagina .logo .nombre > span:first-child, footer .logo .nombre > span:first-child')
+      .evaluateAll(elements => elements.filter(element =>
+        getComputedStyle(element, '::before').backgroundImage !== 'none').length), 0,
+    'Only the header logo wears the hat')
     assert.equal(await hero.locator('.titular em').evaluate(element => getComputedStyle(element).color),
       'rgb(31, 61, 47)', 'The headline accent is evergreen')
     await page.close()
@@ -83,16 +103,6 @@ test('Christmas snow stays inside the photograph, ignores clicks and stops with 
         && area.right <= media.right && area.bottom <= media.bottom
     })
     assert.ok(inside, 'Snow must stay within the photograph')
-    const figures = page.locator('.hero .imagen .figuras-navidad')
-    assert.equal(await figures.getAttribute('aria-hidden'), 'true')
-    assert.equal(await figures.locator('svg.arbol, svg.muneco').count(), 2)
-    assert.ok(await figures.evaluate((element) => {
-      const art = element.getBoundingClientRect()
-      const media = element.closest('.imagen').getBoundingClientRect()
-      const label = element.closest('.imagen').querySelector('.hero-campana').getBoundingClientRect()
-      const apart = art.left >= label.right || art.bottom <= label.top
-      return apart && art.left >= media.left && art.right <= media.right && art.bottom <= media.bottom
-    }), 'Tree and snowman fit inside the photograph without covering the campaign label')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.equal(await flakes.evaluateAll(elements =>
       elements.filter(element => getComputedStyle(element).animationName !== 'none').length), 0)

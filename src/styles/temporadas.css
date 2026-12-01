@@ -91,6 +91,8 @@ html[data-tema='navidad'] {
   --reserva-texto: #faf6ef;
   --reserva-hover: #851c26;
   --campana-color: #a3242f;
+  /* Champagne reads on the dark mobile cover where enamel red would not. */
+  --campana-portada: #d9bf86;
 }
 
 /* The gallery turns evergreen; red would sink into it, so booking inverts to
@@ -146,75 +148,54 @@ html[data-tema='navidad'] {
   pointer-events: none;
 }
 
-/* One composed scene (snowman, tree and presents). On mobile it stands under the
-   booking button on the row of the opening status, so it never takes a row of
-   its own and the photograph still fits the first screen. */
+/* One composed scene (snowman, tree and presents). On desktop it stands beside
+   the booking button, its feet on the button's baseline, so the call to action
+   and the scene read as one group. */
+[data-tema='navidad'] .hero .acciones {
+  flex-wrap: nowrap;
+  align-items: flex-end;
+}
+
+/* The button keeps its one line; only the scene gives way. */
+[data-tema='navidad'] .hero .acciones .boton {
+  flex-shrink: 0;
+}
+
+/* Shrinks with the column instead of wrapping onto a line of its own. */
+[data-tema='navidad'] .hero .acciones::after {
+  content: '';
+  flex: 0 1 10rem;
+  min-width: 6.5rem;
+  height: 6.2rem;
+  background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
+  pointer-events: none;
+}
+
+/* On the mobile cover the scene stands flush in the bottom-right corner, in
+   the snow of the photograph, with the status kept clear of it. */
 @media (max-width: 59.99rem) {
-  [data-tema='navidad'] .hero .texto {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--espacio-sm);
-  }
-
-  [data-tema='navidad'] .hero .texto > * {
-    grid-column: 1 / -1;
-  }
-
-  [data-tema='navidad'] .hero .texto > .apertura {
-    grid-column: 1;
-    align-self: end;
-  }
-
-  /* Beside the scene the status reads as two deliberate lines, not a wrap. */
-  [data-tema='navidad'] .hero .apertura .estado {
-    align-items: flex-start;
-  }
-
-  [data-tema='navidad'] .hero .apertura .punto {
-    margin-top: 0.45em;
-  }
-
-  [data-tema='navidad'] .hero .apertura .separador {
+  [data-tema='navidad'] .hero .acciones::after {
     display: none;
   }
 
-  [data-tema='navidad'] .hero .apertura [data-estado-detalle] {
-    display: block;
-    font-weight: 400;
+  [data-tema='navidad'] .hero .nevada {
+    z-index: 1;
   }
 
-  [data-tema='navidad'] .hero .texto::after {
+  [data-tema='navidad'] .hero .nevada::after {
     content: '';
-    grid-column: 2;
-    width: 6.6rem;
-    height: 4.1rem;
-    margin-top: var(--espacio-sm);
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 6.75rem;
+    height: 4.2rem;
     background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
-    pointer-events: none;
-  }
-}
-
-/* On desktop the scene stands beside the booking button, its feet on the
-   button's baseline, so the call to action and the scene read as one group. */
-@media (min-width: 60rem) {
-  [data-tema='navidad'] .hero .acciones {
-    flex-wrap: nowrap;
-    align-items: flex-end;
   }
 
-  /* The button keeps its one line; only the scene gives way. */
-  [data-tema='navidad'] .hero .acciones .boton {
-    flex-shrink: 0;
-  }
-
-  /* Shrinks with the column instead of wrapping onto a line of its own. */
-  [data-tema='navidad'] .hero .acciones::after {
-    content: '';
-    flex: 0 1 10rem;
-    min-width: 6.5rem;
-    height: 6.2rem;
-    background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
-    pointer-events: none;
+  /* The status row is as tall as the scene, so the scene never touches the button. */
+  [data-tema='navidad'] .hero .apertura {
+    margin-top: var(--espacio-md);
+    margin-right: 7.5rem;
   }
 }
 
@@ -223,8 +204,10 @@ html[data-tema='navidad'] {
   object-position: 50% 35%;
 }
 
-[data-tema='navidad'] .hero .titular em {
-  color: var(--abeto);
+@media (min-width: 60rem) {
+  [data-tema='navidad'] .hero .titular em {
+    color: var(--abeto);
+  }
 }
 
 [data-tema='navidad'] #trabajos {

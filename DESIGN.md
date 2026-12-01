@@ -26,18 +26,17 @@ como hace el diseño base en su banda oscura: un solo estilo de botón.
 
 La imagen de portada es una manicura navideña de campaña (purpurina roja y
 dorada, copo de nieve y lazo) sobre ramas nevadas y luces cálidas, sin ningún
-texto encima. El mensaje de campaña es una línea roja bajo la dirección, en la
-columna de texto. Una nevada cae una sola vez sobre la foto y se posa: diez copos
+texto incrustado. El mensaje de campaña es una línea bajo el titular: roja en la
+columna de texto de escritorio y champán sobre la portada oscura del móvil. Una nevada cae una sola vez sobre la foto y se posa: diez copos
 grandes, cristales nítidos y copos desenfocados, en la franja superior y los
 bordes, nunca sobre las uñas. Los copos diminutos se descartaron porque se leían
 como motas de polvo. Con movimiento reducido aparecen ya posados.
 
 Los adornos dibujados son pocos y van agrupados. Un gorro de Papá Noel corona la
 esquina del botón de reserva. Una escena (muñeco de nieve, árbol y regalos sobre
-un montículo de nieve) acompaña a la reserva: a su lado en escritorio, con los
-pies en la línea base del botón, y en móvil debajo, en la misma fila que el estado
-de apertura, para no ocupar una fila propia ni empujar la foto fuera de la
-primera pantalla. Así la
+un montículo de nieve) acompaña a la reserva: en escritorio a su lado, con los
+pies en la línea base del botón, y en móvil pegada a la esquina inferior derecha
+de la portada, junto al estado de apertura y sin tocar el botón. Así la
 llamada a la acción y la escena se leen como un grupo; suelta en la columna o
 sobre una franja de nieve quedaba «en medio de la nada». Los dos logotipos llevan
 tras «Nails» una pequeña pila de regalos. Guirnaldas de pino con luces, acebo y
@@ -117,7 +116,7 @@ Reglas:
 
 **Rejilla de 12 columnas, composición asimétrica.** El centrado sistemático es lo que hace que una página parezca plantilla.
 
-- Hero: dos mitades en escritorio, titular de dos líneas y fotografía de campaña o habitual a sangre por el borde derecho y superior. En móvil, texto compacto seguido de una foto que cabe entera en la primera pantalla (360×780 y 390×844).
+- Hero: dos mitades en escritorio, titular de dos líneas y fotografía de campaña o habitual a sangre por el borde derecho y superior. En móvil es una portada de revista que ocupa exactamente la primera pantalla visible (`100svh` menos la cabecera, con las barras del navegador): la foto a todo el ancho y con su proporción, para que la mano nunca se corte por los lados, se funde en una placa oscura; encima van el titular en marfil a tamaño de portada, la línea de campaña, la reserva y el estado de apertura. La dirección y el horario siguen debajo. Apilar el texto sobre la foto no cabía en un móvil real: la foto quedaba casi entera bajo el pliegue.
 - Bajo la reserva, un único dato concreto: «Abierto ahora · hasta las 20:00» o «Cerrado ahora · abre mañana a las 10:00», calculado en hora de Madrid con el mismo componente que «Dónde estamos» (`EstadoApertura.astro`). Sin JavaScript no se muestra nada. La fila inferior da el horario y enlaza Instagram; no repite la dirección, que ya está en la entradilla.
 - Servicios: seis categorías desplegables en la portada, con el catálogo completo dentro de cada una; las páginas de servicio conservan su carta completa. Solo se muestran duraciones, no precios sin confirmar.
 - Galería: ocho trabajos iniciales sobre fondo negro, con acceso al resto y al visor completo por categoría. Las fotos conservan su tratamiento y las marcas de agua.

@@ -167,6 +167,131 @@ const [laborable, , , , , sabado] = negocio.horario
     text-underline-offset: 0.25em;
   }
 
+  /*
+    Mobile: a magazine cover. The cover fills exactly the visible first screen
+    (svh counts the browser bars). The photograph runs full width at its own
+    proportions, so the hand is never cut at the sides, and fades into a dark
+    plate; the headline, the campaign line, the booking action and the opening
+    status sit over that lower edge. The address and the hours follow below.
+    Stacking text above the photo never fit a real phone screen.
+  */
+  @media (max-width: 59.99rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      /* The first row absorbs whatever the cover needs above its text. */
+      grid-template-rows: 1fr repeat(6, auto);
+      gap: 0;
+      padding: 0 0 var(--espacio-lg);
+    }
+
+    .texto {
+      display: contents;
+    }
+
+    .imagen {
+      grid-column: 1;
+      grid-row: 1 / 6;
+      min-height: calc(100svh - var(--alto-cabecera));
+      margin: 0;
+      background: oklch(0.14 0.01 160);
+    }
+
+    .imagen > :global(img) {
+      position: absolute;
+      inset: 0 0 auto;
+      height: auto;
+      aspect-ratio: auto;
+      /* Its own lower edge melts into the plate, whatever its proportions. */
+      mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    }
+
+    /* Darkens the lower part, where the text sits, and melts into the plate. */
+    .imagen::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 70%;
+      background: linear-gradient(
+        to top,
+        oklch(0.14 0.01 160) 0,
+        oklch(0.14 0.01 160 / 0.9) 25%,
+        oklch(0.14 0.01 160 / 0.5) 60%,
+        oklch(0.14 0.01 160 / 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .titular,
+    .acciones,
+    .apertura,
+    .claim,
+    .campana,
+    .pie {
+      grid-column: 1;
+      margin-inline: var(--margen);
+    }
+
+    .titular,
+    .campana,
+    .acciones,
+    .apertura {
+      position: relative;
+      z-index: 1;
+      color: #faf6ef;
+      text-shadow: 0 1px 14px oklch(0.14 0.01 160 / 0.45);
+    }
+
+    .titular {
+      grid-row: 2;
+      margin-left: calc(var(--margen) - 0.045em);
+      /* Cover size: the headline carries the first screen. */
+      font-size: clamp(2.25rem, 11vw, 3.25rem);
+    }
+
+    .campana {
+      grid-row: 3;
+      margin-top: var(--espacio-xs);
+      color: var(--campana-portada, #faf6ef);
+    }
+
+    .titular em {
+      color: inherit;
+    }
+
+    .acciones {
+      grid-row: 4;
+    }
+
+    .acciones :global(.boton) {
+      text-shadow: none;
+    }
+
+    .apertura {
+      grid-row: 5;
+      margin-block: var(--espacio-sm) var(--espacio-md);
+    }
+
+    .hero .apertura :global(.estado) {
+      color: #faf6ef;
+    }
+
+    .claim {
+      grid-row: 6;
+      margin-top: var(--espacio-md);
+    }
+
+    .pie {
+      grid-row: 7;
+    }
+
+    /* The regular black button would vanish on the dark gradient. */
+    :global([data-tema='default']) .hero {
+      --reserva-fondo: #faf6ef;
+      --reserva-texto: oklch(0.145 0.006 350);
+      --reserva-hover: oklch(0.965 0.003 350);
+    }
+  }
+
   @media (min-width: 60rem) {
     .hero {
       /*

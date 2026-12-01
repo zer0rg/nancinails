@@ -26,12 +26,12 @@ y la acción «Reservar por WhatsApp».
 Navidad conserva la página clara: marfil, verde abeto en el titular y la galería,
 rojo esmalte en la reserva y en la línea de campaña, y dorado champán solo
 decorativo (filete de cabecera, bordes y título de la galería, donde la reserva se
-invierte a marfil). El mensaje de campaña va en la columna de texto, nunca sobre la
-foto. Una nevada de copos grandes cae una sola vez dentro de la foto y se posa
+invierte a marfil). El mensaje de campaña va bajo el titular, nunca como pie de
+foto: rojo en escritorio y champán (`--campana-portada`) sobre la portada móvil. Una nevada de copos grandes cae una sola vez dentro de la foto y se posa
 arriba y en los bordes, sin tapar las uñas; no intercepta clics y con movimiento
 reducido aparece ya posada. Un gorro de Papá Noel corona el botón de
 reserva, y la escena de muñeco, árbol y regalos lo acompaña: a su lado en
-escritorio y, en móvil, debajo, junto al estado de apertura. Una pila de regalos sigue a «Nails» en los dos
+escritorio y pegada a la esquina inferior derecha de la portada en móvil. Una pila de regalos sigue a «Nails» en los dos
 logotipos. Las guirnaldas cuelgan solo de Trabajos y Dónde estamos. Ningún adorno
 va sobre la fotografía de las uñas.
 
@@ -52,7 +52,8 @@ Para preparar San Valentín u otra campaña:
    comprueba reserva, cookies y movimiento reducido. La bandada de Halloween
    vive en el Layout; la decoración de la foto (`DecoracionHalloween`,
    `DecoracionNavidad`) y la línea de campaña permanecen en `Hero.astro`.
-   La línea se pinta con `--campana-color`; nunca va sobre la foto.
+   La línea se pinta con `--campana-color` y, sobre la portada móvil, con
+   `--campana-portada`; nunca es un pie de foto.
 
 `temaPorDefecto` en `src/data/temporadas.ts` permite cambiar el valor sin usar
 variables de entorno. Un nombre desconocido detiene la compilación con un error

@@ -57,14 +57,52 @@ test('Hero data row gives the opening hours and links Instagram instead of repea
   })
 })
 
-for (const [width, height] of [[360, 780], [390, 844]]) {
-  test(`The whole hero photograph fits the first mobile screen at ${width}x${height}`, async () => {
+// On a phone the hero is a magazine cover: the photograph fills exactly the
+// visible first screen (browser bars included) and the headline, the booking
+// action and the status sit over its lower edge.
+for (const [width, height] of [[360, 640], [375, 620], [390, 664], [390, 844]]) {
+  test(`The mobile hero is a full-bleed cover at ${width}x${height}`, async () => {
     await withBrowser(async ({ browser, url }) => {
       const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' })
       await page.goto(url)
       await page.evaluate(() => document.fonts.ready)
-      const photo = await page.locator('.hero .imagen > img').boundingBox()
-      assert.ok(photo.y + photo.height <= height, `Photo ends at ${Math.round(photo.y + photo.height)}px`)
+      await page.waitForFunction(() => document.querySelector('.hero .imagen > img').naturalWidth > 0)
+      const cover = await page.evaluate(() => {
+        const box = selector => document.querySelector(selector).getBoundingClientRect()
+        const photo = box('.hero .imagen')
+        const inside = inner => inner.left >= photo.left - 1 && inner.right <= photo.right + 1
+          && inner.top >= photo.top - 1 && inner.bottom <= photo.bottom + 1
+        return {
+          header: Math.round(box('.cabecera').bottom),
+          photo: { top: Math.round(photo.top), bottom: Math.round(photo.bottom), left: photo.left, right: photo.right },
+          pageWidth: document.documentElement.clientWidth,
+          overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+          headlineOver: inside(box('.hero .titular')),
+          buttonOver: inside(box('.hero .boton')),
+          buttonBottom: box('.hero .boton').bottom,
+          headlineColor: getComputedStyle(document.querySelector('.hero .titular')).color,
+          headlineSize: parseFloat(getComputedStyle(document.querySelector('.hero .titular')).fontSize),
+          // The whole hand: the photo keeps its own proportions at full width, so
+          // nothing is cut from its sides (only a dark plate may follow below).
+          img: (() => {
+            const img = document.querySelector('.hero .imagen > img')
+            const box = img.getBoundingClientRect()
+            return { width: box.width, ratio: box.height / box.width, natural: img.naturalHeight / img.naturalWidth,
+              fit: getComputedStyle(img).objectFit }
+          })(),
+        }
+      })
+      const detail = JSON.stringify(cover)
+      assert.ok(Math.abs(cover.photo.top - cover.header) <= 1, `Photo starts under the header: ${detail}`)
+      assert.ok(Math.abs(cover.photo.bottom - height) <= 1, `Photo fills the first screen exactly: ${detail}`)
+      assert.ok(cover.photo.left <= 0 && cover.photo.right >= cover.pageWidth, `Photo bleeds edge to edge: ${detail}`)
+      assert.equal(cover.overflow, false, 'No horizontal scroll')
+      assert.ok(cover.headlineOver && cover.buttonOver, `Headline and booking sit on the cover: ${detail}`)
+      assert.ok(cover.buttonBottom <= height, `Booking button is on the first screen: ${detail}`)
+      assert.equal(cover.headlineColor, 'rgb(250, 246, 239)', 'Ivory headline over the photograph')
+      assert.ok(Math.abs(cover.img.width - width) <= 1, `Photo spans the full width: ${detail}`)
+      assert.ok(Math.abs(cover.img.ratio - cover.img.natural) <= 0.01, `The hand is cut at the sides: ${detail}`)
+      if (width >= 390) assert.ok(cover.headlineSize >= 42, `The headline reads at cover size: ${detail}`)
       await page.close()
     })
   })

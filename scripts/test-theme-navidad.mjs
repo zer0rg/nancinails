@@ -35,7 +35,13 @@ test('the Christmas hero frames the campaign artwork and books a Christmas manic
     assert.equal(await hero.locator('.imagen .hero-campana').count(), 0, 'No caption sits on the photograph')
     const line = hero.locator('.texto .campana')
     assert.match(await line.innerText(), /Navidad/)
-    assert.equal(await line.evaluate(element => getComputedStyle(element).color), 'rgb(163, 36, 47)')
+    // On the mobile cover the campaign line sits over the photograph in champagne.
+    assert.equal(await line.evaluate(element => getComputedStyle(element).color), 'rgb(217, 191, 134)')
+    assert.ok(await line.evaluate(element => {
+      const box = element.getBoundingClientRect()
+      const photo = element.closest('.hero').querySelector('.imagen').getBoundingClientRect()
+      return box.top >= photo.top && box.bottom <= photo.bottom
+    }), 'The campaign line reads on the cover')
     // All five nails stay in the mobile crop of the campaign artwork.
     assert.equal(await image.evaluate(img => getComputedStyle(img).objectPosition), '50% 35%')
 
@@ -83,8 +89,14 @@ test('the Christmas hero frames the campaign artwork and books a Christmas manic
       const style = getComputedStyle(element)
       return [style.backgroundColor, style.color]
     }), ['rgb(250, 246, 239)', 'rgb(31, 61, 47)'])
+    // Over the mobile cover the whole headline is ivory; on paper the accent is evergreen.
     assert.equal(await hero.locator('.titular em').evaluate(element => getComputedStyle(element).color),
-      'rgb(31, 61, 47)', 'The headline accent is evergreen')
+      'rgb(250, 246, 239)', 'The headline reads in ivory on the mobile cover')
+    await page.setViewportSize({ width: 1440, height: 900 })
+    assert.equal(await line.evaluate(element => getComputedStyle(element).color), 'rgb(163, 36, 47)',
+      'On paper the campaign line is enamel red')
+    assert.equal(await hero.locator('.titular em').evaluate(element => getComputedStyle(element).color),
+      'rgb(31, 61, 47)', 'The headline accent is evergreen on desktop')
     await page.close()
   })
 })
@@ -133,7 +145,8 @@ test('Christmas snow stays inside the photograph, ignores clicks and stops with 
       })
       for (const flake of settled) {
         assert.ok(flake.size >= 12, `Snow speck at ${viewport.width}px: ${JSON.stringify(flake)}`)
-        const framing = flake.y <= 0.16 || flake.x <= 0.1 || (flake.x >= 0.9 && flake.y <= 0.6)
+        // The lower half carries the headline and booking on the mobile cover.
+        const framing = flake.y <= 0.5 && (flake.y <= 0.16 || flake.x <= 0.1 || flake.x >= 0.9)
         assert.ok(framing, `Flake lands on the hand at ${viewport.width}px: ${JSON.stringify(flake)}`)
       }
     }
@@ -147,48 +160,50 @@ for (const [width, height] of [[390, 844], [1024, 768], [1440, 900], [1366, 768]
       const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' })
       await page.goto(url)
       await page.evaluate(() => document.fonts.ready)
-      // One composed scene (snowman, tree and presents): under the button on mobile,
-      // beside it on desktop with its feet on the button's baseline.
+      // One composed scene (snowman, tree and presents). On desktop it stands beside
+      // the booking button, its feet on the button's baseline; on the mobile cover
+      // it stands at the very bottom edge, in the corner, clear of the text.
       const scene = await page.evaluate(() => {
         const desktop = matchMedia('(min-width: 60rem)').matches
-        const host = document.querySelector(desktop ? '.hero .acciones' : '.hero .texto')
+        const host = document.querySelector(desktop ? '.hero .acciones' : '.hero .nevada')
         const style = getComputedStyle(host, '::after')
-        const hidden = getComputedStyle(document.querySelector(desktop ? '.hero .texto' : '.hero .acciones'), '::after')
+        const others = [['.hero .texto', '::after'], [desktop ? '.hero .nevada' : '.hero .acciones', '::after']]
+          .map(([selector, pseudo]) => getComputedStyle(document.querySelector(selector), pseudo))
         const box = host.getBoundingClientRect()
         const button = document.querySelector('.hero .boton').getBoundingClientRect()
+        const status = document.querySelector('.hero .apertura .estado').getBoundingClientRect()
         const photo = document.querySelector('.hero .imagen').getBoundingClientRect()
         const width = parseFloat(style.width)
         const height = parseFloat(style.height)
-        const left = desktop ? button.right + parseFloat(getComputedStyle(host).columnGap) : box.right - width
-        const oneRow = !desktop || box.height <= height + 1
-        const bottom = box.bottom
+        const left = desktop ? button.right + parseFloat(getComputedStyle(host).columnGap)
+          : box.right - parseFloat(style.right) - width
+        const bottom = desktop ? box.bottom : box.bottom - parseFloat(style.bottom)
         return { desktop, image: style.backgroundImage, events: style.pointerEvents, width, height,
-          left, right: left + width, top: bottom - height, bottom, buttonTop: button.top, buttonBottom: button.bottom,
-          photoTop: photo.top, photoLeft: photo.left, pageWidth: document.documentElement.clientWidth,
-          oneRow, other: hidden.content !== 'none' && hidden.display !== 'none',
+          left, right: left + width, top: bottom - height, bottom, oneRow: box.height <= height + 1,
+          buttonTop: button.top, buttonBottom: button.bottom, buttonRight: button.right,
+          statusTop: status.top, statusRight: status.right,
+          photoLeft: photo.left, photoBottom: photo.bottom, pageWidth: document.documentElement.clientWidth,
+          other: others.some(other => other.content !== 'none' && other.display !== 'none' && other.backgroundImage.includes('escena')),
           bank: document.querySelector('.hero .pie') && getComputedStyle(document.querySelector('.hero .pie'), '::before').content }
       })
-      assert.match(scene.image, /escena\.svg/, JSON.stringify(scene))
+      const detail = JSON.stringify(scene)
+      assert.match(scene.image, /escena\.svg/, detail)
       assert.equal(scene.other, false, 'Only one scene shows at a time')
       assert.equal(scene.bank, 'none', 'No loose snow bank')
       assert.equal(scene.events, 'none')
       assert.ok(scene.height >= 64, 'The scene reads at a glance')
-      assert.ok(scene.left >= -1 && scene.right <= scene.pageWidth + 1, JSON.stringify(scene))
+      assert.ok(scene.left >= -1 && scene.right <= scene.pageWidth + 1, detail)
       if (scene.desktop) {
-        assert.ok(scene.oneRow, `Scene wrapped away from the button: ${JSON.stringify(scene)}`)
-        assert.ok(scene.buttonBottom - scene.buttonTop <= 56, `The booking label wrapped: ${JSON.stringify(scene)}`)
-        assert.ok(Math.abs(scene.bottom - scene.buttonBottom) <= 1, `Scene must stand on the button's baseline: ${JSON.stringify(scene)}`)
-        assert.ok(scene.right <= scene.photoLeft, JSON.stringify(scene))
+        assert.ok(scene.oneRow, `Scene wrapped away from the button: ${detail}`)
+        assert.ok(scene.buttonBottom - scene.buttonTop <= 56, `The booking label wrapped: ${detail}`)
+        assert.ok(Math.abs(scene.bottom - scene.buttonBottom) <= 1, `Scene must stand on the button's baseline: ${detail}`)
+        assert.ok(scene.right <= scene.photoLeft, detail)
       } else {
-        assert.ok(scene.top >= scene.buttonBottom, `Scene overlaps the button: ${JSON.stringify(scene)}`)
-        assert.ok(scene.bottom <= scene.photoTop, `Scene overlaps the photo: ${JSON.stringify(scene)}`)
-        // It shares its row with the opening status instead of taking a row of its own.
-        const status = await page.locator('.hero .apertura').evaluate(element => {
-          const box = element.getBoundingClientRect()
-          return { top: box.top, bottom: box.bottom, right: box.right }
-        })
-        assert.ok(status.top < scene.bottom && status.bottom > scene.top, `Scene sits on a row of its own: ${JSON.stringify({ status, scene })}`)
-        assert.ok(status.right <= scene.left + 1, `Scene overlaps the status: ${JSON.stringify({ status, scene })}`)
+        assert.ok(Math.abs(scene.bottom - scene.photoBottom) <= 1, `Scene must stand on the cover's bottom edge: ${detail}`)
+        assert.ok(Math.abs(scene.right - scene.pageWidth) <= 1, `Scene must sit flush with the right edge: ${detail}`)
+        const clearOf = (right, top) => scene.left >= right || scene.top >= top
+        assert.ok(clearOf(scene.buttonRight, scene.buttonBottom), `Scene overlaps the button: ${detail}`)
+        assert.ok(scene.left >= scene.statusRight, `Scene overlaps the opening status: ${detail}`)
       }
       const leftovers = await page.evaluate(() => [
         getComputedStyle(document.querySelector('.hero .titular > span'), '::after').backgroundImage,

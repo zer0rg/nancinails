@@ -29,10 +29,11 @@ dorada, copo de nieve y lazo) sobre ramas nevadas y luces cálidas, sin ningún
 texto incrustado. El mensaje de campaña es una línea bajo el titular: roja en la
 columna de texto de escritorio y champán sobre la portada oscura del móvil.
 
-Sobre la foto nieva sin parar: veintidós copos grandes, cristales nítidos y copos
-desenfocados repartidos por todo el ancho, cruzan la imagen de arriba abajo en
-bucle, con fases escalonadas para que siempre entre nieve nueva por arriba y ya en
-plena caída al cargar.
+Sobre la foto nieva sin parar, con suavidad: catorce copos grandes y algo
+translúcidos, cristales nítidos y copos desenfocados, cruzan la imagen de arriba
+abajo en bucle lento. Sus fases se reparten por igual, así que siempre entra nieve
+nueva por arriba y al cargar ya está nevando. Con veintidós copos parecía una
+ventisca.
 Los copos diminutos se descartaron porque se leían como motas de polvo. Con
 movimiento reducido solo quedan diez, quietos en la franja superior y los bordes,
 nunca sobre las uñas ni bajo el texto de la portada.

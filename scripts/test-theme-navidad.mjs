@@ -125,8 +125,8 @@ test('Christmas snow stays inside the photograph, ignores clicks and stops with 
     // It keeps snowing: every flake falls through the whole photograph, again and again.
     assert.deepEqual(await flakes.evaluateAll(elements => [...new Set(elements.map(element =>
       getComputedStyle(element).animationIterationCount))]), ['infinite'], 'Snow keeps falling')
-    // A real snowfall on a phone: many flakes, and at any moment new ones near the
-    // top while others reach the bottom.
+    // A snowfall on a phone: at any moment new flakes near the top while others
+    // reach the bottom.
     await page.setViewportSize({ width: 390, height: 664 })
     const spread = await flakes.evaluateAll(elements => {
       const media = elements[0].closest('.imagen').getBoundingClientRect()
@@ -134,8 +134,9 @@ test('Christmas snow stays inside the photograph, ignores clicks and stops with 
       const ys = shown.map(element => (element.getBoundingClientRect().top - media.top) / media.height)
       return { count: shown.length, top: ys.filter(y => y < 0.33).length, bottom: ys.filter(y => y > 0.66).length }
     })
-    assert.ok(spread.count >= 18, `Too few flakes for a snowfall: ${JSON.stringify(spread)}`)
-    assert.ok(spread.top >= 3 && spread.bottom >= 3, `Snow must fill the photo top to bottom: ${JSON.stringify(spread)}`)
+    // A gentle snowfall, not a blizzard: enough to keep it going, never crowding the work.
+    assert.ok(spread.count >= 12 && spread.count <= 16, `Snowfall density off: ${JSON.stringify(spread)}`)
+    assert.ok(spread.top >= 2 && spread.bottom >= 2, `Snow must fill the photo top to bottom: ${JSON.stringify(spread)}`)
     await page.setViewportSize({ width: 1440, height: 1024 })
 
     // Seek the first flake to the start and the end of its fall and measure it.

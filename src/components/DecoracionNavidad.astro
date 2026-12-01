@@ -5,32 +5,25 @@
 // frame the hand (edges and top of the upper half), never on the nails or under
 // the mobile cover's text. Two kinds: a crisp crystal and a soft, out-of-focus
 // flake, both large enough to read as snow rather than dust.
-// x: column, y: resting height, d: fall time, r: phase. Flakes marked `cae` only
+// x: column, y: resting height, d: fall time, fase: how far into its fall the flake
+// starts (0-1), spread evenly so snow fills the whole height at any moment. Flakes marked `cae` only
 // exist while it snows: they fill the fall across the whole width and are hidden
 // with reduced motion, where only the framing flakes remain.
 const copos = [
-  { x: '3%', y: '18cqh', tamano: '1.35rem', d: '9.2s', r: '0.1s', deriva: '1rem', cristal: true },
-  { x: '93%', y: '32cqh', tamano: '1.5rem', d: '10.4s', r: '0.5s', deriva: '-1rem' },
-  { x: '30%', y: '3cqh', tamano: '1.1rem', d: '7.6s', r: '0.9s', deriva: '0.8rem', cristal: true },
-  { x: '3%', y: '32cqh', tamano: '1.6rem', d: '11.6s', r: '0.3s', deriva: '-0.6rem' },
-  { x: '92%', y: '6cqh', tamano: '1.2rem', d: '7.2s', r: '1.2s', deriva: '0.7rem', cristal: true },
-  { x: '58%', y: '4cqh', tamano: '1.25rem', d: '8.4s', r: '1.5s', deriva: '-0.9rem' },
-  { x: '45%', y: '1cqh', tamano: '0.95rem', d: '12s', r: '0.7s', deriva: '0.5rem' },
-  { x: '78%', y: '2cqh', tamano: '1rem', d: '7.8s', r: '1.8s', deriva: '-0.5rem', cristal: true },
-  { x: '5%', y: '36cqh', tamano: '0.9rem', d: '9.8s', r: '1s', deriva: '0.6rem', cristal: true },
-  { x: '94%', y: '36cqh', tamano: '0.9rem', d: '8.8s', r: '1.6s', deriva: '-0.7rem' },
-  { x: '16%', y: '0cqh', tamano: '0.85rem', d: '8.4s', r: '2.2s', deriva: '0.9rem', cae: true },
-  { x: '24%', y: '0cqh', tamano: '1.15rem', d: '11s', r: '0.3s', deriva: '-0.8rem', cae: true, cristal: true },
-  { x: '38%', y: '0cqh', tamano: '0.9rem', d: '9.6s', r: '1.7s', deriva: '1.1rem', cae: true },
-  { x: '47%', y: '0cqh', tamano: '1.3rem', d: '12s', r: '2.8s', deriva: '-1rem', cae: true },
-  { x: '53%', y: '0cqh', tamano: '0.85rem', d: '8.8s', r: '0.6s', deriva: '0.7rem', cae: true, cristal: true },
-  { x: '66%', y: '0cqh', tamano: '1.1rem', d: '10.2s', r: '2.5s', deriva: '-0.6rem', cae: true },
-  { x: '72%', y: '0cqh', tamano: '0.9rem', d: '9s', r: '1.2s', deriva: '0.8rem', cae: true },
-  { x: '84%', y: '0cqh', tamano: '1.2rem', d: '11.6s', r: '2s', deriva: '-0.9rem', cae: true, cristal: true },
-  { x: '10%', y: '0cqh', tamano: '1rem', d: '10.8s', r: '1.4s', deriva: '0.6rem', cae: true },
-  { x: '60%', y: '0cqh', tamano: '1rem', d: '9.4s', r: '0.1s', deriva: '-0.7rem', cae: true },
-  { x: '33%', y: '0cqh', tamano: '1.2rem', d: '10.6s', r: '2.9s', deriva: '0.5rem', cae: true },
-  { x: '88%', y: '0cqh', tamano: '0.85rem', d: '8.6s', r: '0.8s', deriva: '-0.5rem', cae: true },
+  { x: '3%', y: '18cqh', tamano: '1.35rem', d: '9.2s', fase: 0, deriva: '1rem', cristal: true },
+  { x: '93%', y: '32cqh', tamano: '1.5rem', d: '10.4s', fase: 0.57, deriva: '-1rem' },
+  { x: '30%', y: '3cqh', tamano: '1.1rem', d: '7.6s', fase: 0.29, deriva: '0.8rem', cristal: true },
+  { x: '3%', y: '32cqh', tamano: '1.6rem', d: '11.6s', fase: 0.86, deriva: '-0.6rem' },
+  { x: '92%', y: '6cqh', tamano: '1.2rem', d: '7.2s', fase: 0.14, deriva: '0.7rem', cristal: true },
+  { x: '58%', y: '4cqh', tamano: '1.25rem', d: '8.4s', fase: 0.71, deriva: '-0.9rem' },
+  { x: '45%', y: '1cqh', tamano: '0.95rem', d: '12s', fase: 0.43, deriva: '0.5rem' },
+  { x: '78%', y: '2cqh', tamano: '1rem', d: '7.8s', fase: 0.93, deriva: '-0.5rem', cristal: true },
+  { x: '5%', y: '36cqh', tamano: '0.9rem', d: '9.8s', fase: 0.21, deriva: '0.6rem', cristal: true },
+  { x: '94%', y: '36cqh', tamano: '0.9rem', d: '8.8s', fase: 0.5, deriva: '-0.7rem' },
+  { x: '24%', y: '0cqh', tamano: '1.15rem', d: '11s', fase: 0.07, deriva: '-0.8rem', cae: true, cristal: true },
+  { x: '38%', y: '0cqh', tamano: '0.9rem', d: '9.6s', fase: 0.64, deriva: '1.1rem', cae: true },
+  { x: '53%', y: '0cqh', tamano: '0.85rem', d: '8.8s', fase: 0.36, deriva: '0.7rem', cae: true, cristal: true },
+  { x: '72%', y: '0cqh', tamano: '0.9rem', d: '9s', fase: 0.79, deriva: '0.8rem', cae: true },
 ]
 ---
 
@@ -38,7 +31,7 @@ const copos = [
   {copos.map((copo) => (
     <span
       class:list={['copo', copo.cristal ? 'cristal' : 'suave', copo.cae && 'cae']}
-      style={`--x: ${copo.x}; --y: ${copo.y}; --tamano: ${copo.tamano}; --duracion: ${copo.d}; --retraso: ${copo.r}; --deriva: ${copo.deriva}`}
+      style={`--x: ${copo.x}; --y: ${copo.y}; --tamano: ${copo.tamano}; --duracion: ${copo.d}; --fase: ${copo.fase}; --deriva: ${copo.deriva}`}
     >
       {copo.cristal && (
         <svg viewBox="0 0 24 24" focusable="false">
@@ -69,18 +62,18 @@ const copos = [
     aspect-ratio: 1;
     color: #fffdf8;
     /* Endless, steady fall; the negative delay starts each flake mid-way. */
-    animation: caer var(--duracion) linear calc(var(--retraso) * -4) infinite;
+    animation: caer calc(var(--duracion) * 1.25) linear calc(var(--duracion) * 1.25 * var(--fase) * -1) infinite;
   }
 
   .cristal {
-    opacity: 0.9;
+    opacity: 0.75;
     filter: drop-shadow(0 0 3px #1f3d2f66);
   }
 
   /* Out of focus, like flakes nearer the lens than the hand. */
   .suave {
     border-radius: 50%;
-    background: radial-gradient(circle, #fffdf8e6 0 30%, #fffdf800 70%);
+    background: radial-gradient(circle, #fffdf8b3 0 30%, #fffdf800 70%);
     filter: blur(1px);
   }
 

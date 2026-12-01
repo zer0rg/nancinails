@@ -131,6 +131,10 @@ for (const [width, height] of [[1024, 768], [1280, 720], [1440, 900], [1920, 108
           photo: { left: photo.left, right: photo.right, top: photo.top, bottom: photo.bottom, width: photo.width },
           photos: hero.querySelectorAll('img').length,
           backdrop: getComputedStyle(hero, '::before').content,
+          // Desktop sits on the page's own paper, like every other section.
+          paper: getComputedStyle(hero).backgroundColor,
+          page: getComputedStyle(document.body).backgroundColor,
+          ink: getComputedStyle(document.body).color,
           screenBottom: innerHeight,
           headline: getComputedStyle(hero.querySelector('.titular')).color,
           textRight: Math.max(...parts.map(part => part.right)),
@@ -149,7 +153,8 @@ for (const [width, height] of [[1024, 768], [1280, 720], [1440, 900], [1920, 108
       assert.ok(desk.photo.width <= desk.hero.height * 0.8 + 1 && desk.photo.width <= desk.pageWidth * 0.5,
         `Photo stands upright at natural size, the hand never blown up: ${detail}`)
       assert.ok(desk.hero.bottom <= desk.screenBottom + 1, `The hero fits the first screen: ${detail}`)
-      assert.equal(desk.headline, 'rgb(250, 246, 239)', 'Ivory headline on the plate')
+      assert.ok(desk.paper === desk.page || desk.paper === 'rgba(0, 0, 0, 0)', `Hero sits on the page paper: ${detail}`)
+      assert.equal(desk.headline, desk.ink, 'Headline in the page ink')
       assert.ok(desk.textRight <= desk.photo.left, `The text column stays beside the photo: ${detail}`)
       assert.ok(desk.textBottom - desk.textTop >= desk.hero.height * 0.7, `The text column spans its side: ${detail}`)
       assert.ok(desk.headlineWidth >= desk.column * 0.7, `The headline fills its column: ${detail}`)

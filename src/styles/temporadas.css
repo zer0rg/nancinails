@@ -93,6 +93,8 @@ html[data-tema='navidad'] {
   --campana-color: #a3242f;
   /* Champagne reads on the dark mobile cover where enamel red would not. */
   --campana-portada: #d9bf86;
+  /* Evergreen accent for the headline on the cream desktop hero. */
+  --titular-acento: #1f3d2f;
 }
 
 /* The gallery turns evergreen; red would sink into it, so booking inverts to

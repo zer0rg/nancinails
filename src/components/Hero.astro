@@ -73,8 +73,9 @@ const [laborable, , , , , sabado] = negocio.horario
     above the photo never fit a real phone screen.
 
     Desktop: the one photograph stands upright on the right at its natural size
-    and full height, so the hand is never blown up. The text column beside it
-    on the dark plate spans the whole height: the campaign line and a headline
+    and full height, so the hand is never blown up. The text column beside it,
+    on the page's own paper (cream at Christmas, white without a campaign),
+    spans the whole height: the campaign line and a headline
     large enough to fill the column at the top, the booking action in the
     middle and the facts at the foot, so nothing floats in a void. Rejected
     before: beige or faded splits with the text floating mid-height, a centred
@@ -236,11 +237,13 @@ const [laborable, , , , , sabado] = negocio.horario
     text-underline-offset: 0.25em;
   }
 
-  /* The regular black button would vanish on the dark plate of the cover. */
-  :global([data-tema='default']) .hero {
-    --reserva-fondo: #faf6ef;
-    --reserva-texto: oklch(0.145 0.006 350);
-    --reserva-hover: oklch(0.965 0.003 350);
+  /* The regular black button would vanish on the dark mobile cover. */
+  @media (max-width: 59.99rem) {
+    :global([data-tema='default']) .hero {
+      --reserva-fondo: #faf6ef;
+      --reserva-texto: oklch(0.145 0.006 350);
+      --reserva-hover: oklch(0.965 0.003 350);
+    }
   }
 
   @media (min-width: 60rem) {
@@ -251,7 +254,6 @@ const [laborable, , , , , sabado] = negocio.horario
       height: calc(100svh - var(--alto-cabecera));
       /* The top space belongs to the hero, so it holds with or without a campaign line. */
       padding: var(--espacio-xl) 0 0;
-      background: oklch(0.14 0.01 160);
     }
 
     .imagen {
@@ -281,13 +283,23 @@ const [laborable, , , , , sabado] = negocio.horario
     .pie {
       grid-column: 1;
       margin-right: 0;
+      color: var(--tinta);
       text-shadow: none;
+    }
+
+    .titular em {
+      color: var(--titular-acento, inherit);
     }
 
     .campana {
       grid-row: 1;
       max-width: none;
       margin-top: 0;
+      color: var(--campana-color, var(--tinta));
+    }
+
+    .hero .apertura :global(.estado) {
+      color: var(--tinta);
     }
 
     .titular {
@@ -300,7 +312,7 @@ const [laborable, , , , , sabado] = negocio.horario
     .claim {
       grid-row: 3;
       margin-top: var(--espacio-md);
-      color: oklch(0.9 0.01 80 / 0.78);
+      color: var(--grafito);
       font-size: var(--texto-lg);
     }
 
@@ -318,11 +330,11 @@ const [laborable, , , , , sabado] = negocio.horario
     .pie {
       grid-row: 8;
       margin-block: 0 var(--espacio-lg);
-      color: oklch(0.9 0.01 80 / 0.7);
+      color: var(--grafito);
     }
 
     .pie a {
-      color: #faf6ef;
+      color: var(--tinta);
     }
   }
 </style>

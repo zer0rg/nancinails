@@ -90,11 +90,14 @@ test('the Christmas hero frames the campaign artwork and books a Christmas manic
     // Over the mobile cover the whole headline is ivory; on paper the accent is evergreen.
     assert.equal(await hero.locator('.titular em').evaluate(element => getComputedStyle(element).color),
       'rgb(250, 246, 239)', 'The headline reads in ivory on the mobile cover')
+    // Desktop sits on the cream paper: enamel red campaign line, evergreen accent.
     await page.setViewportSize({ width: 1440, height: 900 })
-    assert.equal(await line.evaluate(element => getComputedStyle(element).color), 'rgb(217, 191, 134)',
-      'The desktop plate keeps the champagne campaign line')
+    assert.equal(await line.evaluate(element => getComputedStyle(element).color), 'rgb(163, 36, 47)',
+      'On cream the campaign line is enamel red')
     assert.equal(await hero.locator('.titular em').evaluate(element => getComputedStyle(element).color),
-      'rgb(250, 246, 239)', 'The headline reads in ivory on the desktop plate')
+      'rgb(31, 61, 47)', 'On cream the headline accent is evergreen')
+    assert.equal(await hero.evaluate(element => getComputedStyle(element).backgroundColor), 'rgba(0, 0, 0, 0)',
+      'No dark plate behind the desktop hero')
     await page.close()
   })
 })

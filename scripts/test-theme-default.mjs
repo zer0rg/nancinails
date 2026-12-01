@@ -33,3 +33,19 @@ test('the default theme removes every seasonal decoration across public routes',
     await page.close()
   })
 })
+
+test('the regular hero inverts its button only on the dark mobile cover', async () => {
+  await withBrowser(async ({ browser, url }) => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 664 }, reducedMotion: 'reduce' })
+    await page.goto(url)
+    const button = page.locator('.hero .boton')
+    assert.equal(await button.evaluate(element => getComputedStyle(element).backgroundColor), 'rgb(250, 246, 239)',
+      'Ivory button over the dark cover')
+    // On desktop the hero sits on the white page, so the regular black button returns.
+    await page.setViewportSize({ width: 1440, height: 900 })
+    // The button eases between colours, so wait for it to settle.
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('.hero .boton')).backgroundColor
+      === getComputedStyle(document.body).color, null, { timeout: 3000 })
+    await page.close()
+  })
+})

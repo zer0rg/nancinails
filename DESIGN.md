@@ -25,8 +25,10 @@ como hace el diseño base en su banda oscura: un solo estilo de botón.
 
 La imagen de portada es una manicura navideña de campaña (purpurina roja y
 dorada, copo de nieve y lazo) sobre ramas nevadas y luces cálidas, sin ningún
-texto incrustado. El mensaje de campaña es una línea champán bajo el titular, sobre
-la placa oscura del hero (`--campana-portada`).
+texto incrustado. El mensaje de campaña es una línea sobre el titular: rojo esmalte sobre el
+papel crema de escritorio y champán (`--campana-portada`) sobre la portada oscura
+del móvil, donde el titular va en marfil; en escritorio la cursiva va en verde
+abeto (`--titular-acento`).
 
 Sobre la foto nieva sin parar, con suavidad: catorce copos grandes y algo
 translúcidos, cristales nítidos y copos desenfocados, cruzan la imagen de arriba
@@ -120,7 +122,7 @@ Reglas:
 
 **Rejilla de 12 columnas, composición asimétrica.** El centrado sistemático es lo que hace que una página parezca plantilla.
 
-- Hero: una sola foto, nunca un mosaico de trabajos. En escritorio la foto va a la derecha, vertical, a toda altura y a su tamaño natural, para que la mano no se amplíe de más. La columna de texto, sobre la placa oscura, ocupa toda la altura: la línea de campaña y un titular grande que llena la columna arriba, la reserva y el estado en medio, y el horario e Instagram al pie; así nada flota en el vacío. Antes se descartaron dos mitades con el texto flotando a media altura, una portada centrada sobre negro o sobre la foto desenfocada, y una foto a sangre que ampliaba demasiado la mano. En móvil es una portada de revista que ocupa exactamente la primera pantalla visible (`100svh` menos la cabecera, con las barras del navegador): la foto a todo el ancho y con su proporción, para que la mano nunca se corte por los lados, se funde en una placa oscura; encima van el titular en marfil a tamaño de portada, la línea de campaña, la reserva y el estado de apertura. La dirección y el horario siguen debajo. Apilar el texto sobre la foto no cabía en un móvil real: la foto quedaba casi entera bajo el pliegue.
+- Hero: una sola foto, nunca un mosaico de trabajos. En escritorio la foto va a la derecha, vertical, a toda altura y a su tamaño natural, para que la mano no se amplíe de más. La columna de texto, sobre el papel de la página (crema en Navidad, blanco sin campaña; la placa oscura es solo de la portada móvil), ocupa toda la altura: la línea de campaña y un titular grande que llena la columna arriba, la reserva y el estado en medio, y el horario e Instagram al pie; así nada flota en el vacío. Antes se descartaron dos mitades con el texto flotando a media altura, una portada centrada sobre negro o sobre la foto desenfocada, y una foto a sangre que ampliaba demasiado la mano. En móvil es una portada de revista que ocupa exactamente la primera pantalla visible (`100svh` menos la cabecera, con las barras del navegador): la foto a todo el ancho y con su proporción, para que la mano nunca se corte por los lados, se funde en una placa oscura; encima van el titular en marfil a tamaño de portada, la línea de campaña, la reserva y el estado de apertura. La dirección y el horario siguen debajo. Apilar el texto sobre la foto no cabía en un móvil real: la foto quedaba casi entera bajo el pliegue.
 - Bajo la reserva, un único dato concreto: «Abierto ahora · hasta las 20:00» o «Cerrado ahora · abre mañana a las 10:00», calculado en hora de Madrid con el mismo componente que «Dónde estamos» (`EstadoApertura.astro`). Sin JavaScript no se muestra nada. La fila inferior da el horario y enlaza Instagram; no repite la dirección, que ya está en la entradilla.
 - Servicios: seis categorías desplegables en la portada, con el catálogo completo dentro de cada una; las páginas de servicio conservan su carta completa. Solo se muestran duraciones, no precios sin confirmar.
 - Galería: ocho trabajos iniciales sobre fondo negro, con acceso al resto y al visor completo por categoría. Las fotos conservan su tratamiento y las marcas de agua.

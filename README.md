@@ -27,8 +27,9 @@ Navidad conserva la página clara: marfil, verde abeto en la galería, rojo esma
 en la reserva y dorado champán en detalles (filete de cabecera, bordes y título de
 la galería, donde la reserva se invierte a marfil). El hero es una portada oscura a sangre
 en móvil y, en escritorio, la foto vertical a la derecha con una columna de texto
-a toda altura sobre el papel crema, siempre con una sola foto; el mensaje de campaña va bajo el
-titular en champán (`--campana-portada`), nunca como pie de foto.
+a toda altura sobre el papel crema, siempre con una sola foto. El mensaje de
+campaña nunca es un pie de foto: va en champán (`--campana-portada`) sobre la
+portada móvil y en rojo esmalte sobre el titular en escritorio.
 Dentro de la foto nieva sin parar con copos grandes; la nieve no intercepta clics
 y, con movimiento reducido, queda quieta arriba y en los bordes, sin tapar las
 uñas. Un gorro de Papá Noel corona el botón de

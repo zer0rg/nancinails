@@ -268,7 +268,9 @@ for (const [width, minimum] of [[1024, 56], [1440, 78], [1920, 100]]) {
       await page.goto(url)
       await page.evaluate(() => document.fonts.ready)
       const metrics = await page.locator('.hero h1').evaluate(heading => {
-        const column = heading.closest('.texto').getBoundingClientRect()
+        // The headline must stay inside the hero's side margins.
+        const hero = heading.closest('.hero').getBoundingClientRect()
+        const column = { right: hero.right - parseFloat(getComputedStyle(heading).marginRight) }
         const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
         const rects = []
         while (walker.nextNode()) {

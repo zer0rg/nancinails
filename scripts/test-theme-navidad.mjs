@@ -189,7 +189,8 @@ for (const [width, height] of [[390, 844], [1024, 768], [1440, 900], [1366, 768]
       await page.goto(url)
       await page.evaluate(() => document.fonts.ready)
       // One composed scene (snowman, tree and presents), flush in the bottom-right
-      // corner of the photograph at every width, clear of the text.
+      // corner of the photograph at every width (the window's corner on mobile,
+      // the centred cover's corner on desktop), clear of the text.
       const scene = await page.evaluate(() => {
         const host = document.querySelector('.hero .nevada')
         const style = getComputedStyle(host, '::after')
@@ -205,7 +206,7 @@ for (const [width, height] of [[390, 844], [1024, 768], [1440, 900], [1366, 768]
         return { image: style.backgroundImage, events: style.pointerEvents, width, height,
           left, right: left + width, top: bottom - height, bottom,
           buttonBottom: button.bottom, buttonRight: button.right, statusRight: status.right, statusBottom: status.bottom,
-          photoBottom: photo.bottom, pageWidth: document.documentElement.clientWidth,
+          photoBottom: photo.bottom, photoRight: photo.right, pageWidth: document.documentElement.clientWidth,
           other: others.some(other => other.content !== 'none' && other.display !== 'none' && other.backgroundImage.includes('escena')),
           bank: document.querySelector('.hero .pie') && getComputedStyle(document.querySelector('.hero .pie'), '::before').content }
       })
@@ -216,7 +217,7 @@ for (const [width, height] of [[390, 844], [1024, 768], [1440, 900], [1366, 768]
       assert.equal(scene.events, 'none')
       assert.ok(scene.height >= 64, 'The scene reads at a glance')
       assert.ok(Math.abs(scene.bottom - scene.photoBottom) <= 1, `Scene must stand on the bottom edge: ${detail}`)
-      assert.ok(Math.abs(scene.right - scene.pageWidth) <= 1, `Scene must sit flush with the right edge: ${detail}`)
+      assert.ok(Math.abs(scene.right - scene.photoRight) <= 1, `Scene must sit flush with the photo's right edge: ${detail}`)
       assert.ok(scene.left >= scene.buttonRight || scene.top >= scene.buttonBottom, `Scene overlaps the button: ${detail}`)
       assert.ok(scene.left >= scene.statusRight || scene.top >= scene.statusBottom, `Scene overlaps the opening status: ${detail}`)
       const leftovers = await page.evaluate(() => [

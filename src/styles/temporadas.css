@@ -155,8 +155,9 @@ html[data-tema='navidad'] {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 10rem;
-  height: 6.2rem;
+  /* Scales with the desktop cover so it never reaches the centred button. */
+  width: calc(var(--portada, 10rem) * 0.23);
+  height: calc(var(--portada, 10rem) * 0.143);
   background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
 }
 

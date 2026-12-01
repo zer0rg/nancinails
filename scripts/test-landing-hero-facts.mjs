@@ -107,3 +107,38 @@ for (const [width, height] of [[360, 640], [375, 620], [390, 664], [390, 844]]) 
     })
   })
 }
+
+// On desktop the hero keeps the cover's language: a dark plate with ivory type
+// and the photograph full height on the right, melting into the plate.
+for (const [width, height] of [[1280, 720], [1440, 900]]) {
+  test(`The desktop hero shares the cover's dark plate at ${width}x${height}`, async () => {
+    await withBrowser(async ({ browser, url }) => {
+      const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' })
+      await page.goto(url)
+      await page.evaluate(() => document.fonts.ready)
+      const desk = await page.evaluate(() => {
+        const hero = document.querySelector('.hero')
+        const photo = document.querySelector('.hero .imagen').getBoundingClientRect()
+        const box = hero.getBoundingClientRect()
+        const [r, g, b] = getComputedStyle(hero).backgroundColor.match(/[\d.]+/g).map(Number)
+        return {
+          plate: (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255,
+          headline: getComputedStyle(hero.querySelector('.titular')).color,
+          accent: getComputedStyle(hero.querySelector('.titular em')).color,
+          photo: { top: photo.top, bottom: photo.bottom, right: photo.right },
+          hero: { top: box.top, bottom: box.bottom },
+          pageWidth: document.documentElement.clientWidth,
+          mask: getComputedStyle(hero.querySelector('.imagen > img')).maskImage,
+        }
+      })
+      const detail = JSON.stringify(desk)
+      assert.ok(desk.plate < 0.1, `Dark plate behind the text: ${detail}`)
+      assert.equal(desk.headline, 'rgb(250, 246, 239)', 'Ivory headline on the plate')
+      assert.ok(Math.abs(desk.photo.top - desk.hero.top) <= 1 && Math.abs(desk.photo.bottom - desk.hero.bottom) <= 1,
+        `Photo runs the full hero height: ${detail}`)
+      assert.ok(Math.abs(desk.photo.right - desk.pageWidth) <= 1, `Photo bleeds to the right edge: ${detail}`)
+      assert.match(desk.mask, /gradient/, 'Photo melts into the plate instead of a hard seam')
+      await page.close()
+    })
+  })
+}

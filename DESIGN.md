@@ -18,16 +18,15 @@ naranja en todas las páginas.
 Navidad («invierno claro») es la campaña activa. A diferencia de Halloween,
 conserva el tema claro por la misma razón que el diseño base: lectura en móvil a
 pleno sol. Papel marfil `#faf6ef`, tinta con traza de abeto `#1b2420`, verde abeto
-`#1f3d2f` en el titular en cursiva y en el fondo de la galería, rojo esmalte
-`#a3242f` en la reserva y en la línea de campaña (6.8:1) y dorado champán
-`#d9bf86` solo como detalle: filete bajo la cabecera, bordes y título de la
-galería. Dentro de la galería la reserva se invierte a marfil con texto abeto,
+`#1f3d2f` en el fondo de la galería, rojo esmalte `#a3242f` en la reserva y dorado
+champán `#d9bf86` en la línea de campaña sobre la placa oscura del hero y, como
+detalle, en el filete bajo la cabecera, los bordes y el título de la galería. Dentro de la galería la reserva se invierte a marfil con texto abeto,
 como hace el diseño base en su banda oscura: un solo estilo de botón.
 
 La imagen de portada es una manicura navideña de campaña (purpurina roja y
 dorada, copo de nieve y lazo) sobre ramas nevadas y luces cálidas, sin ningún
-texto incrustado. El mensaje de campaña es una línea bajo el titular: roja en la
-columna de texto de escritorio y champán sobre la portada oscura del móvil.
+texto incrustado. El mensaje de campaña es una línea champán bajo el titular, sobre
+la placa oscura del hero (`--campana-portada`).
 
 Sobre la foto nieva sin parar, con suavidad: catorce copos grandes y algo
 translúcidos, cristales nítidos y copos desenfocados, cruzan la imagen de arriba
@@ -40,14 +39,13 @@ nunca sobre las uñas ni bajo el texto de la portada.
 
 Los adornos dibujados son pocos y van agrupados. Un gorro de Papá Noel corona la
 esquina del botón de reserva. Una escena (muñeco de nieve, árbol y regalos sobre
-un montículo de nieve) acompaña a la reserva: en escritorio a su lado, con los
-pies en la línea base del botón, y en móvil pegada a la esquina inferior derecha
-de la portada, junto al estado de apertura y sin tocar el botón. Así la
-llamada a la acción y la escena se leen como un grupo; suelta en la columna o
-sobre una franja de nieve quedaba «en medio de la nada». Los dos logotipos llevan
+un montículo de nieve) se apoya en la nieve de la foto, pegada a su esquina
+inferior derecha, sin tocar el botón ni el estado de apertura. Anclada al borde
+de la foto deja de quedar «en medio de la nada», como cuando iba suelta en la
+columna o sobre una franja de nieve. Los dos logotipos llevan
 tras «Nails» una pequeña pila de regalos. Guirnaldas de pino con luces, acebo y
 bolas cuelgan solo de la galería y de «Dónde estamos», para que nunca se apilen
-dos en secciones vecinas. Nada se dibuja sobre la fotografía de las uñas.
+dos en secciones vecinas. Nada se dibuja sobre las uñas.
 
 ## Visual Theme
 
@@ -122,7 +120,7 @@ Reglas:
 
 **Rejilla de 12 columnas, composición asimétrica.** El centrado sistemático es lo que hace que una página parezca plantilla.
 
-- Hero: dos mitades en escritorio, titular de dos líneas y fotografía de campaña o habitual a sangre por el borde derecho y superior. En móvil es una portada de revista que ocupa exactamente la primera pantalla visible (`100svh` menos la cabecera, con las barras del navegador): la foto a todo el ancho y con su proporción, para que la mano nunca se corte por los lados, se funde en una placa oscura; encima van el titular en marfil a tamaño de portada, la línea de campaña, la reserva y el estado de apertura. La dirección y el horario siguen debajo. Apilar el texto sobre la foto no cabía en un móvil real: la foto quedaba casi entera bajo el pliegue.
+- Hero: el mismo lenguaje de portada en todos los tamaños, una placa oscura con tipografía marfil. En escritorio son dos mitades: titular de dos líneas a la izquierda y fotografía de campaña o habitual a toda altura a la derecha, que se funde con la placa por su borde izquierdo (máscara) en lugar de quedar pegada junto a un panel beis. En móvil es una portada de revista que ocupa exactamente la primera pantalla visible (`100svh` menos la cabecera, con las barras del navegador): la foto a todo el ancho y con su proporción, para que la mano nunca se corte por los lados, se funde en una placa oscura; encima van el titular en marfil a tamaño de portada, la línea de campaña, la reserva y el estado de apertura. La dirección y el horario siguen debajo. Apilar el texto sobre la foto no cabía en un móvil real: la foto quedaba casi entera bajo el pliegue.
 - Bajo la reserva, un único dato concreto: «Abierto ahora · hasta las 20:00» o «Cerrado ahora · abre mañana a las 10:00», calculado en hora de Madrid con el mismo componente que «Dónde estamos» (`EstadoApertura.astro`). Sin JavaScript no se muestra nada. La fila inferior da el horario y enlaza Instagram; no repite la dirección, que ya está en la entradilla.
 - Servicios: seis categorías desplegables en la portada, con el catálogo completo dentro de cada una; las páginas de servicio conservan su carta completa. Solo se muestran duraciones, no precios sin confirmar.
 - Galería: ocho trabajos iniciales sobre fondo negro, con acceso al resto y al visor completo por categoría. Las fotos conservan su tratamiento y las marcas de agua.

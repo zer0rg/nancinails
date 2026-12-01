@@ -93,10 +93,10 @@ test('the Christmas hero frames the campaign artwork and books a Christmas manic
     assert.equal(await hero.locator('.titular em').evaluate(element => getComputedStyle(element).color),
       'rgb(250, 246, 239)', 'The headline reads in ivory on the mobile cover')
     await page.setViewportSize({ width: 1440, height: 900 })
-    assert.equal(await line.evaluate(element => getComputedStyle(element).color), 'rgb(163, 36, 47)',
-      'On paper the campaign line is enamel red')
+    assert.equal(await line.evaluate(element => getComputedStyle(element).color), 'rgb(217, 191, 134)',
+      'The desktop plate keeps the champagne campaign line')
     assert.equal(await hero.locator('.titular em').evaluate(element => getComputedStyle(element).color),
-      'rgb(31, 61, 47)', 'The headline accent is evergreen on desktop')
+      'rgb(250, 246, 239)', 'The headline reads in ivory on the desktop plate')
     await page.close()
   })
 })
@@ -188,29 +188,24 @@ for (const [width, height] of [[390, 844], [1024, 768], [1440, 900], [1366, 768]
       const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' })
       await page.goto(url)
       await page.evaluate(() => document.fonts.ready)
-      // One composed scene (snowman, tree and presents). On desktop it stands beside
-      // the booking button, its feet on the button's baseline; on the mobile cover
-      // it stands at the very bottom edge, in the corner, clear of the text.
+      // One composed scene (snowman, tree and presents), flush in the bottom-right
+      // corner of the photograph at every width, clear of the text.
       const scene = await page.evaluate(() => {
-        const desktop = matchMedia('(min-width: 60rem)').matches
-        const host = document.querySelector(desktop ? '.hero .acciones' : '.hero .nevada')
+        const host = document.querySelector('.hero .nevada')
         const style = getComputedStyle(host, '::after')
-        const others = [['.hero .texto', '::after'], [desktop ? '.hero .nevada' : '.hero .acciones', '::after']]
-          .map(([selector, pseudo]) => getComputedStyle(document.querySelector(selector), pseudo))
+        const others = ['.hero .texto', '.hero .acciones'].map(selector => getComputedStyle(document.querySelector(selector), '::after'))
         const box = host.getBoundingClientRect()
         const button = document.querySelector('.hero .boton').getBoundingClientRect()
         const status = document.querySelector('.hero .apertura .estado').getBoundingClientRect()
         const photo = document.querySelector('.hero .imagen').getBoundingClientRect()
         const width = parseFloat(style.width)
         const height = parseFloat(style.height)
-        const left = desktop ? button.right + parseFloat(getComputedStyle(host).columnGap)
-          : box.right - parseFloat(style.right) - width
-        const bottom = desktop ? box.bottom : box.bottom - parseFloat(style.bottom)
-        return { desktop, image: style.backgroundImage, events: style.pointerEvents, width, height,
-          left, right: left + width, top: bottom - height, bottom, oneRow: box.height <= height + 1,
-          buttonTop: button.top, buttonBottom: button.bottom, buttonRight: button.right,
-          statusTop: status.top, statusRight: status.right,
-          photoLeft: photo.left, photoBottom: photo.bottom, pageWidth: document.documentElement.clientWidth,
+        const left = box.right - parseFloat(style.right) - width
+        const bottom = box.bottom - parseFloat(style.bottom)
+        return { image: style.backgroundImage, events: style.pointerEvents, width, height,
+          left, right: left + width, top: bottom - height, bottom,
+          buttonBottom: button.bottom, buttonRight: button.right, statusRight: status.right, statusBottom: status.bottom,
+          photoBottom: photo.bottom, pageWidth: document.documentElement.clientWidth,
           other: others.some(other => other.content !== 'none' && other.display !== 'none' && other.backgroundImage.includes('escena')),
           bank: document.querySelector('.hero .pie') && getComputedStyle(document.querySelector('.hero .pie'), '::before').content }
       })
@@ -220,19 +215,10 @@ for (const [width, height] of [[390, 844], [1024, 768], [1440, 900], [1366, 768]
       assert.equal(scene.bank, 'none', 'No loose snow bank')
       assert.equal(scene.events, 'none')
       assert.ok(scene.height >= 64, 'The scene reads at a glance')
-      assert.ok(scene.left >= -1 && scene.right <= scene.pageWidth + 1, detail)
-      if (scene.desktop) {
-        assert.ok(scene.oneRow, `Scene wrapped away from the button: ${detail}`)
-        assert.ok(scene.buttonBottom - scene.buttonTop <= 56, `The booking label wrapped: ${detail}`)
-        assert.ok(Math.abs(scene.bottom - scene.buttonBottom) <= 1, `Scene must stand on the button's baseline: ${detail}`)
-        assert.ok(scene.right <= scene.photoLeft, detail)
-      } else {
-        assert.ok(Math.abs(scene.bottom - scene.photoBottom) <= 1, `Scene must stand on the cover's bottom edge: ${detail}`)
-        assert.ok(Math.abs(scene.right - scene.pageWidth) <= 1, `Scene must sit flush with the right edge: ${detail}`)
-        const clearOf = (right, top) => scene.left >= right || scene.top >= top
-        assert.ok(clearOf(scene.buttonRight, scene.buttonBottom), `Scene overlaps the button: ${detail}`)
-        assert.ok(scene.left >= scene.statusRight, `Scene overlaps the opening status: ${detail}`)
-      }
+      assert.ok(Math.abs(scene.bottom - scene.photoBottom) <= 1, `Scene must stand on the bottom edge: ${detail}`)
+      assert.ok(Math.abs(scene.right - scene.pageWidth) <= 1, `Scene must sit flush with the right edge: ${detail}`)
+      assert.ok(scene.left >= scene.buttonRight || scene.top >= scene.buttonBottom, `Scene overlaps the button: ${detail}`)
+      assert.ok(scene.left >= scene.statusRight || scene.top >= scene.statusBottom, `Scene overlaps the opening status: ${detail}`)
       const leftovers = await page.evaluate(() => [
         getComputedStyle(document.querySelector('.hero .titular > span'), '::after').backgroundImage,
         getComputedStyle(document.querySelector('#tarifas .titulo-seccion'), '::after').backgroundImage,

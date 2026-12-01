@@ -23,18 +23,18 @@ uñas en móvil); Halloween utiliza
 `src/assets/hero.jpg`. Todos mantienen el titular de manicura y pedicura en Rivas
 y la acción «Reservar por WhatsApp».
 
-Navidad conserva la página clara: marfil, verde abeto en el titular y la galería,
-rojo esmalte en la reserva y en la línea de campaña, y dorado champán solo
-decorativo (filete de cabecera, bordes y título de la galería, donde la reserva se
-invierte a marfil). El mensaje de campaña va bajo el titular, nunca como pie de
-foto: rojo en escritorio y champán (`--campana-portada`) sobre la portada móvil.
+Navidad conserva la página clara: marfil, verde abeto en la galería, rojo esmalte
+en la reserva y dorado champán en detalles (filete de cabecera, bordes y título de
+la galería, donde la reserva se invierte a marfil). El hero es una placa oscura con
+el titular en marfil en todos los tamaños; el mensaje de campaña va bajo el
+titular en champán (`--campana-portada`), nunca como pie de foto.
 Dentro de la foto nieva sin parar con copos grandes; la nieve no intercepta clics
 y, con movimiento reducido, queda quieta arriba y en los bordes, sin tapar las
 uñas. Un gorro de Papá Noel corona el botón de
-reserva, y la escena de muñeco, árbol y regalos lo acompaña: a su lado en
-escritorio y pegada a la esquina inferior derecha de la portada en móvil. Una pila de regalos sigue a «Nails» en los dos
+reserva, y la escena de muñeco, árbol y regalos se apoya en la esquina inferior
+derecha de la foto. Una pila de regalos sigue a «Nails» en los dos
 logotipos. Las guirnaldas cuelgan solo de Trabajos y Dónde estamos. Ningún adorno
-va sobre la fotografía de las uñas.
+va sobre las uñas.
 
 Halloween recupera los murciélagos en vuelo y la araña sobre el botón de reserva,
 sin calabaza. La decoración no intercepta clics y queda por debajo de los

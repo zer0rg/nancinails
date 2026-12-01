@@ -127,10 +127,6 @@ html[data-tema='navidad'] {
   pointer-events: none;
 }
 
-[data-tema='navidad'] .hero {
-  background: radial-gradient(ellipse at 15% 45%, #efe5d2 0, transparent 60%);
-}
-
 /* Santa's hat rests on the booking button's corner, like Halloween's spider. */
 [data-tema='navidad'] .hero .boton {
   position: relative;
@@ -148,51 +144,30 @@ html[data-tema='navidad'] {
   pointer-events: none;
 }
 
-/* One composed scene (snowman, tree and presents). On desktop it stands beside
-   the booking button, its feet on the button's baseline, so the call to action
-   and the scene read as one group. */
-[data-tema='navidad'] .hero .acciones {
-  flex-wrap: nowrap;
-  align-items: flex-end;
+/* One composed scene (snowman, tree and presents) stands flush in the
+   bottom-right corner of the photograph, in its snow, at every width. */
+[data-tema='navidad'] .hero .nevada {
+  z-index: 1;
 }
 
-/* The button keeps its one line; only the scene gives way. */
-[data-tema='navidad'] .hero .acciones .boton {
-  flex-shrink: 0;
-}
-
-/* Shrinks with the column instead of wrapping onto a line of its own. */
-[data-tema='navidad'] .hero .acciones::after {
+[data-tema='navidad'] .hero .nevada::after {
   content: '';
-  flex: 0 1 10rem;
-  min-width: 6.5rem;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10rem;
   height: 6.2rem;
   background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
-  pointer-events: none;
 }
 
-/* On the mobile cover the scene stands flush in the bottom-right corner, in
-   the snow of the photograph, with the status kept clear of it. */
 @media (max-width: 59.99rem) {
-  [data-tema='navidad'] .hero .acciones::after {
-    display: none;
-  }
-
-  [data-tema='navidad'] .hero .nevada {
-    z-index: 1;
-  }
-
   [data-tema='navidad'] .hero .nevada::after {
-    content: '';
-    position: absolute;
-    right: 0;
-    bottom: 0;
     width: 6.75rem;
     height: 4.2rem;
-    background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
   }
 
-  /* The status row is as tall as the scene, so the scene never touches the button. */
+  /* On the mobile cover the status row is as tall as the scene, so the scene
+     never touches the button, and the status stays clear of it. */
   [data-tema='navidad'] .hero .apertura {
     margin-top: var(--espacio-md);
     margin-right: 7.5rem;
@@ -204,11 +179,6 @@ html[data-tema='navidad'] {
   object-position: 50% 35%;
 }
 
-@media (min-width: 60rem) {
-  [data-tema='navidad'] .hero .titular em {
-    color: var(--abeto);
-  }
-}
 
 [data-tema='navidad'] #trabajos {
   border-block: 2px solid var(--champan);

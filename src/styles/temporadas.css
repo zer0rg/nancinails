@@ -72,3 +72,144 @@ html[data-tema='halloween'] {
 [data-tema='halloween'] #trabajos .titulo-seccion {
   color: var(--laca);
 }
+
+/* Navidad: winter light. Keeps the light editorial page and its contrast;
+   evergreen and enamel red carry the season, champagne gold only decorates. */
+html[data-tema='navidad'] {
+  --tinta: #1b2420;
+  --tinta-media: #34413b;
+  --grafito: #56625c;
+  --linea: #e2dccf;
+  --borde: #859089;
+  --papel-hueso: #f3ede2;
+  --papel: #faf6ef;
+  --laca: #a3242f;
+  --sobre-tinta-suave: #b9c7bf;
+  --abeto: #1f3d2f;
+  --champan: #d9bf86;
+  --reserva-fondo: #a3242f;
+  --reserva-texto: #faf6ef;
+  --reserva-hover: #851c26;
+  --campana-color: #a3242f;
+  /* Champagne reads on the dark mobile cover where enamel red would not. */
+  --campana-portada: #d9bf86;
+  /* Evergreen accent for the headline on the cream desktop hero. */
+  --titular-acento: #1f3d2f;
+}
+
+/* The gallery turns evergreen; red would sink into it, so booking inverts to
+   ivory, the same button the default theme inverts on its dark band. */
+[data-tema='navidad'] [data-invertido] {
+  --tinta: #1f3d2f;
+  --tinta-media: #31584a;
+  --reserva-fondo: #faf6ef;
+  --reserva-texto: #1f3d2f;
+  --reserva-hover: #efe5d2;
+}
+
+[data-tema='navidad'] .cabecera {
+  border-bottom: 1px solid var(--champan);
+}
+
+[data-tema='navidad'] .logo .nombre em {
+  color: var(--laca);
+}
+
+/* A small stack of presents follows «Nails» on every logo (header and footer).
+   The negative margin keeps the signature's spacing untouched. */
+[data-tema='navidad'] .logo .nombre::after {
+  content: '';
+  display: inline-block;
+  width: 1.27em;
+  height: 0.95em;
+  margin-top: -0.6em;
+  margin-left: 0.18em;
+  vertical-align: baseline;
+  background: url('/decoracion/navidad/regalos.svg') no-repeat center bottom / contain;
+  pointer-events: none;
+}
+
+/* Santa's hat rests on the booking button's corner, like Halloween's spider. */
+[data-tema='navidad'] .hero .boton {
+  position: relative;
+}
+
+[data-tema='navidad'] .hero .boton::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  bottom: calc(100% - 1rem);
+  width: 3.25rem;
+  height: 2.85rem;
+  background: url('/decoracion/navidad/gorro.svg') no-repeat center / contain;
+  rotate: -20deg;
+  pointer-events: none;
+}
+
+/* One composed scene (snowman, tree and presents) stands flush in the
+   bottom-right corner of the photograph, in its snow, at every width. */
+[data-tema='navidad'] .hero .nevada {
+  z-index: 1;
+}
+
+[data-tema='navidad'] .hero .nevada::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 11rem;
+  height: 6.8rem;
+  background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
+}
+
+@media (max-width: 59.99rem) {
+  [data-tema='navidad'] .hero .nevada::after {
+    width: 6.75rem;
+    height: 4.2rem;
+  }
+
+  /* On the mobile cover the status row is as tall as the scene, so the scene
+     never touches the button, and the status stays clear of it. */
+  [data-tema='navidad'] .hero .apertura {
+    margin-top: var(--espacio-md);
+    margin-right: 7.5rem;
+  }
+}
+
+
+
+[data-tema='navidad'] #trabajos {
+  border-block: 2px solid var(--champan);
+}
+
+[data-tema='navidad'] #trabajos .titulo-seccion {
+  color: var(--champan);
+}
+
+/* The footer rule turns champagne to close the page. */
+[data-tema='navidad'] footer.pie {
+  border-top-color: var(--champan);
+}
+
+/* Pine garlands with lights and baubles hang from the top of the open sections.
+   Only the evergreen gallery and the visit section carry one, so two garlands
+   never stack across neighbouring sections; sections that open with
+   photographs stay clear. */
+[data-tema='navidad'] :is(#trabajos, #donde) {
+  position: relative;
+}
+
+[data-tema='navidad'] :is(#trabajos, #donde)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3.25rem;
+  background: url('/decoracion/navidad/guirnalda.svg') repeat-x left top / auto 100%;
+  pointer-events: none;
+}
+
+@media (min-width: 60rem) {
+  [data-tema='navidad'] :is(#trabajos, #donde)::before {
+    height: 5.75rem;
+  }
+}

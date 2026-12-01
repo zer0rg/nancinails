@@ -1,0 +1,109 @@
+---
+// Snow over the campaign photograph: SVG and CSS only, no JavaScript.
+// It keeps snowing: each flake falls through the whole photograph in a loop,
+// already mid-fall on load. With reduced motion the flakes rest still where they
+// frame the hand (edges and top of the upper half), never on the nails or under
+// the mobile cover's text. Two kinds: a crisp crystal and a soft, out-of-focus
+// flake, both large enough to read as snow rather than dust.
+// x: column, y: resting height, d: fall time, fase: how far into its fall the flake
+// starts (0-1), spread evenly so snow fills the whole height at any moment. Flakes marked `cae` only
+// exist while it snows: they fill the fall across the whole width and are hidden
+// with reduced motion, where only the framing flakes remain.
+const copos = [
+  { x: '3%', y: '18cqh', tamano: '1.35rem', d: '9.2s', fase: 0, deriva: '1rem', cristal: true },
+  { x: '93%', y: '32cqh', tamano: '1.5rem', d: '10.4s', fase: 0.57, deriva: '-1rem' },
+  { x: '30%', y: '3cqh', tamano: '1.1rem', d: '7.6s', fase: 0.29, deriva: '0.8rem', cristal: true },
+  { x: '3%', y: '32cqh', tamano: '1.6rem', d: '11.6s', fase: 0.86, deriva: '-0.6rem' },
+  { x: '92%', y: '6cqh', tamano: '1.2rem', d: '7.2s', fase: 0.14, deriva: '0.7rem', cristal: true },
+  { x: '58%', y: '4cqh', tamano: '1.25rem', d: '8.4s', fase: 0.71, deriva: '-0.9rem' },
+  { x: '45%', y: '1cqh', tamano: '0.95rem', d: '12s', fase: 0.43, deriva: '0.5rem' },
+  { x: '78%', y: '2cqh', tamano: '1rem', d: '7.8s', fase: 0.93, deriva: '-0.5rem', cristal: true },
+  { x: '5%', y: '36cqh', tamano: '0.9rem', d: '9.8s', fase: 0.21, deriva: '0.6rem', cristal: true },
+  { x: '94%', y: '36cqh', tamano: '0.9rem', d: '8.8s', fase: 0.5, deriva: '-0.7rem' },
+  { x: '24%', y: '0cqh', tamano: '1.15rem', d: '11s', fase: 0.07, deriva: '-0.8rem', cae: true, cristal: true },
+  { x: '38%', y: '0cqh', tamano: '0.9rem', d: '9.6s', fase: 0.64, deriva: '1.1rem', cae: true },
+  { x: '53%', y: '0cqh', tamano: '0.85rem', d: '8.8s', fase: 0.36, deriva: '0.7rem', cae: true, cristal: true },
+  { x: '72%', y: '0cqh', tamano: '0.9rem', d: '9s', fase: 0.79, deriva: '0.8rem', cae: true },
+]
+---
+
+<div class="nevada" aria-hidden="true">
+  {copos.map((copo) => (
+    <span
+      class:list={['copo', copo.cristal ? 'cristal' : 'suave', copo.cae && 'cae']}
+      style={`--x: ${copo.x}; --y: ${copo.y}; --tamano: ${copo.tamano}; --duracion: ${copo.d}; --fase: ${copo.fase}; --deriva: ${copo.deriva}`}
+    >
+      {copo.cristal && (
+        <svg viewBox="0 0 24 24" focusable="false">
+          {[0, 60, 120].map((giro) => (
+            <path transform={`rotate(${giro} 12 12)`} d="M12 2v20M12 6 9.5 3.5M12 6l2.5-2.5M12 18l-2.5 2.5M12 18l2.5 2.5" />
+          ))}
+        </svg>
+      )}
+    </span>
+  ))}
+</div>
+
+<style>
+  .nevada {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    /* Lets every flake fall in photograph-relative units. */
+    container-type: size;
+  }
+
+  .copo {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: var(--tamano);
+    aspect-ratio: 1;
+    color: #fffdf8;
+    /* Endless, steady fall; the negative delay starts each flake mid-way. */
+    animation: caer calc(var(--duracion) * 1.25) linear calc(var(--duracion) * 1.25 * var(--fase) * -1) infinite;
+  }
+
+  .cristal {
+    opacity: 0.75;
+    filter: drop-shadow(0 0 3px #1f3d2f66);
+  }
+
+  /* Out of focus, like flakes nearer the lens than the hand. */
+  .suave {
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffdf8b3 0 30%, #fffdf800 70%);
+    filter: blur(1px);
+  }
+
+  .copo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  /* From just above the photograph to just below it, swaying on the way. */
+  @keyframes caer {
+    from { transform: translate(0, calc(var(--tamano) * -1.5)) rotate(0deg); }
+    50% { transform: translate(var(--deriva), 50cqh) rotate(90deg); }
+    to { transform: translate(0, calc(100cqh + var(--tamano) * 0.5)) rotate(180deg); }
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .cae {
+      display: none;
+    }
+
+    /* Still snow: each flake rests where it frames the hand. */
+    .copo {
+      animation: none;
+      transform: translateY(var(--y));
+    }
+  }
+</style>

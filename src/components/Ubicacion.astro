@@ -1,13 +1,15 @@
 ---
+import { Image } from 'astro:assets'
 import BotonReserva from './BotonReserva.astro'
+import EstadoApertura from './EstadoApertura.astro'
+import fotoSalon from '../assets/salon.jpg'
 import { negocio, enlaceMapa, mapaIncrustado, direccionLegible } from '../data/negocio'
 
 /**
  * Dirección, horario y contacto.
  *
- * El indicador "abierto ahora" se calcula siempre en hora de Madrid, no en la
- * del dispositivo: una clienta consultando desde otro huso vería un estado
- * falso, y eso es peor que no mostrar nada.
+ * El indicador "abierto ahora" (EstadoApertura) se calcula siempre en hora de
+ * Madrid, no en la del dispositivo.
  *
  * El mapa incrustado va en escala de grises. Aquí sí procede desaturar: el
  * color en esta web está reservado a las fotos del trabajo, y un mapa con los
@@ -18,11 +20,6 @@ import { negocio, enlaceMapa, mapaIncrustado, direccionLegible } from '../data/n
  * carga para no penalizar el rendimiento de la página.
  */
 
-// Índice de Date.getDay(): 0 es domingo. El array empieza en lunes.
-const horarioParaScript = negocio.horario.map((dia) => ({
-  abre: dia.abre,
-  cierra: dia.cierra,
-}))
 ---
 
 <section class="seccion donde" id="donde">
@@ -47,10 +44,7 @@ const horarioParaScript = negocio.horario.map((dia) => ({
     <div class="bloque">
       <h3 class="etiqueta">Horario</h3>
 
-      <p class="estado" data-estado data-horario={JSON.stringify(horarioParaScript)} hidden>
-        <span class="punto" aria-hidden="true"></span>
-        <span data-estado-texto></span>
-      </p>
+      <EstadoApertura />
 
       <table class="horario">
         <caption class="solo-lectores">Horario de apertura</caption>
@@ -115,82 +109,38 @@ const horarioParaScript = negocio.horario.map((dia) => ({
       pulsa— y deja volver sobre la decisión.
     */}
     <div class="marcador" data-sin-consentimiento>
-      <p class="donde-marcador">{negocio.direccion.local}</p>
-      <p class="detalle-marcador">
-        {negocio.direccion.numeroLocal} · {negocio.direccion.ciudad}
-      </p>
-      <p class="motivo">
-        El mapa no se carga hasta que aceptas las cookies de Google.
-      </p>
-      <div class="opciones">
-        <button type="button" class="accion-marcador" data-abrir-cookies>Cargar el mapa</button>
-        <a
-          class="accion-marcador"
-          href={enlaceMapa}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Abrir en Google Maps
-        </a>
+      {/* The salon itself fills the slot: where you are going, not a grey box. */}
+      <Image
+        class="marcador-foto"
+        src={fotoSalon}
+        alt="Puestos de manicura del salón Nanci Nails, con sus sillones negros y lámparas de trabajo"
+        widths={[640, 1080]}
+        sizes="100vw"
+        loading="lazy"
+      />
+      <div class="marcador-texto">
+        <p class="donde-marcador">{negocio.direccion.local}</p>
+        <p class="detalle-marcador">
+          {negocio.direccion.numeroLocal} · {negocio.direccion.ciudad}
+        </p>
+        <p class="motivo">
+          El mapa no se carga hasta que aceptas las cookies de Google.
+        </p>
+        <div class="opciones">
+          <button type="button" class="accion-marcador" data-abrir-cookies>Cargar el mapa</button>
+          <a
+            class="accion-marcador"
+            href={enlaceMapa}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir en Google Maps
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </section>
-
-<script>
-  /**
-   * Marca si el salón está abierto en este momento.
-   *
-   * Se calcula en hora de Madrid mediante Intl, no con la hora local del
-   * dispositivo. El bloque está oculto hasta que el cálculo termina: es
-   * preferible no mostrar nada a mostrar un estado equivocado.
-   */
-  type Tramo = { abre: string | null; cierra: string | null }
-
-  const contenedor = document.querySelector<HTMLElement>('[data-estado]')
-  const salida = contenedor?.querySelector<HTMLElement>('[data-estado-texto]')
-
-  if (contenedor && salida) {
-    const horario: Tramo[] = JSON.parse(contenedor.dataset.horario ?? '[]')
-
-    // Se pide en inglés a propósito: las abreviaturas de día en español varían
-    // entre navegadores ("mié", "mié.", "MI"), las inglesas no.
-    const formato = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'Europe/Madrid',
-      weekday: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-      hourCycle: 'h23',
-    })
-
-    const partes = formato.formatToParts(new Date())
-    const valor = (tipo: Intl.DateTimeFormatPartTypes) =>
-      partes.find((parte) => parte.type === tipo)?.value ?? ''
-
-    // El array de horario empieza en lunes.
-    const dias = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-    const indice = dias.indexOf(valor('weekday'))
-    const minutosAhora = Number(valor('hour')) * 60 + Number(valor('minute'))
-
-    const enMinutos = (hora: string) => {
-      const [h, m] = hora.split(':').map(Number)
-      return h * 60 + m
-    }
-
-    const tramo = indice >= 0 ? horario[indice] : undefined
-    const abierto =
-      !!tramo?.abre &&
-      !!tramo.cierra &&
-      minutosAhora >= enMinutos(tramo.abre) &&
-      minutosAhora < enMinutos(tramo.cierra)
-
-    if (indice >= 0) {
-      contenedor.dataset.abierto = String(abierto)
-      salida.textContent = abierto ? 'Abierto ahora' : 'Cerrado ahora'
-      contenedor.hidden = false
-    }
-  }
-</script>
 
 <style>
   .cabecera-seccion {
@@ -230,31 +180,6 @@ const horarioParaScript = negocio.horario.map((dia) => ({
     font-style: normal;
     line-height: 1.3;
     max-width: 22ch;
-  }
-
-  .estado {
-    display: flex;
-    align-items: center;
-    gap: var(--espacio-2xs);
-    font-size: var(--texto-sm);
-    font-weight: 500;
-  }
-
-  .punto {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--borde);
-  }
-
-  /* Verde abierto, gris cerrado. El rojo se descartó: junto a "Abierto ahora"
-     contradice al propio texto. */
-  .estado[data-abierto='true'] .punto {
-    background: var(--abierto);
-  }
-
-  .estado[data-abierto='false'] {
-    color: var(--grafito);
   }
 
   .horario {
@@ -358,30 +283,58 @@ const horarioParaScript = negocio.horario.map((dia) => ({
       recupera la interlínea normal del cuerpo.
     */
     line-height: 1.6;
+    position: relative;
+    isolation: isolate;
     display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: var(--espacio-2xs);
-    height: clamp(16rem, 42vh, 28rem);
+    align-content: end;
+    height: clamp(18rem, 46vh, 30rem);
     padding: var(--espacio-lg) var(--margen);
-    text-align: center;
-    background: var(--papel-hueso);
+    overflow: hidden;
+    background: var(--tinta);
+    color: #faf6ef;
+  }
+
+  .marcador-foto {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+
+  /* Darkens only where the text sits, so the room stays readable as a picture. */
+  .marcador::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, oklch(0.16 0.01 160 / 0.9) 0, oklch(0.16 0.01 160 / 0.72) 60%, oklch(0.16 0.01 160 / 0.35) 100%);
+  }
+
+  .marcador-texto {
+    display: grid;
+    justify-items: start;
+    gap: var(--espacio-3xs);
+    max-width: 36rem;
   }
 
   .donde-marcador {
     font-family: var(--display);
-    font-size: var(--texto-lg);
+    font-size: var(--texto-xl);
+    line-height: 1.1;
   }
 
   .detalle-marcador {
-    color: var(--tinta-media);
+    color: #e9e2d6;
     font-size: var(--texto-sm);
   }
 
   .motivo {
-    max-width: 34ch;
+    max-width: 40ch;
     margin-top: var(--espacio-2xs);
-    color: var(--grafito);
+    color: #d6cec1;
     font-size: var(--texto-xs);
     text-wrap: pretty;
   }
@@ -389,28 +342,46 @@ const horarioParaScript = negocio.horario.map((dia) => ({
   .opciones {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--espacio-md);
+    gap: var(--espacio-xs);
     margin-top: var(--espacio-sm);
   }
 
   .accion-marcador {
-    padding: 0;
-    background: none;
-    border: 0;
-    border-bottom: 1px solid var(--borde);
-    color: var(--tinta);
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 var(--espacio-md);
+    background: transparent;
+    border: 1px solid #faf6ef;
+    color: #faf6ef;
     font-family: var(--texto);
     font-size: var(--texto-xs);
+    font-weight: 500;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
-    transition: border-color 0.4s var(--salida);
+    transition: background-color 0.4s var(--salida), color 0.4s var(--salida);
   }
 
-  .accion-marcador:hover {
-    border-color: var(--tinta);
+  .accion-marcador:hover,
+  .accion-marcador:focus-visible {
+    background: #faf6ef;
+    color: var(--tinta);
+  }
+
+  .marcador :focus-visible {
+    outline-color: #faf6ef;
+  }
+
+  @media (min-width: 48rem) {
+    .marcador {
+      align-content: center;
+    }
+
+    .marcador::after {
+      background: linear-gradient(90deg, oklch(0.16 0.01 160 / 0.84) 0, oklch(0.16 0.01 160 / 0.55) 40%, transparent 72%);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

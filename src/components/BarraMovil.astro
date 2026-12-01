@@ -39,8 +39,26 @@ const { servicio } = Astro.props
   </a>
 </div>
 
+<script>
+  // Progressive enhancement: without JavaScript the bar is always there. With it,
+  // the bar waits until the page's own booking button has scrolled away, so the
+  // first screen never shows two identical calls to action.
+  const barra = document.querySelector<HTMLElement>('.barra')
+  const principal = document.querySelector('.hero .boton, .portada .boton')
+  if (barra && principal && 'IntersectionObserver' in window) {
+    barra.dataset.espera = ''
+    new IntersectionObserver(([entrada]) => {
+      const pasado = !entrada.isIntersecting && entrada.boundingClientRect.top < 0
+      barra.toggleAttribute('data-espera', !pasado)
+    }).observe(principal)
+  }
+</script>
+
 <style>
   .barra {
+    transition:
+      transform 0.4s var(--salida),
+      visibility 0s linear 0s;
     position: fixed;
     inset-inline: 0;
     bottom: 0;
@@ -78,6 +96,21 @@ const { servicio } = Astro.props
   .secundaria svg {
     width: 1.25rem;
     height: 1.25rem;
+  }
+
+  .barra[data-espera] {
+    transform: translateY(100%);
+    visibility: hidden;
+    transition:
+      transform 0.4s var(--salida),
+      visibility 0s linear 0.4s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .barra,
+    .barra[data-espera] {
+      transition: none;
+    }
   }
 
   @media (min-width: 48rem) {

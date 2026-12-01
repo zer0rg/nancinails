@@ -1,0 +1,78 @@
+---
+import { negocio } from '../data/negocio'
+
+/**
+ * "Open now" indicator, calculated in the browser in Madrid time.
+ *
+ * Hidden until the calculation finishes, so without JavaScript nothing shows
+ * rather than an empty or stale status. `detalle` adds the closing time or the
+ * next opening ("hasta las 20:00", "abre mañana a las 10:00").
+ */
+interface Props {
+  detalle?: boolean
+}
+
+const { detalle = false } = Astro.props
+const horario = negocio.horario.map(({ dia, abre, cierra }) => ({ dia: dia.toLowerCase(), abre, cierra }))
+---
+
+<p class="estado" data-estado data-horario={JSON.stringify(horario)} hidden>
+  <span class="punto" aria-hidden="true"></span>
+  <span>
+    <span data-estado-texto></span>
+    {detalle && (
+      <>
+        <span class="separador" aria-hidden="true"> · </span>
+        <span data-estado-detalle></span>
+      </>
+    )}
+  </span>
+</p>
+
+<script>
+  import { estadoApertura } from '../scripts/apertura'
+
+  for (const contenedor of document.querySelectorAll<HTMLElement>('[data-estado]')) {
+    const estado = estadoApertura(JSON.parse(contenedor.dataset.horario ?? '[]'), new Date())
+    const texto = contenedor.querySelector('[data-estado-texto]')
+    if (!estado || !texto) continue
+    texto.textContent = estado.texto
+    const detalle = contenedor.querySelector('[data-estado-detalle]')
+    if (detalle) detalle.textContent = estado.detalle
+    contenedor.dataset.abierto = String(estado.abierto)
+    contenedor.hidden = false
+  }
+</script>
+
+<style>
+  .estado {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2xs);
+    font-size: var(--texto-sm);
+    font-weight: 500;
+  }
+
+  /* `display: flex` would otherwise override the hidden attribute. */
+  .estado[hidden] {
+    display: none;
+  }
+
+  .punto {
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--borde);
+  }
+
+  /* Green when open, grey when closed. Red was ruled out: next to "Abierto
+     ahora" it contradicts the text itself. */
+  .estado[data-abierto='true'] .punto {
+    background: var(--abierto);
+  }
+
+  .estado[data-abierto='false'] {
+    color: var(--grafito);
+  }
+</style>

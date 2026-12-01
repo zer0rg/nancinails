@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48">
+  <defs>
+    <linearGradient id="rojo" x1="0" x2="1">
+      <stop offset="0" stop-color="#c13844"/>
+      <stop offset="1" stop-color="#851c26"/>
+    </linearGradient>
+    <linearGradient id="abeto" x1="0" x2="1">
+      <stop offset="0" stop-color="#31584a"/>
+      <stop offset="1" stop-color="#173024"/>
+    </linearGradient>
+    <linearGradient id="marfil" x1="0" x2="1">
+      <stop offset="0" stop-color="#fbf3df"/>
+      <stop offset="1" stop-color="#e3d2a8"/>
+    </linearGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1dfb3"/>
+      <stop offset="1" stop-color="#c9a65f"/>
+    </linearGradient>
+  </defs>
+  <!-- Tall evergreen box at the back -->
+  <rect x="29" y="12" width="20" height="35" rx="1" fill="url(#abeto)"/>
+  <rect x="27.5" y="8" width="23" height="6" rx="1" fill="#27493a"/>
+  <rect x="37.2" y="8" width="3.6" height="39" fill="#a3242f"/>
+  <path fill="#a3242f" d="M39 8c-3-6-9-6-8-2 .6 2 4.5 2.4 8 2Zm0 0c3-6 9-6 8-2-.6 2-4.5 2.4-8 2Z"/>
+  <circle cx="39" cy="7.6" r="1.4" fill="#851c26"/>
+  <!-- Large red box on the left -->
+  <rect x="2" y="22" width="28" height="25" rx="1" fill="url(#rojo)"/>
+  <rect x="0.5" y="17" width="31" height="6.5" rx="1" fill="#8f1f29"/>
+  <rect x="14" y="17" width="4" height="30" fill="url(#oro)"/>
+  <rect x="2" y="31" width="28" height="3.2" fill="url(#oro)" opacity="0.9"/>
+  <path fill="url(#oro)" d="M16 17c-4-8-12-8-10.5-2.6C6.3 17 11.6 17.4 16 17Zm0 0c4-8 12-8 10.5-2.6C25.7 17 20.4 17.4 16 17Z"/>
+  <path fill="#a5853f" d="m15 17-3.5 6 2 .3 2-4.6Zm2 0 3.5 6-2 .3-2-4.6Z"/>
+  <circle cx="16" cy="16.6" r="1.8" fill="#c9a65f"/>
+  <!-- Small ivory box in front -->
+  <rect x="42" y="32" width="19" height="15" rx="1" fill="url(#marfil)"/>
+  <rect x="40.5" y="28" width="22" height="5" rx="1" fill="#efe2c1"/>
+  <rect x="50" y="28" width="3" height="19" fill="#a3242f"/>
+  <path fill="#a3242f" d="M51.5 28c-2.5-5-7.5-5-6.6-1.6.5 1.7 3.6 2 6.6 1.6Zm0 0c2.5-5 7.5-5 6.6-1.6-.5 1.7-3.6 2-6.6 1.6Z"/>
+  <circle cx="51.5" cy="27.7" r="1.2" fill="#851c26"/>
+  <ellipse cx="32" cy="47.4" rx="31" ry="0.6" fill="#1b2420" opacity="0.15"/>
+</svg>

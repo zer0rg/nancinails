@@ -1,13 +1,16 @@
 ---
 import { Image } from 'astro:assets'
 import BotonReserva from './BotonReserva.astro'
+import EstadoApertura from './EstadoApertura.astro'
 import { portada } from '../data/galeria'
 import { negocio } from '../data/negocio'
 import { campana, tema } from '../data/temporadas'
 import DecoracionHalloween from './DecoracionHalloween.astro'
+import DecoracionNavidad from './DecoracionNavidad.astro'
 
 // A campaign can supply its original artwork without changing the booking journey.
 const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.alt }
+const [laborable, , , , , sabado] = negocio.horario
 ---
 
 <section class="hero">
@@ -19,9 +22,16 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
     </h1>
 
     <p class="claim">En Nanci Nails, {negocio.direccion.local}.</p>
+    {/* Campaign copy reads with the text, never as a caption over the work. */}
+    {campana && <p class="campana">{campana.portada.descripcion}</p>}
 
     <div class="acciones">
       <BotonReserva texto="Reservar por WhatsApp" servicio={campana?.portada.servicio} />
+    </div>
+
+    {/* One hard fact beside the action: open now, or when it opens next. */}
+    <div class="apertura">
+      <EstadoApertura detalle />
     </div>
   </div>
 
@@ -35,46 +45,62 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
       fetchpriority="high"
       layout="full-width"
     />
-    {tema === 'halloween' && (
-      <>
-        <DecoracionHalloween />
-        <p class="hero-campana">{campana?.portada.descripcion}</p>
-      </>
-    )}
+    {tema === 'halloween' && <DecoracionHalloween />}
+    {tema === 'navidad' && <DecoracionNavidad />}
   </div>
 
-  <p class="pie">
-    <span>{negocio.redes.instagramUsuario}</span>
-    <span aria-hidden="true">·</span>
-    <span>{negocio.direccion.local}, {negocio.direccion.ciudad}</span>
-  </p>
+  {/* The claim already gives the address; this row gives the hours and Instagram. */}
+  <ul class="pie">
+    <li>Lunes a viernes {laborable.abre}–{laborable.cierra}</li>
+    <li>Sábados {sabado.abre}–{sabado.cierra}</li>
+    <li>
+      <a class="toque" href={negocio.redes.instagram} target="_blank" rel="noopener noreferrer">
+        {negocio.redes.instagramUsuario}
+      </a>
+    </li>
+  </ul>
 </section>
 
 <style>
+  /*
+    The hero is a magazine cover at every width. The photograph runs at its own
+    proportions, so the hand is never cut at the sides, and melts into a dark
+    plate; the headline, the campaign line, the booking action and the opening
+    status sit over its lower edge.
+
+    Mobile: the cover fills exactly the visible first screen (svh counts the
+    browser bars) and the address and the hours follow below it. Stacking text
+    above the photo never fit a real phone screen.
+
+    Desktop: the one photograph stands upright on the right at its natural size
+    and full height, so the hand is never blown up. The text column beside it,
+    on the page's own paper (cream at Christmas, white without a campaign),
+    spans the whole height: the campaign line and a headline
+    large enough to fill the column at the top, the booking action in the
+    middle and the facts at the foot, so nothing floats in a void. Rejected
+    before: beige or faded splits with the text floating mid-height, a centred
+    cover, a blurred backdrop, a full-bleed crop that blew the hand up, and
+    extra gallery photos.
+  */
   .hero {
     display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: end;
-    gap: var(--espacio-md);
-    padding-inline: var(--margen);
-    padding-block: var(--espacio-lg) var(--espacio-lg);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr repeat(6, auto);
+    padding: 0 0 var(--espacio-lg);
   }
 
   .texto {
-    grid-column: 1 / -1;
-    order: 1;
+    display: contents;
   }
 
   .titular {
     font-family: var(--display);
     font-optical-sizing: auto;
-    font-size: clamp(2.25rem, 8.5vw, 4.75rem);
+    /* Cover size: the headline carries the first screen. */
+    font-size: clamp(2.25rem, 11vw, 3.25rem);
     font-weight: 400;
     letter-spacing: -0.035em;
     line-height: 1.05;
-    /* Compensa el espacio en blanco propio de la caja tipográfica para que el
-       bloque de texto se alinee ópticamente con el borde de la foto. */
-    margin-left: -0.045em;
   }
 
   .titular span,
@@ -85,16 +111,82 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
   .titular em {
     font-style: italic;
     font-weight: 400;
+    color: inherit;
   }
 
-  .claim {
+  .imagen {
+    grid-column: 1;
+    grid-row: 1 / 6;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: calc(100svh - var(--alto-cabecera));
+    background: oklch(0.14 0.01 160);
+  }
+
+  .imagen > :global(img) {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: auto;
+    /* Its own lower edge melts into the plate, whatever its proportions. */
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    object-position: 50% 40%;
+  }
+
+  /* Darkens the lower part, where the text sits, and melts into the plate. */
+  .imagen::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 70%;
+    background: linear-gradient(
+      to top,
+      oklch(0.14 0.01 160) 0,
+      oklch(0.14 0.01 160 / 0.9) 25%,
+      oklch(0.14 0.01 160 / 0.5) 60%,
+      oklch(0.14 0.01 160 / 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  .titular,
+  .campana,
+  .acciones,
+  .apertura,
+  .claim,
+  .pie {
+    grid-column: 1;
+    margin-inline: var(--margen);
+  }
+
+  .titular,
+  .campana,
+  .acciones,
+  .apertura {
+    position: relative;
+    z-index: 1;
+    color: #faf6ef;
+    text-shadow: 0 1px 14px oklch(0.14 0.01 160 / 0.45);
+  }
+
+  .titular {
+    grid-row: 2;
+    /* Optical alignment: the type box carries its own side bearing. */
+    margin-left: calc(var(--margen) - 0.045em);
+  }
+
+  .campana {
+    grid-row: 3;
     max-width: 34ch;
-    margin-top: var(--espacio-md);
-    color: var(--grafito);
-    font-size: var(--texto-lg);
+    margin-top: var(--espacio-xs);
+    color: var(--campana-portada, #faf6ef);
+    font-size: var(--texto-base);
+    font-weight: 500;
   }
 
   .acciones {
+    grid-row: 4;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -102,126 +194,147 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
     margin-top: var(--espacio-md);
   }
 
-  .imagen {
-    grid-column: 1 / -1;
-    order: 2;
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    margin-top: var(--espacio-sm);
-    /* Sangra hasta el borde de la ventana, no del contenedor. */
-    margin-inline: calc(var(--margen) * -1);
+  .acciones :global(.boton) {
+    text-shadow: none;
   }
 
-  .imagen > :global(img) {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: 58% 42%;
+  .apertura {
+    grid-row: 5;
+    margin-block: var(--espacio-sm) var(--espacio-md);
   }
 
-  .hero-campana {
-    position: absolute;
-    left: var(--margen);
-    bottom: var(--espacio-sm);
-    max-width: min(25ch, 65%);
-    padding: 0.5rem 0.75rem;
-    background: #18121dcc;
-    color: #f6ecdf;
-    font-size: var(--texto-sm);
+  .hero .apertura :global(.estado) {
+    color: #faf6ef;
+  }
+
+  .claim {
+    grid-row: 6;
+    max-width: 34ch;
+    margin-top: var(--espacio-md);
+    color: var(--grafito);
+    font-size: var(--texto-base);
   }
 
   .pie {
-    grid-column: 1 / -1;
-    order: 3;
+    grid-row: 7;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--espacio-2xs);
-    margin-top: var(--espacio-md);
+    align-items: center;
+    gap: var(--espacio-2xs) var(--espacio-md);
+    margin-block: var(--espacio-md) 0;
+    padding: 0;
+    list-style: none;
     color: var(--grafito);
     font-size: var(--texto-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
+  .pie a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    color: var(--tinta);
+    text-underline-offset: 0.25em;
+  }
+
+  /* The regular black button would vanish on the dark mobile cover. */
+  @media (max-width: 59.99rem) {
+    :global([data-tema='default']) .hero {
+      --reserva-fondo: #faf6ef;
+      --reserva-texto: oklch(0.145 0.006 350);
+      --reserva-hover: oklch(0.965 0.003 350);
+    }
+  }
+
   @media (min-width: 60rem) {
     .hero {
-      /*
-        Se resta la cabecera y se usa `svh`, no `vh`: en móvil `vh` cuenta la
-        barra del navegador aunque esté visible, y eso corta contenido.
-        El contenido manda sobre esta altura mínima, nunca al revés.
-      */
-      /*
-        Exactamente lo que queda de pantalla bajo la cabecera. La foto sangra
-        por arriba, por abajo y por la derecha, así que el primer vistazo no
-        tiene ninguna franja blanca suelta.
-      */
-      min-height: calc(100svh - var(--alto-cabecera));
-      /*
-        La primera fila absorbe todo el espacio sobrante y la segunda mide lo
-        que ocupa la línea de datos. Así las filas llenan la sección entera y
-        la foto, que abarca ambas, llega de verdad a los bordes. Con las filas
-        centradas quedaba un margen muerto arriba y la imagen no pegaba con la
-        cabecera.
-      */
-      grid-template-rows: 1fr auto;
-      padding-block: var(--espacio-lg) var(--espacio-xl);
-    }
-
-    /*
-      Dos bloques de la misma altura, uno al lado del otro.
-
-      El texto y la línea de datos ocupan dos filas de la izquierda; la foto
-      abarca esas mismas dos filas a la derecha. Así los bordes superior e
-      inferior coinciden y la composición se lee cuadrada en lugar de suelta.
-    */
-    .texto {
-      grid-column: 1 / span 6;
-      grid-row: 1;
-      /* Centrado, no pegado abajo: alinear al final acumulaba todo el hueco
-         sobrante encima del titular y lo tiraba fuera del pliegue. */
-      align-self: center;
-    }
-
-    .titular {
-      font-size: clamp(2.5rem, 4.7vw, 5rem);
+      grid-template-columns: minmax(0, 1fr) min(calc((100svh - var(--alto-cabecera)) * 0.8), 44vw);
+      grid-template-rows: auto auto auto 1fr auto auto 1fr auto;
+      column-gap: clamp(2rem, 4vw, 4rem);
+      height: calc(100svh - var(--alto-cabecera));
+      /* The top space belongs to the hero, so it holds with or without a campaign line. */
+      padding: var(--espacio-xl) 0 0;
     }
 
     .imagen {
-      grid-column: 7 / -1;
-      grid-row: 1 / span 2;
-      order: 2;
-      /*
-        Sangra por tres lados: llena el alto completo de la sección, desde
-        justo debajo de la cabecera hasta donde empieza la siguiente, y llega
-        al borde derecho de la ventana. Dejarla como una caja recortada dentro
-        del área de contenido delataba el recuadro y rompía el aire editorial.
-        Los negativos anulan exactamente el relleno vertical del hero.
-      */
-      margin-block: calc(var(--espacio-lg) * -1) calc(var(--espacio-xl) * -1);
-      margin-inline: 0 calc(var(--margen) * -1);
-      align-self: stretch;
-      /* Keep the photograph out of track sizing so the text sets the height. */
+      grid-column: 2;
+      grid-row: 1 / -1;
       min-height: 0;
+      margin-top: calc(var(--espacio-xl) * -1);
     }
 
     .imagen > :global(img) {
-      position: absolute;
       inset: 0;
-      width: 100%;
       height: 100%;
-      /* Las uñas caen ligeramente a la derecha y por encima del centro
-         geométrico: se ancla ahí para que sobrevivan a cualquier recorte. */
-      object-position: 58% 42%;
+      object-fit: cover;
+      mask-image: none;
+    }
+
+    /* No text sits on the photograph here, so it needs no shade. */
+    .imagen::after {
+      display: none;
+    }
+
+    .titular,
+    .campana,
+    .acciones,
+    .apertura,
+    .claim,
+    .pie {
+      grid-column: 1;
+      margin-right: 0;
+      color: var(--tinta);
+      text-shadow: none;
+    }
+
+    .titular em {
+      color: var(--titular-acento, inherit);
+    }
+
+    .campana {
+      grid-row: 1;
+      max-width: none;
+      margin-top: 0;
+      color: var(--campana-color, var(--tinta));
+    }
+
+    .hero .apertura :global(.estado) {
+      color: var(--tinta);
+    }
+
+    .titular {
+      grid-row: 2;
+      margin-top: var(--espacio-sm);
+      /* Large enough to fill the column beside the photo. */
+      font-size: clamp(3rem, 6.2vw, 7.5rem);
+    }
+
+    .claim {
+      grid-row: 3;
+      margin-top: var(--espacio-md);
+      color: var(--grafito);
+      font-size: var(--texto-lg);
+    }
+
+    .acciones {
+      grid-row: 5;
+      margin-top: 0;
+    }
+
+    .apertura {
+      grid-row: 6;
+      justify-self: start;
+      margin-block: var(--espacio-sm) 0;
     }
 
     .pie {
-      grid-column: 1 / span 6;
-      grid-row: 2;
-      order: 3;
-      margin-top: var(--espacio-lg);
-      align-self: end;
+      grid-row: 8;
+      margin-block: 0 var(--espacio-lg);
+      color: var(--grafito);
+    }
+
+    .pie a {
+      color: var(--tinta);
     }
   }
 </style>

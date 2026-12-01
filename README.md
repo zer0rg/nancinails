@@ -10,23 +10,40 @@ Objetivo único: que una visita desde el móvil acabe en una cita por WhatsApp.
 
 ## Campañas de temporada
 
-El diseño habitual (`default`) está activo por defecto; Halloween queda desactivado.
-Puedes forzar el diseño habitual con `SITE_THEME=default` en las variables de
-entorno del alojamiento. Para reactivar Halloween, usa `SITE_THEME=halloween`;
-`.env.example` conserva el ejemplo de activación explícita de la campaña.
+La campaña de Navidad (`navidad`) está activa por defecto. Para volver al diseño
+habitual, usa `SITE_THEME=default` en las variables de entorno del alojamiento o
+cambia `temaPorDefecto`. Para reactivar Halloween, usa `SITE_THEME=halloween`;
+`.env.example` conserva el ejemplo de activación explícita de una campaña.
 En local reinicia Astro y, en producción, recompila y despliega: la web es estática.
 
-El interruptor cambia la paleta, el mensaje y la imagen de campaña. Halloween
-utiliza `src/assets/hero-halloween.png`; `default` conserva la fotografía real
-`src/assets/hero.jpg`. Ambos mantienen el titular de manicura y pedicura en Rivas
+El interruptor cambia la paleta, el mensaje y la imagen de campaña. Navidad usa
+`src/assets/hero-navidad.png` (encuadrada al 50 % 35 % para conservar las cinco
+uñas en móvil); Halloween utiliza
+`src/assets/hero-halloween.png`; `default` conserva la fotografía real
+`src/assets/hero.jpg`. Todos mantienen el titular de manicura y pedicura en Rivas
 y la acción «Reservar por WhatsApp».
+
+Navidad conserva la página clara: marfil, verde abeto en la galería, rojo esmalte
+en la reserva y dorado champán en detalles (filete de cabecera, bordes y título de
+la galería, donde la reserva se invierte a marfil). El hero es una portada oscura a sangre
+en móvil y, en escritorio, la foto vertical a la derecha con una columna de texto
+a toda altura sobre el papel crema, siempre con una sola foto. El mensaje de
+campaña nunca es un pie de foto: va en champán (`--campana-portada`) sobre la
+portada móvil y en rojo esmalte sobre el titular en escritorio.
+Dentro de la foto nieva sin parar con copos grandes; la nieve no intercepta clics
+y, con movimiento reducido, queda quieta arriba y en los bordes, sin tapar las
+uñas. Un gorro de Papá Noel corona el botón de
+reserva, y la escena de muñeco, árbol y regalos se apoya en la esquina inferior
+derecha de la foto. Una pila de regalos sigue a «Nails» en los dos
+logotipos. Las guirnaldas cuelgan solo de Trabajos y Dónde estamos. Ningún adorno
+va sobre las uñas.
 
 Halloween recupera los murciélagos en vuelo y la araña sobre el botón de reserva,
 sin calabaza. La decoración no intercepta clics y queda por debajo de los
 controles de cookies; los murciélagos desaparecen con movimiento reducido.
 El mensaje de campaña permanece dentro de la foto. `default` elimina la decoración.
 
-Para preparar Navidad, San Valentín u otra campaña:
+Para preparar San Valentín u otra campaña:
 
 1. Añade una entrada a `src/data/temporadas.ts` con el mensaje y el contexto de
    reserva y, opcionalmente, `portada.imagen`. El titular permanece estable en
@@ -36,7 +53,10 @@ Para preparar Navidad, San Valentín u otra campaña:
    conserva la relación de colores de `[data-invertido]` en la galería y el visor.
 3. Actívala con `SITE_THEME=nombre`. Monta la decoración condicionalmente y
    comprueba reserva, cookies y movimiento reducido. La bandada de Halloween
-   vive en el Layout; el marco de la fotografía permanece en `Hero.astro`.
+   vive en el Layout; la decoración de la foto (`DecoracionHalloween`,
+   `DecoracionNavidad`) y la línea de campaña permanecen en `Hero.astro`.
+   La línea se pinta con `--campana-color` y, sobre la portada móvil, con
+   `--campana-portada`; nunca es un pie de foto.
 
 `temaPorDefecto` en `src/data/temporadas.ts` permite cambiar el valor sin usar
 variables de entorno. Un nombre desconocido detiene la compilación con un error
@@ -169,18 +189,21 @@ export PLAYWRIGHT_MODULE="$QA_DIR/node_modules/playwright/index.mjs"
 export PLAYWRIGHT_BROWSERS_PATH="$QA_DIR/browsers"
 node "$QA_DIR/node_modules/playwright/cli.js" install chromium --only-shell
 npm run build
-node --test scripts/test-landing-*.mjs scripts/test-theme-default.mjs
+node --test scripts/test-landing-*.mjs scripts/test-theme-navidad.mjs
 ```
 
-Para verificar también la campaña de Halloween sin sustituir la compilación principal:
+`test-theme-navidad.mjs` comprueba la campaña activa en la compilación principal.
+Para verificar el diseño habitual y Halloween sin sustituirla:
 
 ```sh
+SITE_THEME=default npm run build -- --outDir node_modules/.studio-qa/default-dist
+SITE_DIR=node_modules/.studio-qa/default-dist node --test scripts/test-landing-*.mjs scripts/test-theme-default.mjs
 SITE_THEME=halloween npm run build -- --outDir node_modules/.studio-qa/halloween-dist
 SITE_DIR=node_modules/.studio-qa/halloween-dist node --test scripts/test-landing-*.mjs
 ```
 
 El servidor de pruebas es local y efímero. Las pruebas cubren portada, primera
-visita con cookies, fotografía por tema, murciélagos y movimiento reducido,
+visita con cookies, fotografía por tema, estado de apertura en hora de Madrid, murciélagos, nevada, adornos navideños y movimiento reducido,
 araña y ausencia de calabaza, equipo compacto, revelado/filtros/visor, consulta del diseño,
 servicios sin JavaScript y preservación de las rutas de manicura, pedicura, gel
 y depilación con hilo.

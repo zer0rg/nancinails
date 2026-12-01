@@ -27,10 +27,15 @@ como hace el diseño base en su banda oscura: un solo estilo de botón.
 La imagen de portada es una manicura navideña de campaña (purpurina roja y
 dorada, copo de nieve y lazo) sobre ramas nevadas y luces cálidas, sin ningún
 texto incrustado. El mensaje de campaña es una línea bajo el titular: roja en la
-columna de texto de escritorio y champán sobre la portada oscura del móvil. Una nevada cae una sola vez sobre la foto y se posa: diez copos
-grandes, cristales nítidos y copos desenfocados, en la franja superior y los
-bordes, nunca sobre las uñas. Los copos diminutos se descartaron porque se leían
-como motas de polvo. Con movimiento reducido aparecen ya posados.
+columna de texto de escritorio y champán sobre la portada oscura del móvil.
+
+Sobre la foto nieva sin parar: veintidós copos grandes, cristales nítidos y copos
+desenfocados repartidos por todo el ancho, cruzan la imagen de arriba abajo en
+bucle, con fases escalonadas para que siempre entre nieve nueva por arriba y ya en
+plena caída al cargar.
+Los copos diminutos se descartaron porque se leían como motas de polvo. Con
+movimiento reducido solo quedan diez, quietos en la franja superior y los bordes,
+nunca sobre las uñas ni bajo el texto de la portada.
 
 Los adornos dibujados son pocos y van agrupados. Un gorro de Papá Noel corona la
 esquina del botón de reserva. Una escena (muñeco de nieve, árbol y regalos sobre

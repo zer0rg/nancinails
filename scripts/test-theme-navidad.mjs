@@ -122,10 +122,37 @@ test('Christmas snow stays inside the photograph, ignores clicks and stops with 
         && area.right <= media.right && area.bottom <= media.bottom
     })
     assert.ok(inside, 'Snow must stay within the photograph')
-    assert.deepEqual(await flakes.first().evaluate(element => {
-      const style = getComputedStyle(element)
-      return [style.animationIterationCount, style.animationFillMode]
-    }), ['1', 'both'], 'Snow falls once and settles')
+    // It keeps snowing: every flake falls through the whole photograph, again and again.
+    assert.deepEqual(await flakes.evaluateAll(elements => [...new Set(elements.map(element =>
+      getComputedStyle(element).animationIterationCount))]), ['infinite'], 'Snow keeps falling')
+    // A real snowfall on a phone: many flakes, and at any moment new ones near the
+    // top while others reach the bottom.
+    await page.setViewportSize({ width: 390, height: 664 })
+    const spread = await flakes.evaluateAll(elements => {
+      const media = elements[0].closest('.imagen').getBoundingClientRect()
+      const shown = elements.filter(element => getComputedStyle(element).display !== 'none')
+      const ys = shown.map(element => (element.getBoundingClientRect().top - media.top) / media.height)
+      return { count: shown.length, top: ys.filter(y => y < 0.33).length, bottom: ys.filter(y => y > 0.66).length }
+    })
+    assert.ok(spread.count >= 18, `Too few flakes for a snowfall: ${JSON.stringify(spread)}`)
+    assert.ok(spread.top >= 3 && spread.bottom >= 3, `Snow must fill the photo top to bottom: ${JSON.stringify(spread)}`)
+    await page.setViewportSize({ width: 1440, height: 1024 })
+
+    // Seek the first flake to the start and the end of its fall and measure it.
+    const travel = await flakes.first().evaluate(element => {
+      const fall = element.getAnimations()[0]
+      const media = element.closest('.imagen').getBoundingClientRect()
+      const { duration, delay } = fall.effect.getComputedTiming()
+      fall.pause()
+      // currentTime counts the (negative) phase delay too, so seek inside the second
+      // fall, where every moment of the loop is reachable.
+      const at = time => { fall.currentTime = duration + time + delay; return element.getBoundingClientRect() }
+      const start = at(0).bottom - media.top
+      const end = at(duration - 1).top - media.top
+      fall.play()
+      return { start, end, height: media.height }
+    })
+    assert.ok(travel.start <= 0 && travel.end >= travel.height, `Flakes must cross the whole photo: ${JSON.stringify(travel)}`)
     assert.equal(await snow.evaluate(element => getComputedStyle(element).backgroundImage), 'none', 'No veil over the work')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.equal(await flakes.evaluateAll(elements =>

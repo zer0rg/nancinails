@@ -27,13 +27,17 @@ como hace el diseño base en su banda oscura: un solo estilo de botón.
 La imagen de portada es una manicura navideña de campaña (purpurina roja y
 dorada, copo de nieve y lazo) sobre ramas nevadas y luces cálidas, sin ningún
 texto encima. El mensaje de campaña es una línea roja bajo la dirección, en la
-columna de texto. Una nevada de copos pequeños cae una sola vez sobre la foto y se
-posa; con movimiento reducido aparece ya posada.
+columna de texto. Una nevada cae una sola vez sobre la foto y se posa: diez copos
+grandes, cristales nítidos y copos desenfocados, en la franja superior y los
+bordes, nunca sobre las uñas. Los copos diminutos se descartaron porque se leían
+como motas de polvo. Con movimiento reducido aparecen ya posados.
 
 Los adornos dibujados son pocos y van agrupados. Un gorro de Papá Noel corona la
 esquina del botón de reserva. Una escena (muñeco de nieve, árbol y regalos sobre
 un montículo de nieve) acompaña a la reserva: a su lado en escritorio, con los
-pies en la línea base del botón, y debajo, alineada a la derecha, en móvil. Así la
+pies en la línea base del botón, y en móvil debajo, en la misma fila que el estado
+de apertura, para no ocupar una fila propia ni empujar la foto fuera de la
+primera pantalla. Así la
 llamada a la acción y la escena se leen como un grupo; suelta en la columna o
 sobre una franja de nieve quedaba «en medio de la nada». Los dos logotipos llevan
 tras «Nails» una pequeña pila de regalos. Guirnaldas de pino con luces, acebo y
@@ -113,7 +117,8 @@ Reglas:
 
 **Rejilla de 12 columnas, composición asimétrica.** El centrado sistemático es lo que hace que una página parezca plantilla.
 
-- Hero: dos mitades en escritorio, titular de dos líneas y fotografía de campaña o habitual a sangre por el borde derecho y superior. En móvil, texto compacto seguido de una foto visible en la primera pantalla.
+- Hero: dos mitades en escritorio, titular de dos líneas y fotografía de campaña o habitual a sangre por el borde derecho y superior. En móvil, texto compacto seguido de una foto que cabe entera en la primera pantalla (360×780 y 390×844).
+- Bajo la reserva, un único dato concreto: «Abierto ahora · hasta las 20:00» o «Cerrado ahora · abre mañana a las 10:00», calculado en hora de Madrid con el mismo componente que «Dónde estamos» (`EstadoApertura.astro`). Sin JavaScript no se muestra nada. La fila inferior da el horario y enlaza Instagram; no repite la dirección, que ya está en la entradilla.
 - Servicios: seis categorías desplegables en la portada, con el catálogo completo dentro de cada una; las páginas de servicio conservan su carta completa. Solo se muestran duraciones, no precios sin confirmar.
 - Galería: ocho trabajos iniciales sobre fondo negro, con acceso al resto y al visor completo por categoría. Las fotos conservan su tratamiento y las marcas de agua.
 - Salón y equipo: bloque dividido para el local, seguido de una fila compacta de equipo y atención con fotos 3:2 del mismo tamaño, apiladas en móvil. Las tres fotos de detalle también comparten proporción 3:2.

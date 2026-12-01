@@ -39,8 +39,11 @@ for (const width of [360, 390, 768, 1440]) {
           'Manicura y pedicura en Rivas')
         assert.equal(await hero.locator('.claim').innerText(),
           'En Nanci Nails, Centro Comercial Santa Mónica.')
-        const links = hero.getByRole('link')
-        assert.equal(await links.count(), 1)
+        // One booking action; the only other link is Instagram in the data row.
+        assert.deepEqual(await hero.locator('a:not(.pie a)').count(), 1)
+        assert.deepEqual(await hero.locator('.pie a').evaluateAll(links => links.map(link => link.hostname)),
+          ['www.instagram.com'])
+        const links = hero.locator('a:not(.pie a)')
         assert.equal((await links.textContent()).trim(), 'Reservar por WhatsApp')
         assert.equal(await hero.getByRole('link', { name: /^Reservar por WhatsApp$/i }).count(), 1)
         const booking = new URL(await links.getAttribute('href'))

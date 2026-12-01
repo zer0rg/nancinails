@@ -147,24 +147,56 @@ html[data-tema='navidad'] {
 }
 
 /* One composed scene (snowman, tree and presents). On mobile it stands under the
-   booking button, right-aligned, before the photo. */
-[data-tema='navidad'] .hero .texto::after {
-  content: '';
-  display: block;
-  width: 9.5rem;
-  height: 5.9rem;
-  margin: var(--espacio-md) 0 0 auto;
-  background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
-  pointer-events: none;
+   booking button on the row of the opening status, so it never takes a row of
+   its own and the photograph still fits the first screen. */
+@media (max-width: 59.99rem) {
+  [data-tema='navidad'] .hero .texto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--espacio-sm);
+  }
+
+  [data-tema='navidad'] .hero .texto > * {
+    grid-column: 1 / -1;
+  }
+
+  [data-tema='navidad'] .hero .texto > .apertura {
+    grid-column: 1;
+    align-self: end;
+  }
+
+  /* Beside the scene the status reads as two deliberate lines, not a wrap. */
+  [data-tema='navidad'] .hero .apertura .estado {
+    align-items: flex-start;
+  }
+
+  [data-tema='navidad'] .hero .apertura .punto {
+    margin-top: 0.45em;
+  }
+
+  [data-tema='navidad'] .hero .apertura .separador {
+    display: none;
+  }
+
+  [data-tema='navidad'] .hero .apertura [data-estado-detalle] {
+    display: block;
+    font-weight: 400;
+  }
+
+  [data-tema='navidad'] .hero .texto::after {
+    content: '';
+    grid-column: 2;
+    width: 6.6rem;
+    height: 4.1rem;
+    margin-top: var(--espacio-sm);
+    background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
+    pointer-events: none;
+  }
 }
 
 /* On desktop the scene stands beside the booking button, its feet on the
    button's baseline, so the call to action and the scene read as one group. */
 @media (min-width: 60rem) {
-  [data-tema='navidad'] .hero .texto::after {
-    display: none;
-  }
-
   [data-tema='navidad'] .hero .acciones {
     flex-wrap: nowrap;
     align-items: flex-end;

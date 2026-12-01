@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import BotonReserva from './BotonReserva.astro'
+import EstadoApertura from './EstadoApertura.astro'
 import { portada } from '../data/galeria'
 import { negocio } from '../data/negocio'
 import { campana, tema } from '../data/temporadas'
@@ -9,6 +10,7 @@ import DecoracionNavidad from './DecoracionNavidad.astro'
 
 // A campaign can supply its original artwork without changing the booking journey.
 const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.alt }
+const [laborable, , , , , sabado] = negocio.horario
 ---
 
 <section class="hero">
@@ -26,6 +28,11 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
     <div class="acciones">
       <BotonReserva texto="Reservar por WhatsApp" servicio={campana?.portada.servicio} />
     </div>
+
+    {/* One hard fact beside the action: open now, or when it opens next. */}
+    <div class="apertura">
+      <EstadoApertura detalle />
+    </div>
   </div>
 
   <div class="imagen">
@@ -42,11 +49,16 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
     {tema === 'navidad' && <DecoracionNavidad />}
   </div>
 
-  <p class="pie">
-    <span>{negocio.redes.instagramUsuario}</span>
-    <span aria-hidden="true">·</span>
-    <span>{negocio.direccion.local}, {negocio.direccion.ciudad}</span>
-  </p>
+  {/* The claim already gives the address; this row gives the hours and Instagram. */}
+  <ul class="pie">
+    <li>Lunes a viernes {laborable.abre}–{laborable.cierra}</li>
+    <li>Sábados {sabado.abre}–{sabado.cierra}</li>
+    <li>
+      <a class="toque" href={negocio.redes.instagram} target="_blank" rel="noopener noreferrer">
+        {negocio.redes.instagramUsuario}
+      </a>
+    </li>
+  </ul>
 </section>
 
 <style>
@@ -56,7 +68,7 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
     align-items: end;
     gap: var(--espacio-md);
     padding-inline: var(--margen);
-    padding-block: var(--espacio-lg) var(--espacio-lg);
+    padding-block: var(--espacio-md) var(--espacio-lg);
   }
 
   .texto {
@@ -88,9 +100,14 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
 
   .claim {
     max-width: 34ch;
-    margin-top: var(--espacio-md);
+    margin-top: var(--espacio-sm);
     color: var(--grafito);
-    font-size: var(--texto-lg);
+    /* Compact on mobile so the photograph still fits the first screen. */
+    font-size: var(--texto-base);
+  }
+
+  .apertura {
+    margin-top: var(--espacio-sm);
   }
 
   .acciones {
@@ -107,7 +124,6 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    margin-top: var(--espacio-sm);
     /* Sangra hasta el borde de la ventana, no del contenedor. */
     margin-inline: calc(var(--margen) * -1);
   }
@@ -133,12 +149,22 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
     order: 3;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--espacio-2xs);
-    margin-top: var(--espacio-md);
+    align-items: center;
+    gap: var(--espacio-2xs) var(--espacio-md);
+    margin: var(--espacio-md) 0 0;
+    padding: 0;
+    list-style: none;
     color: var(--grafito);
     font-size: var(--texto-xs);
     letter-spacing: 0.12em;
     text-transform: uppercase;
+  }
+
+  .pie a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    color: var(--tinta);
+    text-underline-offset: 0.25em;
   }
 
   @media (min-width: 60rem) {
@@ -182,6 +208,15 @@ const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.al
 
     .titular {
       font-size: clamp(3rem, 5.6vw, 6.5rem);
+    }
+
+    .claim {
+      margin-top: var(--espacio-md);
+      font-size: var(--texto-lg);
+    }
+
+    .apertura {
+      margin-top: var(--espacio-md);
     }
 
     .imagen {

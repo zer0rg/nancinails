@@ -118,6 +118,25 @@ test('Christmas snow stays inside the photograph, ignores clicks and stops with 
     await page.emulateMedia({ reducedMotion: 'reduce' })
     assert.equal(await flakes.evaluateAll(elements =>
       elements.filter(element => getComputedStyle(element).animationName !== 'none').length), 0)
+    // Settled flakes read as snow, not dust: none is a speck, and they frame the
+    // hand from the top band and the side edges instead of landing on the nails
+    // (the little finger reaches the right edge in the lower half).
+    for (const viewport of [{ width: 1440, height: 1024 }, { width: 390, height: 844 }]) {
+      await page.setViewportSize(viewport)
+      const settled = await flakes.evaluateAll(elements => {
+        const media = elements[0].closest('.imagen').getBoundingClientRect()
+        return elements.filter(element => getComputedStyle(element).display !== 'none').map(element => {
+          const box = element.getBoundingClientRect()
+          return { size: Math.round(box.width), x: +((box.left + box.width / 2 - media.left) / media.width).toFixed(3),
+            y: +((box.top + box.height / 2 - media.top) / media.height).toFixed(3) }
+        })
+      })
+      for (const flake of settled) {
+        assert.ok(flake.size >= 12, `Snow speck at ${viewport.width}px: ${JSON.stringify(flake)}`)
+        const framing = flake.y <= 0.16 || flake.x <= 0.1 || (flake.x >= 0.9 && flake.y <= 0.6)
+        assert.ok(framing, `Flake lands on the hand at ${viewport.width}px: ${JSON.stringify(flake)}`)
+      }
+    }
     await page.close()
   })
 })
@@ -163,6 +182,13 @@ for (const [width, height] of [[390, 844], [1024, 768], [1440, 900], [1366, 768]
       } else {
         assert.ok(scene.top >= scene.buttonBottom, `Scene overlaps the button: ${JSON.stringify(scene)}`)
         assert.ok(scene.bottom <= scene.photoTop, `Scene overlaps the photo: ${JSON.stringify(scene)}`)
+        // It shares its row with the opening status instead of taking a row of its own.
+        const status = await page.locator('.hero .apertura').evaluate(element => {
+          const box = element.getBoundingClientRect()
+          return { top: box.top, bottom: box.bottom, right: box.right }
+        })
+        assert.ok(status.top < scene.bottom && status.bottom > scene.top, `Scene sits on a row of its own: ${JSON.stringify({ status, scene })}`)
+        assert.ok(status.right <= scene.left + 1, `Scene overlaps the status: ${JSON.stringify({ status, scene })}`)
       }
       const leftovers = await page.evaluate(() => [
         getComputedStyle(document.querySelector('.hero .titular > span'), '::after').backgroundImage,

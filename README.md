@@ -27,10 +27,11 @@ Navidad conserva la página clara: marfil, verde abeto en el titular y la galer�
 rojo esmalte en la reserva y en la línea de campaña, y dorado champán solo
 decorativo (filete de cabecera, bordes y título de la galería, donde la reserva se
 invierte a marfil). El mensaje de campaña va en la columna de texto, nunca sobre la
-foto. Una nevada cae una sola vez dentro de la foto y se posa; no intercepta clics y
-con movimiento reducido aparece ya posada. Un gorro de Papá Noel corona el botón de
+foto. Una nevada de copos grandes cae una sola vez dentro de la foto y se posa
+arriba y en los bordes, sin tapar las uñas; no intercepta clics y con movimiento
+reducido aparece ya posada. Un gorro de Papá Noel corona el botón de
 reserva, y la escena de muñeco, árbol y regalos lo acompaña: a su lado en
-escritorio y debajo en móvil. Una pila de regalos sigue a «Nails» en los dos
+escritorio y, en móvil, debajo, junto al estado de apertura. Una pila de regalos sigue a «Nails» en los dos
 logotipos. Las guirnaldas cuelgan solo de Trabajos y Dónde estamos. Ningún adorno
 va sobre la fotografía de las uñas.
 
@@ -198,7 +199,7 @@ SITE_DIR=node_modules/.studio-qa/halloween-dist node --test scripts/test-landing
 ```
 
 El servidor de pruebas es local y efímero. Las pruebas cubren portada, primera
-visita con cookies, fotografía por tema, murciélagos, nevada, adornos navideños y movimiento reducido,
+visita con cookies, fotografía por tema, estado de apertura en hora de Madrid, murciélagos, nevada, adornos navideños y movimiento reducido,
 araña y ausencia de calabaza, equipo compacto, revelado/filtros/visor, consulta del diseño,
 servicios sin JavaScript y preservación de las rutas de manicura, pedicura, gel
 y depilación con hilo.

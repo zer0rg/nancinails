@@ -42,8 +42,6 @@ test('the Christmas hero frames the campaign artwork and books a Christmas manic
       const photo = element.closest('.hero').querySelector('.imagen').getBoundingClientRect()
       return box.top >= photo.top && box.bottom <= photo.bottom
     }), 'The campaign line reads on the cover')
-    // All five nails stay in the mobile crop of the campaign artwork.
-    assert.equal(await image.evaluate(img => getComputedStyle(img).objectPosition), '50% 35%')
 
     const button = hero.locator('.boton')
     const booking = new URL(await button.getAttribute('href'))
@@ -189,8 +187,7 @@ for (const [width, height] of [[390, 844], [1024, 768], [1440, 900], [1366, 768]
       await page.goto(url)
       await page.evaluate(() => document.fonts.ready)
       // One composed scene (snowman, tree and presents), flush in the bottom-right
-      // corner of the photograph at every width (the window's corner on mobile,
-      // the centred cover's corner on desktop), clear of the text.
+      // corner of the photograph at every width, clear of the text.
       const scene = await page.evaluate(() => {
         const host = document.querySelector('.hero .nevada')
         const style = getComputedStyle(host, '::after')

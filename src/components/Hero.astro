@@ -1,5 +1,5 @@
 ---
-import { Image, getImage } from 'astro:assets'
+import { Image } from 'astro:assets'
 import BotonReserva from './BotonReserva.astro'
 import EstadoApertura from './EstadoApertura.astro'
 import { portada } from '../data/galeria'
@@ -11,12 +11,9 @@ import DecoracionNavidad from './DecoracionNavidad.astro'
 // A campaign can supply its original artwork without changing the booking journey.
 const imagen = campana?.portada.imagen ?? { src: portada.imagen, alt: portada.alt }
 const [laborable, , , , , sabado] = negocio.horario
-// A small copy of the same photograph, blurred on desktop to fill the sides of
-// the centred cover. Only fetched where the rule that uses it applies.
-const fondo = await getImage({ src: imagen.src, width: 480, format: 'webp' })
 ---
 
-<section class="hero" style={`--fondo: url(${fondo.src})`}>
+<section class="hero">
   <div class="texto">
     {/* Keep the separating space for screen readers and search engines. */}
     <h1 class="titular">
@@ -75,10 +72,14 @@ const fondo = await getImage({ src: imagen.src, width: 480, format: 'webp' })
     browser bars) and the address and the hours follow below it. Stacking text
     above the photo never fit a real phone screen.
 
-    Desktop: the same cover stands upright in the centre of the plate, full
-    height, with the address and the hours quiet on the plate at either side. A
-    split with a beige text panel beside a pasted photo did not read as one
-    picture.
+    Desktop: the one photograph stands upright on the right at its natural size
+    and full height, so the hand is never blown up. The text column beside it
+    on the dark plate spans the whole height: the campaign line and a headline
+    large enough to fill the column at the top, the booking action in the
+    middle and the facts at the foot, so nothing floats in a void. Rejected
+    before: beige or faded splits with the text floating mid-height, a centred
+    cover, a blurred backdrop, a full-bleed crop that blew the hand up, and
+    extra gallery photos.
   */
   .hero {
     display: grid;
@@ -129,6 +130,7 @@ const fondo = await getImage({ src: imagen.src, width: 480, format: 'webp' })
     height: auto;
     /* Its own lower edge melts into the plate, whatever its proportions. */
     mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    object-position: 50% 40%;
   }
 
   /* Darkens the lower part, where the text sits, and melts into the plate. */
@@ -243,98 +245,80 @@ const fondo = await getImage({ src: imagen.src, width: 480, format: 'webp' })
 
   @media (min-width: 60rem) {
     .hero {
-      /* An upright 4:5 cover as tall as the screen under the header. */
-      --portada: min(46vw, calc((100svh - var(--alto-cabecera)) * 0.8));
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      grid-template-columns: minmax(0, 1fr) var(--portada) minmax(0, 1fr);
-      grid-template-rows: 1fr repeat(4, auto);
+      grid-template-columns: minmax(0, 1fr) min(calc((100svh - var(--alto-cabecera)) * 0.8), 44vw);
+      grid-template-rows: auto auto auto 1fr auto auto 1fr auto;
+      column-gap: clamp(2rem, 4vw, 4rem);
       height: calc(100svh - var(--alto-cabecera));
-      padding: 0;
+      /* The top space belongs to the hero, so it holds with or without a campaign line. */
+      padding: var(--espacio-xl) 0 0;
       background: oklch(0.14 0.01 160);
-    }
-
-    /* The sides: the same photograph, enlarged, blurred and darkened, so the
-       cover sits inside its own light instead of between two black bands. */
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: -3rem;
-      z-index: -2;
-      background: var(--fondo) center 35% / cover no-repeat;
-      filter: blur(36px) brightness(0.42) saturate(1.15);
-    }
-
-    /* One continuous dark foot across the whole width, under the text. */
-    .hero::after {
-      content: '';
-      position: absolute;
-      inset: auto 0 0;
-      z-index: -1;
-      height: 55%;
-      background: linear-gradient(to top, oklch(0.14 0.01 160) 0, oklch(0.14 0.01 160 / 0) 100%);
-      pointer-events: none;
-    }
-
-    .imagen {
-      box-shadow: 0 2rem 5rem oklch(0 0 0 / 0.45);
     }
 
     .imagen {
       grid-column: 2;
       grid-row: 1 / -1;
       min-height: 0;
+      margin-top: calc(var(--espacio-xl) * -1);
+    }
+
+    .imagen > :global(img) {
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      mask-image: none;
+    }
+
+    /* No text sits on the photograph here, so it needs no shade. */
+    .imagen::after {
+      display: none;
     }
 
     .titular,
     .campana,
     .acciones,
-    .apertura {
-      grid-column: 1 / -1;
-      justify-self: center;
-      text-align: center;
-    }
-
-    .titular {
-      font-size: clamp(3rem, 5.6vw, 6.5rem);
-      margin-inline: var(--margen);
+    .apertura,
+    .claim,
+    .pie {
+      grid-column: 1;
+      margin-right: 0;
+      text-shadow: none;
     }
 
     .campana {
-      max-width: 40ch;
+      grid-row: 1;
+      max-width: none;
+      margin-top: 0;
     }
 
-    .acciones {
-      justify-content: center;
-    }
-
-    .apertura {
-      margin-block: var(--espacio-md) var(--espacio-lg);
-    }
-
-    /* Quiet facts on the plate at either side of the cover. */
-    /* Address and hours close the cover at its foot, in the bottom corners. */
-    .claim,
-    .pie {
-      grid-row: 1 / -1;
-      align-self: end;
-      margin: 0 var(--margen) var(--espacio-lg);
-      color: oklch(0.9 0.01 80 / 0.75);
+    .titular {
+      grid-row: 2;
+      margin-top: var(--espacio-sm);
+      /* Large enough to fill the column beside the photo. */
+      font-size: clamp(3rem, 6.2vw, 7.5rem);
     }
 
     .claim {
-      grid-column: 1;
-      justify-self: start;
-      max-width: 16ch;
+      grid-row: 3;
+      margin-top: var(--espacio-md);
+      color: oklch(0.9 0.01 80 / 0.78);
       font-size: var(--texto-lg);
     }
 
+    .acciones {
+      grid-row: 5;
+      margin-top: 0;
+    }
+
+    .apertura {
+      grid-row: 6;
+      justify-self: start;
+      margin-block: var(--espacio-sm) 0;
+    }
+
     .pie {
-      grid-column: 3;
-      justify-self: end;
-      flex-direction: column;
-      align-items: flex-end;
+      grid-row: 8;
+      margin-block: 0 var(--espacio-lg);
+      color: oklch(0.9 0.01 80 / 0.7);
     }
 
     .pie a {

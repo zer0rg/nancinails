@@ -155,9 +155,8 @@ html[data-tema='navidad'] {
   position: absolute;
   right: 0;
   bottom: 0;
-  /* Scales with the desktop cover so it never reaches the centred button. */
-  width: calc(var(--portada, 10rem) * 0.23);
-  height: calc(var(--portada, 10rem) * 0.143);
+  width: 11rem;
+  height: 6.8rem;
   background: url('/decoracion/navidad/escena.svg') no-repeat center bottom / contain;
 }
 
@@ -175,10 +174,6 @@ html[data-tema='navidad'] {
   }
 }
 
-/* The campaign artwork holds its nails higher than the regular photograph. */
-[data-tema='navidad'] .hero .imagen > img {
-  object-position: 50% 35%;
-}
 
 
 [data-tema='navidad'] #trabajos {
